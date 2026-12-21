@@ -1,0 +1,36 @@
+Command: ./mvnw -B test
+Date: 2026-12-22T01:09:54+03:00
+Result: BUILD FAILURE (exit code 1)
+
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[25,15] cannot find symbol
+  symbol:   method setPriority(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.ticket.domain.Priority)
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[33,15] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[35,15] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[45,31] cannot find symbol
+  symbol:   class NotAllowedException
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[44,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[54,31] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[53,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[62,15] cannot find symbol
+  symbol:   method assign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant)
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[66,26] cannot find symbol
+  symbol:   method getAssignedAt()
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[74,31] cannot find symbol
+  symbol:   class TicketRuleException
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[73,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[84,31] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[83,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[93,31] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[92,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[100,15] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[104,31] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[103,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[112,15] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[122,31] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[121,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketAssignmentTest.java:[135,15] cannot find symbol
+[ERROR]   symbol:   method setPriority(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.ticket.domain.Priority)
+[ERROR]   symbol:   class NotAllowedException
+[ERROR]   symbol:   method assign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant)
+[ERROR]   symbol:   method getAssignedAt()
+[ERROR]   symbol:   class TicketRuleException

@@ -3,10 +3,14 @@ package edu.team13.helpdesk.ticket.domain;
 import edu.team13.helpdesk.user.domain.Actor;
 import edu.team13.helpdesk.user.domain.Role;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class TicketTest {
 
@@ -25,5 +29,71 @@ class TicketTest {
         assertThat(ticket.getReopenCount()).isZero();
         assertThat(ticket.getRequesterId()).isEqualTo(1L);
         assertThat(ticket.getCreatedAt()).isEqualTo(NOW);
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"   "})
+    void rejectsMissingTitle(String title) {
+        assertThatThrownBy(() -> create(title, "desc", Category.HARDWARE, "B204"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("title");
+    }
+
+    @Test
+    void acceptsTitleOfExactly100CharactersAfterTrimming() {
+        Ticket ticket = create("  " + "a".repeat(100) + "  ", "desc", Category.HARDWARE, "B204");
+
+        assertThat(ticket.getTitle()).hasSize(100);
+    }
+
+    @Test
+    void rejectsTitleLongerThan100Characters() {
+        assertThatThrownBy(() -> create("a".repeat(101), "desc", Category.HARDWARE, "B204"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("title");
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"   "})
+    void rejectsMissingDescription(String description) {
+        assertThatThrownBy(() -> create("Projector broken", description, Category.HARDWARE, "B204"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("description");
+    }
+
+    @Test
+    void rejectsDescriptionLongerThan2000Characters() {
+        assertThatThrownBy(() -> create("Projector broken", "a".repeat(2001), Category.HARDWARE, "B204"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("description");
+    }
+
+    @Test
+    void rejectsMissingCategory() {
+        assertThatThrownBy(() -> create("Projector broken", "desc", null, "B204"))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("category");
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"   "})
+    void rejectsMissingLocation(String location) {
+        assertThatThrownBy(() -> create("Projector broken", "desc", Category.HARDWARE, location))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("location");
+    }
+
+    @Test
+    void rejectsLocationLongerThan50Characters() {
+        assertThatThrownBy(() -> create("Projector broken", "desc", Category.HARDWARE, "a".repeat(51)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("location");
+    }
+
+    private Ticket create(String title, String description, Category category, String location) {
+        return Ticket.create(requester, title, description, category, location, NOW);
     }
 }

@@ -1,0 +1,22 @@
+Command: ./mvnw -B test
+Date: 2026-12-22T01:05:11+03:00
+Result: BUILD FAILURE (exit code 1)
+
+[ERROR] Tests run: 15, Failures: 14, Errors: 0, Skipped: 0, Time elapsed: 0.148 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.domain.TicketTest
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsMissingTitle(String)[1] -- Time elapsed: 0.057 s <<< FAILURE!
+Expecting code to raise a throwable.
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsMissingTitle(String)[2] -- Time elapsed: 0.003 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsMissingTitle(String)[3] -- Time elapsed: 0.002 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsDescriptionLongerThan2000Characters -- Time elapsed: 0.002 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.acceptsTitleOfExactly100CharactersAfterTrimming -- Time elapsed: 0.005 s <<< FAILURE!
+Expected size: 100 but was: 104 in:
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsMissingCategory -- Time elapsed: 0.002 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsTitleLongerThan100Characters -- Time elapsed: 0.001 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsMissingLocation(String)[1] -- Time elapsed: 0.002 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsMissingLocation(String)[2] -- Time elapsed: 0.001 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsMissingLocation(String)[3] -- Time elapsed: 0.001 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsLocationLongerThan50Characters -- Time elapsed: 0.001 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsMissingDescription(String)[1] -- Time elapsed: 0.001 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsMissingDescription(String)[2] -- Time elapsed: 0.001 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketTest.rejectsMissingDescription(String)[3] -- Time elapsed: 0.002 s <<< FAILURE!
+[ERROR] Tests run: 16, Failures: 14, Errors: 0, Skipped: 0

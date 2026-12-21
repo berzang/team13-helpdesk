@@ -75,7 +75,7 @@ public class Ticket {
         this.status = TicketStatus.ASSIGNED;
     }
 
-    public void start(Actor actor) {
+    public void start(Actor actor, Instant now) {
         requireStatus(TicketStatus.ASSIGNED, "start work");
         requireAssignedTechnician(actor, "start work");
         this.status = TicketStatus.IN_PROGRESS;
@@ -89,7 +89,7 @@ public class Ticket {
         this.status = TicketStatus.RESOLVED;
     }
 
-    public void reopen(Actor actor) {
+    public void reopen(Actor actor, Instant now) {
         requireStatus(TicketStatus.RESOLVED, "reopen");
         if (!isRequester(actor)) {
             throw new NotAllowedException("only the requester can reopen the ticket");
@@ -101,7 +101,7 @@ public class Ticket {
         this.status = TicketStatus.ASSIGNED;
     }
 
-    public void close(Actor actor) {
+    public void close(Actor actor, Instant now) {
         requireStatus(TicketStatus.RESOLVED, "close");
         if (!isRequester(actor) && actor.role() != Role.SUPERVISOR) {
             throw new NotAllowedException("only the requester or a supervisor can close the ticket");

@@ -27,7 +27,7 @@ class TicketWorkflowTest {
     void assignedTechnicianStartsWork() {
         Ticket ticket = assignedTicket();
 
-        ticket.start(technician);
+        ticket.start(technician, ASSIGNED);
 
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.IN_PROGRESS);
     }
@@ -36,7 +36,7 @@ class TicketWorkflowTest {
     void otherTechnicianCannotStartWork() {
         Ticket ticket = assignedTicket();
 
-        assertThatThrownBy(() -> ticket.start(otherTechnician))
+        assertThatThrownBy(() -> ticket.start(otherTechnician, ASSIGNED))
                 .isInstanceOf(NotAllowedException.class);
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.ASSIGNED);
     }
@@ -45,7 +45,7 @@ class TicketWorkflowTest {
     void cannotStartTicketThatIsNotAssigned() {
         Ticket ticket = newTicket();
 
-        assertThatThrownBy(() -> ticket.start(technician))
+        assertThatThrownBy(() -> ticket.start(technician, ASSIGNED))
                 .isInstanceOf(TicketRuleException.class);
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.NEW);
     }
@@ -134,7 +134,7 @@ class TicketWorkflowTest {
 
     private Ticket inProgressTicket() {
         Ticket ticket = assignedTicket();
-        ticket.start(technician);
+        ticket.start(technician, ASSIGNED);
         return ticket;
     }
 }

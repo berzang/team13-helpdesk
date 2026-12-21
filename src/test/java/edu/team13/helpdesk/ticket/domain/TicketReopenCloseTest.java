@@ -24,7 +24,7 @@ class TicketReopenCloseTest {
     void requesterReopensResolvedTicket() {
         Ticket ticket = resolvedTicket();
 
-        ticket.reopen(requester);
+        ticket.reopen(requester, RESOLVED);
 
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.ASSIGNED);
         assertThat(ticket.getTechnicianId()).contains(3L);
@@ -36,7 +36,7 @@ class TicketReopenCloseTest {
         Ticket ticket = resolvedTicket();
         reopenAndResolveAgain(ticket);
 
-        ticket.reopen(requester);
+        ticket.reopen(requester, RESOLVED);
 
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.ASSIGNED);
         assertThat(ticket.getReopenCount()).isEqualTo(2);
@@ -48,7 +48,7 @@ class TicketReopenCloseTest {
         reopenAndResolveAgain(ticket);
         reopenAndResolveAgain(ticket);
 
-        assertThatThrownBy(() -> ticket.reopen(requester))
+        assertThatThrownBy(() -> ticket.reopen(requester, RESOLVED))
                 .isInstanceOf(TicketRuleException.class)
                 .hasMessageContaining("2");
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.RESOLVED);
@@ -59,7 +59,7 @@ class TicketReopenCloseTest {
     void otherRequesterCannotReopen() {
         Ticket ticket = resolvedTicket();
 
-        assertThatThrownBy(() -> ticket.reopen(otherRequester))
+        assertThatThrownBy(() -> ticket.reopen(otherRequester, RESOLVED))
                 .isInstanceOf(NotAllowedException.class);
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.RESOLVED);
         assertThat(ticket.getReopenCount()).isZero();
@@ -69,7 +69,7 @@ class TicketReopenCloseTest {
     void supervisorCannotReopen() {
         Ticket ticket = resolvedTicket();
 
-        assertThatThrownBy(() -> ticket.reopen(supervisor))
+        assertThatThrownBy(() -> ticket.reopen(supervisor, RESOLVED))
                 .isInstanceOf(NotAllowedException.class);
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.RESOLVED);
     }
@@ -77,9 +77,9 @@ class TicketReopenCloseTest {
     @Test
     void cannotReopenTicketThatIsNotResolved() {
         Ticket ticket = resolvedTicket();
-        ticket.reopen(requester);
+        ticket.reopen(requester, RESOLVED);
 
-        assertThatThrownBy(() -> ticket.reopen(requester))
+        assertThatThrownBy(() -> ticket.reopen(requester, RESOLVED))
                 .isInstanceOf(TicketRuleException.class);
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.ASSIGNED);
         assertThat(ticket.getReopenCount()).isEqualTo(1);
@@ -89,7 +89,7 @@ class TicketReopenCloseTest {
     void requesterClosesResolvedTicket() {
         Ticket ticket = resolvedTicket();
 
-        ticket.close(requester);
+        ticket.close(requester, RESOLVED);
 
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.CLOSED);
     }
@@ -98,7 +98,7 @@ class TicketReopenCloseTest {
     void supervisorClosesResolvedTicket() {
         Ticket ticket = resolvedTicket();
 
-        ticket.close(supervisor);
+        ticket.close(supervisor, RESOLVED);
 
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.CLOSED);
     }
@@ -107,7 +107,7 @@ class TicketReopenCloseTest {
     void technicianCannotClose() {
         Ticket ticket = resolvedTicket();
 
-        assertThatThrownBy(() -> ticket.close(technician))
+        assertThatThrownBy(() -> ticket.close(technician, RESOLVED))
                 .isInstanceOf(NotAllowedException.class);
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.RESOLVED);
     }
@@ -116,7 +116,7 @@ class TicketReopenCloseTest {
     void otherRequesterCannotClose() {
         Ticket ticket = resolvedTicket();
 
-        assertThatThrownBy(() -> ticket.close(otherRequester))
+        assertThatThrownBy(() -> ticket.close(otherRequester, RESOLVED))
                 .isInstanceOf(NotAllowedException.class);
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.RESOLVED);
     }
@@ -125,7 +125,7 @@ class TicketReopenCloseTest {
     void cannotCloseTicketThatIsNotResolved() {
         Ticket ticket = assignedTicket();
 
-        assertThatThrownBy(() -> ticket.close(supervisor))
+        assertThatThrownBy(() -> ticket.close(supervisor, RESOLVED))
                 .isInstanceOf(TicketRuleException.class);
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.ASSIGNED);
     }
@@ -133,9 +133,9 @@ class TicketReopenCloseTest {
     @Test
     void closedTicketCannotBeReopened() {
         Ticket ticket = resolvedTicket();
-        ticket.close(requester);
+        ticket.close(requester, RESOLVED);
 
-        assertThatThrownBy(() -> ticket.reopen(requester))
+        assertThatThrownBy(() -> ticket.reopen(requester, RESOLVED))
                 .isInstanceOf(TicketRuleException.class);
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.CLOSED);
     }
@@ -143,9 +143,9 @@ class TicketReopenCloseTest {
     @Test
     void closedTicketCannotBeClosedAgain() {
         Ticket ticket = resolvedTicket();
-        ticket.close(requester);
+        ticket.close(requester, RESOLVED);
 
-        assertThatThrownBy(() -> ticket.close(supervisor))
+        assertThatThrownBy(() -> ticket.close(supervisor, RESOLVED))
                 .isInstanceOf(TicketRuleException.class);
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.CLOSED);
     }
@@ -160,14 +160,14 @@ class TicketReopenCloseTest {
 
     private Ticket resolvedTicket() {
         Ticket ticket = assignedTicket();
-        ticket.start(technician);
+        ticket.start(technician, RESOLVED);
         ticket.resolve(technician, "Lamp replaced", RESOLVED);
         return ticket;
     }
 
     private void reopenAndResolveAgain(Ticket ticket) {
-        ticket.reopen(requester);
-        ticket.start(technician);
+        ticket.reopen(requester, RESOLVED);
+        ticket.start(technician, RESOLVED);
         ticket.resolve(technician, "Lamp replaced again", RESOLVED);
     }
 }

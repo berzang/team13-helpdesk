@@ -58,9 +58,7 @@ public class Ticket {
 
     public void assign(Actor actor, Actor technician, int technicianOpenTickets, Instant now) {
         requireRole(actor, Role.SUPERVISOR, "assign tickets");
-        if (status != TicketStatus.NEW) {
-            throw new TicketRuleException("only NEW tickets can be assigned");
-        }
+        requireStatus(TicketStatus.NEW, "assign");
         if (priority == null) {
             throw new TicketRuleException("priority must be set before assignment");
         }

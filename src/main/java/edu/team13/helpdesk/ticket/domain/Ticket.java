@@ -9,6 +9,7 @@ import java.util.Optional;
 public class Ticket {
 
     public static final int MAX_OPEN_TICKETS_PER_TECHNICIAN = 5;
+    public static final int MAX_REOPENS = 2;
 
     private final long requesterId;
     private final String title;
@@ -86,6 +87,30 @@ public class Ticket {
         this.resolutionNote = requiredText("resolution note", note, 1000);
         this.resolvedAt = now;
         this.status = TicketStatus.RESOLVED;
+    }
+
+    public void reopen(Actor actor) {
+        requireStatus(TicketStatus.RESOLVED, "reopen");
+        if (!isRequester(actor)) {
+            throw new NotAllowedException("only the requester can reopen the ticket");
+        }
+        if (reopenCount >= MAX_REOPENS) {
+            throw new TicketRuleException("a ticket can be reopened at most " + MAX_REOPENS + " times");
+        }
+        this.reopenCount++;
+        this.status = TicketStatus.ASSIGNED;
+    }
+
+    public void close(Actor actor) {
+        requireStatus(TicketStatus.RESOLVED, "close");
+        if (!isRequester(actor) && actor.role() != Role.SUPERVISOR) {
+            throw new NotAllowedException("only the requester or a supervisor can close the ticket");
+        }
+        this.status = TicketStatus.CLOSED;
+    }
+
+    private boolean isRequester(Actor actor) {
+        return actor.role() == Role.REQUESTER && actor.id() == requesterId;
     }
 
     private void requireStatus(TicketStatus expected, String action) {

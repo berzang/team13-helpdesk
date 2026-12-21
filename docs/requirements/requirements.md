@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Version | 1.0 (first baseline) |
+| Version | 1.1 |
 | Date | 2026-12-17 |
 | Status | Draft baseline, awaiting client validation |
 | Sources | [Interview 01](elicitation/interview-01.md) (INT-01), [Document analysis 01](elicitation/document-analysis-01.md) (DA), [Simulated client profile](elicitation/simulated-client-profile.md) (RC), project proposal (PROP) |
@@ -66,7 +66,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | SR-14 | The response deadline shall be the creation time plus 4 hours (HIGH), 24 hours (MEDIUM) or 72 hours (LOW) in calendar hours; until a priority is set, the MEDIUM target shall apply. | F | INT-01 F1, F3 | Agreed service level | S | SR-04 | Proposed | 1.0 | UT |
 | SR-15 | A ticket shall be overdue when it is still NEW after its response deadline; a ticket checked exactly at the deadline shall not be overdue. | F | INT-01 F2, F4 | Defined boundary | S | SR-14 | Approved | 1.0 | UT |
-| SR-16 | The dashboard shall show the number of open tickets (not CLOSED), unassigned tickets (NEW), overdue tickets, and open tickets per technician. | F | INT-01 G1 | Daily overview | S | SR-15 | Approved | 1.0 | IT, AT |
+| SR-16 | The dashboard shall show the number of open tickets (not CLOSED), unassigned tickets (NEW), overdue tickets, and open tickets per technician (ASSIGNED or IN_PROGRESS, as in SR-06). | F | INT-01 G1 | Daily overview | S | SR-15 | Approved | 1.0 | IT, AT |
 
 ### Users and access
 

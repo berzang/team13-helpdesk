@@ -1,11 +1,14 @@
 package edu.team13.helpdesk.ticket.domain;
 
 import edu.team13.helpdesk.user.domain.Actor;
+import edu.team13.helpdesk.user.domain.Role;
 
 import java.time.Instant;
 import java.util.Optional;
 
 public class Ticket {
+
+    public static final int MAX_OPEN_TICKETS_PER_TECHNICIAN = 5;
 
     private final long requesterId;
     private final String title;
@@ -16,6 +19,7 @@ public class Ticket {
     private TicketStatus status;
     private Priority priority;
     private Long technicianId;
+    private Instant assignedAt;
     private int reopenCount;
 
     private Ticket(long requesterId, String title, String description, Category category, String location,
@@ -40,6 +44,40 @@ public class Ticket {
                 category,
                 requiredText("location", location, 50),
                 now);
+    }
+
+    public void setPriority(Actor actor, Priority newPriority) {
+        requireRole(actor, Role.SUPERVISOR, "set priority");
+        if (newPriority == null) {
+            throw new IllegalArgumentException("priority is required");
+        }
+        this.priority = newPriority;
+    }
+
+    public void assign(Actor actor, Actor technician, int technicianOpenTickets, Instant now) {
+        requireRole(actor, Role.SUPERVISOR, "assign tickets");
+        if (status != TicketStatus.NEW) {
+            throw new TicketRuleException("only NEW tickets can be assigned");
+        }
+        if (priority == null) {
+            throw new TicketRuleException("priority must be set before assignment");
+        }
+        if (technician.role() != Role.TECHNICIAN) {
+            throw new TicketRuleException("tickets can only be assigned to technicians");
+        }
+        if (technicianOpenTickets >= MAX_OPEN_TICKETS_PER_TECHNICIAN) {
+            throw new TicketRuleException(
+                    "technician already has " + MAX_OPEN_TICKETS_PER_TECHNICIAN + " open tickets");
+        }
+        this.technicianId = technician.id();
+        this.assignedAt = now;
+        this.status = TicketStatus.ASSIGNED;
+    }
+
+    private static void requireRole(Actor actor, Role role, String action) {
+        if (actor.role() != role) {
+            throw new NotAllowedException("only " + role + " can " + action);
+        }
     }
 
     private static String requiredText(String field, String value, int maxLength) {
@@ -87,6 +125,10 @@ public class Ticket {
 
     public Optional<Long> getTechnicianId() {
         return Optional.ofNullable(technicianId);
+    }
+
+    public Optional<Instant> getAssignedAt() {
+        return Optional.ofNullable(assignedAt);
     }
 
     public int getReopenCount() {

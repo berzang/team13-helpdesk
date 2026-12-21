@@ -31,7 +31,26 @@ public class Ticket {
 
     public static Ticket create(Actor requester, String title, String description, Category category,
                                 String location, Instant now) {
-        return new Ticket(requester.id(), title, description, category, location, now);
+        if (category == null) {
+            throw new IllegalArgumentException("category is required");
+        }
+        return new Ticket(requester.id(),
+                requiredText("title", title, 100),
+                requiredText("description", description, 2000),
+                category,
+                requiredText("location", location, 50),
+                now);
+    }
+
+    private static String requiredText(String field, String value, int maxLength) {
+        String trimmed = value == null ? "" : value.strip();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException(field + " is required");
+        }
+        if (trimmed.length() > maxLength) {
+            throw new IllegalArgumentException(field + " must be at most " + maxLength + " characters");
+        }
+        return trimmed;
     }
 
     public long getRequesterId() {

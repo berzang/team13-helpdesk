@@ -20,6 +20,8 @@ public class Ticket {
     private Priority priority;
     private Long technicianId;
     private Instant assignedAt;
+    private String resolutionNote;
+    private Instant resolvedAt;
     private int reopenCount;
 
     private Ticket(long requesterId, String title, String description, Category category, String location,
@@ -72,6 +74,32 @@ public class Ticket {
         this.technicianId = technician.id();
         this.assignedAt = now;
         this.status = TicketStatus.ASSIGNED;
+    }
+
+    public void start(Actor actor) {
+        requireStatus(TicketStatus.ASSIGNED, "start work");
+        requireAssignedTechnician(actor, "start work");
+        this.status = TicketStatus.IN_PROGRESS;
+    }
+
+    public void resolve(Actor actor, String note, Instant now) {
+        requireStatus(TicketStatus.IN_PROGRESS, "resolve");
+        requireAssignedTechnician(actor, "resolve");
+        this.resolutionNote = requiredText("resolution note", note, 1000);
+        this.resolvedAt = now;
+        this.status = TicketStatus.RESOLVED;
+    }
+
+    private void requireStatus(TicketStatus expected, String action) {
+        if (status != expected) {
+            throw new TicketRuleException("cannot " + action + " a ticket in status " + status);
+        }
+    }
+
+    private void requireAssignedTechnician(Actor actor, String action) {
+        if (actor.role() != Role.TECHNICIAN || !Long.valueOf(actor.id()).equals(technicianId)) {
+            throw new NotAllowedException("only the assigned technician can " + action);
+        }
     }
 
     private static void requireRole(Actor actor, Role role, String action) {
@@ -129,6 +157,14 @@ public class Ticket {
 
     public Optional<Instant> getAssignedAt() {
         return Optional.ofNullable(assignedAt);
+    }
+
+    public Optional<String> getResolutionNote() {
+        return Optional.ofNullable(resolutionNote);
+    }
+
+    public Optional<Instant> getResolvedAt() {
+        return Optional.ofNullable(resolvedAt);
     }
 
     public int getReopenCount() {

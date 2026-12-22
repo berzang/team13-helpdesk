@@ -1,0 +1,12 @@
+Command: ./mvnw -B test
+Date: 2026-12-22T13:05:00+03:00
+Result: BUILD SUCCESS (exit code 0)
+
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.262 s -- in edu.team13.helpdesk.HelpdeskApplicationTests
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.059 s -- in edu.team13.helpdesk.ticket.domain.TicketTest
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.300 s -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+
+[INFO] Tests run: 61, Failures: 0, Errors: 0, Skipped: 0

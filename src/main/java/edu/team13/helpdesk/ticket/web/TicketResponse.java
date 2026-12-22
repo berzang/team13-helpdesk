@@ -1,0 +1,43 @@
+package edu.team13.helpdesk.ticket.web;
+
+import edu.team13.helpdesk.ticket.domain.Category;
+import edu.team13.helpdesk.ticket.domain.Priority;
+import edu.team13.helpdesk.ticket.domain.Ticket;
+import edu.team13.helpdesk.ticket.domain.TicketStatus;
+
+import java.time.Instant;
+
+public record TicketResponse(
+        Long id,
+        String title,
+        String description,
+        Category category,
+        String location,
+        TicketStatus status,
+        Priority priority,
+        long requesterId,
+        Long technicianId,
+        Instant createdAt,
+        Instant assignedAt,
+        String resolutionNote,
+        Instant resolvedAt,
+        int reopenCount) {
+
+    public static TicketResponse from(Ticket ticket) {
+        return new TicketResponse(
+                ticket.getId(),
+                ticket.getTitle(),
+                ticket.getDescription(),
+                ticket.getCategory(),
+                ticket.getLocation(),
+                ticket.getStatus(),
+                ticket.getPriority().orElse(null),
+                ticket.getRequesterId(),
+                ticket.getTechnicianId().orElse(null),
+                ticket.getCreatedAt(),
+                ticket.getAssignedAt().orElse(null),
+                ticket.getResolutionNote().orElse(null),
+                ticket.getResolvedAt().orElse(null),
+                ticket.getReopenCount());
+    }
+}

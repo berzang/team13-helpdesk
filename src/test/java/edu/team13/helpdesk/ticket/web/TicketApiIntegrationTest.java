@@ -78,6 +78,20 @@ class TicketApiIntegrationTest {
     }
 
     @Test
+    void rejectsUnknownCategoryWithClearMessage() throws Exception {
+        long before = tickets.count();
+
+        mvc.perform(post("/api/tickets").with(httpBasic(STUDENT, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"title": "Printer jam", "description": "desc", "category": "PRINTER", "location": "B204"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("category must be one of: HARDWARE, SOFTWARE, NETWORK, ACCOUNT"));
+        assertThat(tickets.count()).isEqualTo(before);
+    }
+
+    @Test
     void requesterCannotSetPriority() throws Exception {
         long id = createTicket("Projector broken");
 

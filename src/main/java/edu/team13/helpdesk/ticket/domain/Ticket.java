@@ -2,28 +2,66 @@ package edu.team13.helpdesk.ticket.domain;
 
 import edu.team13.helpdesk.user.domain.Actor;
 import edu.team13.helpdesk.user.domain.Role;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 
 import java.time.Instant;
 import java.util.Optional;
 
+@Entity
+@Table(name = "tickets")
 public class Ticket {
 
     public static final int MAX_OPEN_TICKETS_PER_TECHNICIAN = 5;
     public static final int MAX_REOPENS = 2;
 
-    private final long requesterId;
-    private final String title;
-    private final String description;
-    private final Category category;
-    private final String location;
-    private final Instant createdAt;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Version
+    private long version;
+
+    private long requesterId;
+
+    @Column(length = 100)
+    private String title;
+
+    @Column(length = 2000)
+    private String description;
+
+    @Enumerated(EnumType.STRING)
+    private Category category;
+
+    @Column(length = 50)
+    private String location;
+
+    private Instant createdAt;
+
+    @Enumerated(EnumType.STRING)
     private TicketStatus status;
+
+    @Enumerated(EnumType.STRING)
     private Priority priority;
+
     private Long technicianId;
     private Instant assignedAt;
+
+    @Column(length = 1000)
     private String resolutionNote;
+
     private Instant resolvedAt;
     private int reopenCount;
+
+    protected Ticket() {
+    }
 
     private Ticket(long requesterId, String title, String description, Category category, String location,
                    Instant createdAt) {
@@ -140,6 +178,10 @@ public class Ticket {
             throw new IllegalArgumentException(field + " must be at most " + maxLength + " characters");
         }
         return trimmed;
+    }
+
+    public Long getId() {
+        return id;
     }
 
     public long getRequesterId() {

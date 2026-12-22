@@ -92,6 +92,32 @@ class TicketApiIntegrationTest {
     }
 
     @Test
+    void rejectsUnknownPriorityWithClearMessage() throws Exception {
+        long id = createTicket("Projector broken");
+
+        mvc.perform(put("/api/tickets/" + id + "/priority").with(httpBasic(SUPERVISOR, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"priority": "URGENT"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("priority must be one of: LOW, MEDIUM, HIGH"));
+        assertThat(tickets.findById(id).orElseThrow().getPriority()).isEmpty();
+    }
+
+    @Test
+    void rejectsMalformedJsonWithClearMessage() throws Exception {
+        long before = tickets.count();
+
+        mvc.perform(post("/api/tickets").with(httpBasic(STUDENT, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\": \"Printer jam\", "))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("request body is not valid JSON"));
+        assertThat(tickets.count()).isEqualTo(before);
+    }
+
+    @Test
     void requesterCannotSetPriority() throws Exception {
         long id = createTicket("Projector broken");
 

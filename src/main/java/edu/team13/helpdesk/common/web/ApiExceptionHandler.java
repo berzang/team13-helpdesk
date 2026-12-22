@@ -7,9 +7,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import tools.jackson.databind.exc.InvalidFormatException;
+
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -19,6 +24,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public ProblemDetail invalidInput(IllegalArgumentException e) {
         return problem(HttpStatus.BAD_REQUEST, "Invalid input", e.getMessage());
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ProblemDetail unreadableBody(HttpMessageNotReadableException e) {
+        return problem(HttpStatus.BAD_REQUEST, "Invalid input", unreadableBodyDetail(e));
     }
 
     @ExceptionHandler(NotAllowedException.class)
@@ -39,6 +49,19 @@ public class ApiExceptionHandler {
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
     public ProblemDetail concurrentChange(ObjectOptimisticLockingFailureException e) {
         return problem(HttpStatus.CONFLICT, "Concurrent change", "the ticket was changed by someone else, reload and try again");
+    }
+
+    private static String unreadableBodyDetail(HttpMessageNotReadableException e) {
+        if (e.getMostSpecificCause() instanceof InvalidFormatException invalid
+                && invalid.getTargetType() != null && invalid.getTargetType().isEnum()
+                && !invalid.getPath().isEmpty()) {
+            String field = invalid.getPath().getLast().getPropertyName();
+            String allowed = Arrays.stream(invalid.getTargetType().getEnumConstants())
+                    .map(Object::toString)
+                    .collect(Collectors.joining(", "));
+            return field + " must be one of: " + allowed;
+        }
+        return "request body is not valid JSON";
     }
 
     private ProblemDetail problem(HttpStatus status, String title, String detail) {

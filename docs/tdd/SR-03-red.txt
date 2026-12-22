@@ -1,0 +1,22 @@
+Command: ./mvnw -B -q test
+Date: 2026-12-22T00:52:43+03:00
+Result: BUILD FAILURE (exit code 1)
+
+[ERROR] COMPILATION ERROR : 
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketTest.java:[3,39] package edu.team13.helpdesk.user.domain does not exist
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketTest.java:[4,39] package edu.team13.helpdesk.user.domain does not exist
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketTest.java:[19,9] cannot find symbol
+  symbol:   class Ticket
+  location: class edu.team13.helpdesk.ticket.domain.TicketTest
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketTest.java:[20,17] cannot find symbol
+  symbol:   variable Category
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketTest.java:[19,25] cannot find symbol
+  symbol:   variable Ticket
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketTest.java:[22,50] cannot find symbol
+  symbol:   variable TicketStatus
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:testCompile (default-testCompile) on project helpdesk: Compilation failure: Compilation failure: 
+[ERROR]   symbol:   class Ticket
+[ERROR]   location: class edu.team13.helpdesk.ticket.domain.TicketTest
+[ERROR]   symbol:   variable Category
+[ERROR]   symbol:   variable Ticket
+[ERROR]   symbol:   variable TicketStatus

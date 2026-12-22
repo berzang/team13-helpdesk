@@ -1,0 +1,25 @@
+Command: ./mvnw -B test
+Date: 2026-12-22T01:22:05+03:00
+Result: BUILD FAILURE (exit code 1)
+
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[27,15] cannot find symbol
+  symbol:   method reopen(edu.team13.helpdesk.user.domain.Actor)
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[39,15] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[51,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[62,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[72,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[80,15] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[82,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[92,15] cannot find symbol
+  symbol:   method close(edu.team13.helpdesk.user.domain.Actor)
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[101,15] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[110,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[119,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[128,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[136,15] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[138,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[146,15] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[148,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketReopenCloseTest.java:[169,15] cannot find symbol
+[ERROR]   symbol:   method reopen(edu.team13.helpdesk.user.domain.Actor)
+[ERROR]   symbol:   method close(edu.team13.helpdesk.user.domain.Actor)

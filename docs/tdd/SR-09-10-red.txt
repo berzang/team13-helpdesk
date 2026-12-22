@@ -1,0 +1,26 @@
+Command: ./mvnw -B test
+Date: 2026-12-22T01:16:07+03:00
+Result: BUILD FAILURE (exit code 1)
+
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[30,15] cannot find symbol
+  symbol:   method start(edu.team13.helpdesk.user.domain.Actor)
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[39,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[48,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[57,15] cannot find symbol
+  symbol:   method resolve(edu.team13.helpdesk.user.domain.Actor,java.lang.String,java.time.Instant)
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[60,26] cannot find symbol
+  symbol:   method getResolutionNote()
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[61,26] cannot find symbol
+  symbol:   method getResolvedAt()
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[68,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[77,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[88,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[92,26] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[99,15] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[108,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[118,40] cannot find symbol
+[ERROR] /home/berzan/Desktop/SWE-Project/helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketWorkflowTest.java:[137,15] cannot find symbol
+[ERROR]   symbol:   method start(edu.team13.helpdesk.user.domain.Actor)
+[ERROR]   symbol:   method resolve(edu.team13.helpdesk.user.domain.Actor,java.lang.String,java.time.Instant)
+[ERROR]   symbol:   method getResolutionNote()
+[ERROR]   symbol:   method getResolvedAt()

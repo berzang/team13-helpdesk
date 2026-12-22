@@ -1,0 +1,196 @@
+package edu.team13.helpdesk.ticket.domain;
+
+import edu.team13.helpdesk.user.domain.Actor;
+import edu.team13.helpdesk.user.domain.Role;
+
+import java.time.Instant;
+import java.util.Optional;
+
+public class Ticket {
+
+    public static final int MAX_OPEN_TICKETS_PER_TECHNICIAN = 5;
+    public static final int MAX_REOPENS = 2;
+
+    private final long requesterId;
+    private final String title;
+    private final String description;
+    private final Category category;
+    private final String location;
+    private final Instant createdAt;
+    private TicketStatus status;
+    private Priority priority;
+    private Long technicianId;
+    private Instant assignedAt;
+    private String resolutionNote;
+    private Instant resolvedAt;
+    private int reopenCount;
+
+    private Ticket(long requesterId, String title, String description, Category category, String location,
+                   Instant createdAt) {
+        this.requesterId = requesterId;
+        this.title = title;
+        this.description = description;
+        this.category = category;
+        this.location = location;
+        this.createdAt = createdAt;
+        this.status = TicketStatus.NEW;
+    }
+
+    public static Ticket create(Actor requester, String title, String description, Category category,
+                                String location, Instant now) {
+        if (category == null) {
+            throw new IllegalArgumentException("category is required");
+        }
+        return new Ticket(requester.id(),
+                requiredText("title", title, 100),
+                requiredText("description", description, 2000),
+                category,
+                requiredText("location", location, 50),
+                now);
+    }
+
+    public void setPriority(Actor actor, Priority newPriority) {
+        requireRole(actor, Role.SUPERVISOR, "set priority");
+        if (newPriority == null) {
+            throw new IllegalArgumentException("priority is required");
+        }
+        this.priority = newPriority;
+    }
+
+    public void assign(Actor actor, Actor technician, int technicianOpenTickets, Instant now) {
+        requireRole(actor, Role.SUPERVISOR, "assign tickets");
+        requireStatus(TicketStatus.NEW, "assign");
+        if (priority == null) {
+            throw new TicketRuleException("priority must be set before assignment");
+        }
+        if (technician.role() != Role.TECHNICIAN) {
+            throw new TicketRuleException("tickets can only be assigned to technicians");
+        }
+        if (technicianOpenTickets >= MAX_OPEN_TICKETS_PER_TECHNICIAN) {
+            throw new TicketRuleException(
+                    "technician already has " + MAX_OPEN_TICKETS_PER_TECHNICIAN + " open tickets");
+        }
+        this.technicianId = technician.id();
+        this.assignedAt = now;
+        this.status = TicketStatus.ASSIGNED;
+    }
+
+    public void start(Actor actor, Instant now) {
+        requireStatus(TicketStatus.ASSIGNED, "start work");
+        requireAssignedTechnician(actor, "start work");
+        this.status = TicketStatus.IN_PROGRESS;
+    }
+
+    public void resolve(Actor actor, String note, Instant now) {
+        requireStatus(TicketStatus.IN_PROGRESS, "resolve");
+        requireAssignedTechnician(actor, "resolve");
+        this.resolutionNote = requiredText("resolution note", note, 1000);
+        this.resolvedAt = now;
+        this.status = TicketStatus.RESOLVED;
+    }
+
+    public void reopen(Actor actor, Instant now) {
+        requireStatus(TicketStatus.RESOLVED, "reopen");
+        if (!isRequester(actor)) {
+            throw new NotAllowedException("only the requester can reopen the ticket");
+        }
+        if (reopenCount >= MAX_REOPENS) {
+            throw new TicketRuleException("a ticket can be reopened at most " + MAX_REOPENS + " times");
+        }
+        this.reopenCount++;
+        this.status = TicketStatus.ASSIGNED;
+    }
+
+    public void close(Actor actor, Instant now) {
+        requireStatus(TicketStatus.RESOLVED, "close");
+        if (!isRequester(actor) && actor.role() != Role.SUPERVISOR) {
+            throw new NotAllowedException("only the requester or a supervisor can close the ticket");
+        }
+        this.status = TicketStatus.CLOSED;
+    }
+
+    private boolean isRequester(Actor actor) {
+        return actor.role() == Role.REQUESTER && actor.id() == requesterId;
+    }
+
+    private void requireStatus(TicketStatus expected, String action) {
+        if (status != expected) {
+            throw new TicketRuleException("cannot " + action + " a ticket in status " + status);
+        }
+    }
+
+    private void requireAssignedTechnician(Actor actor, String action) {
+        if (actor.role() != Role.TECHNICIAN || !Long.valueOf(actor.id()).equals(technicianId)) {
+            throw new NotAllowedException("only the assigned technician can " + action);
+        }
+    }
+
+    private static void requireRole(Actor actor, Role role, String action) {
+        if (actor.role() != role) {
+            throw new NotAllowedException("only " + role + " can " + action);
+        }
+    }
+
+    private static String requiredText(String field, String value, int maxLength) {
+        String trimmed = value == null ? "" : value.strip();
+        if (trimmed.isEmpty()) {
+            throw new IllegalArgumentException(field + " is required");
+        }
+        if (trimmed.length() > maxLength) {
+            throw new IllegalArgumentException(field + " must be at most " + maxLength + " characters");
+        }
+        return trimmed;
+    }
+
+    public long getRequesterId() {
+        return requesterId;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
+    }
+
+    public TicketStatus getStatus() {
+        return status;
+    }
+
+    public Optional<Priority> getPriority() {
+        return Optional.ofNullable(priority);
+    }
+
+    public Optional<Long> getTechnicianId() {
+        return Optional.ofNullable(technicianId);
+    }
+
+    public Optional<Instant> getAssignedAt() {
+        return Optional.ofNullable(assignedAt);
+    }
+
+    public Optional<String> getResolutionNote() {
+        return Optional.ofNullable(resolutionNote);
+    }
+
+    public Optional<Instant> getResolvedAt() {
+        return Optional.ofNullable(resolvedAt);
+    }
+
+    public int getReopenCount() {
+        return reopenCount;
+    }
+}

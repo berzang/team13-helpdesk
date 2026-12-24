@@ -16,6 +16,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -159,6 +161,7 @@ class TicketApiIntegrationTest {
 
     @Test
     void statusHistoryIsStoredInDatabase() throws Exception {
+        Instant before = Instant.now();
         long id = createTicket("Projector broken");
         setPriority(id, SUPERVISOR).andExpect(status().isOk());
         assign(id).andExpect(status().isOk());
@@ -177,6 +180,10 @@ class TicketApiIntegrationTest {
         entityManager.clear();
         Ticket reloaded = tickets.findById(id).orElseThrow();
 
+        assertThat(reloaded.getHistory()).extracting(StatusChange::from).containsExactly(
+                TicketStatus.NEW, TicketStatus.ASSIGNED, TicketStatus.IN_PROGRESS, TicketStatus.RESOLVED);
+        assertThat(reloaded.getHistory()).extracting(StatusChange::at)
+                .allSatisfy(at -> assertThat(at).isBetween(before, Instant.now()));
         assertThat(reloaded.getHistory()).extracting(StatusChange::to).containsExactly(
                 TicketStatus.ASSIGNED, TicketStatus.IN_PROGRESS, TicketStatus.RESOLVED, TicketStatus.CLOSED);
         assertThat(reloaded.getHistory()).extracting(StatusChange::actorId).containsExactly(

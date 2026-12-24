@@ -160,6 +160,10 @@ public class Ticket {
         this.status = newStatus;
     }
 
+    public boolean isVisibleTo(Actor actor) {
+        return actor.role() != Role.REQUESTER || isRequester(actor);
+    }
+
     private boolean isRequester(Actor actor) {
         return actor.role() == Role.REQUESTER && actor.id() == requesterId;
     }

@@ -3,16 +3,20 @@ package edu.team13.helpdesk.ticket.domain;
 import edu.team13.helpdesk.user.domain.Actor;
 import edu.team13.helpdesk.user.domain.Role;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Entity
@@ -59,6 +63,10 @@ public class Ticket {
 
     private Instant resolvedAt;
     private int reopenCount;
+
+    @ElementCollection
+    @OrderColumn(name = "position")
+    private List<StatusChange> history = new ArrayList<>();
 
     protected Ticket() {
     }
@@ -110,13 +118,13 @@ public class Ticket {
         }
         this.technicianId = technician.id();
         this.assignedAt = now;
-        this.status = TicketStatus.ASSIGNED;
+        changeStatus(TicketStatus.ASSIGNED, actor, now, null);
     }
 
     public void start(Actor actor, Instant now) {
         requireStatus(TicketStatus.ASSIGNED, "start work");
         requireAssignedTechnician(actor, "start work");
-        this.status = TicketStatus.IN_PROGRESS;
+        changeStatus(TicketStatus.IN_PROGRESS, actor, now, null);
     }
 
     public void resolve(Actor actor, String note, Instant now) {
@@ -124,7 +132,7 @@ public class Ticket {
         requireAssignedTechnician(actor, "resolve");
         this.resolutionNote = requiredText("resolution note", note, 1000);
         this.resolvedAt = now;
-        this.status = TicketStatus.RESOLVED;
+        changeStatus(TicketStatus.RESOLVED, actor, now, resolutionNote);
     }
 
     public void reopen(Actor actor, Instant now) {
@@ -136,7 +144,7 @@ public class Ticket {
             throw new TicketRuleException("a ticket can be reopened at most " + MAX_REOPENS + " times");
         }
         this.reopenCount++;
-        this.status = TicketStatus.ASSIGNED;
+        changeStatus(TicketStatus.ASSIGNED, actor, now, null);
     }
 
     public void close(Actor actor, Instant now) {
@@ -144,7 +152,12 @@ public class Ticket {
         if (!isRequester(actor) && actor.role() != Role.SUPERVISOR) {
             throw new NotAllowedException("only the requester or a supervisor can close the ticket");
         }
-        this.status = TicketStatus.CLOSED;
+        changeStatus(TicketStatus.CLOSED, actor, now, null);
+    }
+
+    private void changeStatus(TicketStatus newStatus, Actor actor, Instant now, String note) {
+        history.add(new StatusChange(status, newStatus, actor.id(), now, note));
+        this.status = newStatus;
     }
 
     private boolean isRequester(Actor actor) {
@@ -234,5 +247,9 @@ public class Ticket {
 
     public int getReopenCount() {
         return reopenCount;
+    }
+
+    public List<StatusChange> getHistory() {
+        return List.copyOf(history);
     }
 }

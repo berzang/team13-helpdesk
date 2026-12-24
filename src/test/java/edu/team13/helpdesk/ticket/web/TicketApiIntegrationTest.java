@@ -1,8 +1,12 @@
 package edu.team13.helpdesk.ticket.web;
 
 import com.jayway.jsonpath.JsonPath;
+import edu.team13.helpdesk.ticket.domain.StatusChange;
+import edu.team13.helpdesk.ticket.domain.Ticket;
+import edu.team13.helpdesk.ticket.domain.TicketStatus;
 import edu.team13.helpdesk.ticket.persistence.TicketRepository;
 import edu.team13.helpdesk.user.persistence.UserAccountRepository;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -11,6 +15,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
@@ -38,6 +44,9 @@ class TicketApiIntegrationTest {
 
     @Autowired
     UserAccountRepository users;
+
+    @Autowired
+    EntityManager entityManager;
 
     @Test
     void rejectsRequestWithoutLogin() throws Exception {
@@ -148,6 +157,38 @@ class TicketApiIntegrationTest {
         mvc.perform(post("/api/tickets/" + id + "/close").with(httpBasic(STUDENT, PASSWORD)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("CLOSED"));
+    }
+
+    @Test
+    void statusHistoryIsStoredInDatabase() throws Exception {
+        Instant before = Instant.now();
+        long id = createTicket("Projector broken");
+        setPriority(id, SUPERVISOR).andExpect(status().isOk());
+        assign(id).andExpect(status().isOk());
+        mvc.perform(post("/api/tickets/" + id + "/start").with(httpBasic(TECHNICIAN, PASSWORD)))
+                .andExpect(status().isOk());
+        mvc.perform(post("/api/tickets/" + id + "/resolve").with(httpBasic(TECHNICIAN, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"note": "Lamp replaced"}
+                                """))
+                .andExpect(status().isOk());
+        mvc.perform(post("/api/tickets/" + id + "/close").with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(status().isOk());
+
+        entityManager.flush();
+        entityManager.clear();
+        Ticket reloaded = tickets.findById(id).orElseThrow();
+
+        assertThat(reloaded.getHistory()).extracting(StatusChange::from).containsExactly(
+                TicketStatus.NEW, TicketStatus.ASSIGNED, TicketStatus.IN_PROGRESS, TicketStatus.RESOLVED);
+        assertThat(reloaded.getHistory()).extracting(StatusChange::at)
+                .allSatisfy(at -> assertThat(at).isBetween(before, Instant.now()));
+        assertThat(reloaded.getHistory()).extracting(StatusChange::to).containsExactly(
+                TicketStatus.ASSIGNED, TicketStatus.IN_PROGRESS, TicketStatus.RESOLVED, TicketStatus.CLOSED);
+        assertThat(reloaded.getHistory()).extracting(StatusChange::actorId).containsExactly(
+                userId(SUPERVISOR), userId(TECHNICIAN), userId(TECHNICIAN), userId(STUDENT));
+        assertThat(reloaded.getHistory().get(2).note()).isEqualTo("Lamp replaced");
     }
 
     @Test

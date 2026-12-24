@@ -160,6 +160,14 @@ public class Ticket {
         this.status = newStatus;
     }
 
+    public Instant getResponseDeadline() {
+        return createdAt.plus(getPriority().orElse(Priority.MEDIUM).getResponseTime());
+    }
+
+    public boolean isOverdue(Instant now) {
+        return status == TicketStatus.NEW && now.isAfter(getResponseDeadline());
+    }
+
     public boolean isVisibleTo(Actor actor) {
         return actor.role() != Role.REQUESTER || isRequester(actor);
     }

@@ -1,0 +1,164 @@
+﻿[INFO] Scanning for projects...
+[INFO] Loaded 25052 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ------------------------< edu.team13:helpdesk >-------------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ helpdesk ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ helpdesk ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 24 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ helpdesk ---
+[INFO] skip non existing resourceDirectory C:\Users\Mert\OneDrive\Belgeler\team13-helpdesk\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ helpdesk ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ helpdesk ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.team13.helpdesk.HelpdeskApplicationTests
+03:13:19.625 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.team13.helpdesk.HelpdeskApplicationTests]: HelpdeskApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+03:13:19.746 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.HelpdeskApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-25T03:13:20.226+03:00  INFO 7832 --- [helpdesk] [           main] e.t.helpdesk.HelpdeskApplicationTests    : Starting HelpdeskApplicationTests using Java 21.0.13.1 with PID 7832 (started by Mert in C:\Users\Mert\OneDrive\Belgeler\team13-helpdesk)
+2026-12-25T03:13:20.231+03:00  INFO 7832 --- [helpdesk] [           main] e.t.helpdesk.HelpdeskApplicationTests    : No active profile set, falling back to 1 default profile: "default"
+2026-12-25T03:13:21.314+03:00  INFO 7832 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-25T03:13:21.384+03:00  INFO 7832 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 56 ms. Found 2 JPA repository interfaces.
+2026-12-25T03:13:22.482+03:00  INFO 7832 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-25T03:13:22.699+03:00  INFO 7832 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-25T03:13:23.497+03:00  INFO 7832 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-25T03:13:23.534+03:00  INFO 7832 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-25T03:13:23.719+03:00  INFO 7832 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-25T03:13:23.721+03:00  INFO 7832 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-25T03:13:23.790+03:00  INFO 7832 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-25T03:13:24.900+03:00  INFO 7832 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-25T03:13:24.982+03:00  INFO 7832 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-25T03:13:25.095+03:00  INFO 7832 --- [helpdesk] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-25T03:13:25.778+03:00  INFO 7832 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-25T03:13:26.928+03:00  INFO 7832 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-25T03:13:27.016+03:00  INFO 7832 --- [helpdesk] [           main] e.t.helpdesk.HelpdeskApplicationTests    : Started HelpdeskApplicationTests in 7.111 seconds (process running for 8.639)
+.\mvnw.cmd : Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future re
+leases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javado
+c.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+At line:2 char:1
++ .\mvnw.cmd -B test 2>&1 | Out-File -Encoding utf8 docs\tdd\SR-16-gree ...
++ ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Mockito is curr...ockito.html#0.3:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: A Java agent has been loaded dynamically (C:\Users\Mert\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\
+byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has bee
+n appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.699 s -- in edu.team13.helpdesk.HelpdeskApplicationTests
+[INFO] Running edu.team13.helpdesk.ticket.domain.DashboardSummaryTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 s -- in edu.team13.helpdesk.ticket.domain.DashboardSummaryTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketDeadlineTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in edu.team13.helpdesk.ticket.domain.TicketDeadlineTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketHistoryTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in edu.team13.helpdesk.ticket.domain.TicketHistoryTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.092 s -- in edu.team13.helpdesk.ticket.domain.TicketTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketVisibilityTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.team13.helpdesk.ticket.domain.TicketVisibilityTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+[INFO] Running edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+2026-12-25T03:13:28.344+03:00  INFO 7832 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest]: TicketApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-25T03:13:28.388+03:00  INFO 7832 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-25T03:13:28.423+03:00  INFO 7832 --- [helpdesk] [           main] e.t.h.t.web.TicketApiIntegrationTest     : Starting TicketApiIntegrationTest using Java 21.0.13.1 with PID 7832 (started by Mert in C:\Users\Mert\OneDrive\Belgeler\team13-helpdesk)
+2026-12-25T03:13:28.423+03:00  INFO 7832 --- [helpdesk] [           main] e.t.h.t.web.TicketApiIntegrationTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-25T03:13:28.763+03:00  INFO 7832 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-25T03:13:28.785+03:00  INFO 7832 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 19 ms. Found 2 JPA repository interfaces.
+2026-12-25T03:13:28.917+03:00  INFO 7832 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-25T03:13:28.953+03:00  INFO 7832 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-25T03:13:28.954+03:00  INFO 7832 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-25T03:13:28.956+03:00  INFO 7832 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-25T03:13:28.956+03:00  INFO 7832 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-25T03:13:28.957+03:00  INFO 7832 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-25T03:13:29.035+03:00  INFO 7832 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-25T03:13:29.052+03:00  INFO 7832 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-25T03:13:29.155+03:00  INFO 7832 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-25T03:13:29.343+03:00  INFO 7832 --- [helpdesk] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-25T03:13:29.344+03:00  INFO 7832 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-25T03:13:29.348+03:00  INFO 7832 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-25T03:13:29.352+03:00  INFO 7832 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 8 ms
+2026-12-25T03:13:29.387+03:00  INFO 7832 --- [helpdesk] [           main] e.t.h.t.web.TicketApiIntegrationTest     : Started TicketApiIntegrationTest in 0.993 seconds (process running for 11.01)
+2026-12-25T03:13:29.778+03:00  INFO 7832 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: request body is not valid JSON
+2026-12-25T03:13:31.338+03:00  INFO 7832 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: technician already has 5 open tickets
+2026-12-25T03:13:31.520+03:00  INFO 7832 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: category must be one of: HARDWARE, SOFTWARE, NETWORK, ACCOUNT
+2026-12-25T03:13:31.668+03:00  INFO 7832 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can set priority
+2026-12-25T03:13:32.224+03:00  INFO 7832 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: priority must be one of: LOW, MEDIUM, HIGH
+2026-12-25T03:13:32.296+03:00  INFO 7832 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: title is required
+2026-12-25T03:13:32.799+03:00  INFO 7832 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 999999 not found
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.462 s -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 88, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  20.468 s
+[INFO] Finished at: 2026-12-25T03:13:32+03:00
+[INFO] ------------------------------------------------------------------------

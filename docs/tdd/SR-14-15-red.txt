@@ -1,0 +1,89 @@
+﻿[INFO] Scanning for projects...
+[INFO] Loaded 25052 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ------------------------< edu.team13:helpdesk >-------------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ helpdesk ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ helpdesk ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 23 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ helpdesk ---
+[INFO] skip non existing resourceDirectory C:\Users\alhmo\abdulatif-helpdesk\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ helpdesk ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[26,26] cannot find symbol
+  symbol:   method getResponseDeadline()
+  location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[33,26] cannot find symbol
+  symbol:   method getResponseDeadline()
+  location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[40,26] cannot find symbol
+  symbol:   method getResponseDeadline()
+  location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[47,26] cannot find symbol
+  symbol:   method getResponseDeadline()
+  location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[56,26] cannot find symbol
+  symbol:   method getResponseDeadline()
+  location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[63,26] cannot find symbol
+  symbol:   method isOverdue(java.time.Instant)
+  location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[70,26] cannot find symbol
+  symbol:   method isOverdue(java.time.Instant)
+  location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[78,26] cannot find symbol
+  symbol:   method isOverdue(java.time.Instant)
+  location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[INFO] 8 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.084 s
+[INFO] Finished at: 2026-12-25T02:05:58+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:testCompile (default-testCompile) on project helpdesk: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[26,26] cannot find symbol
+[ERROR]   symbol:   method getResponseDeadline()
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[33,26] cannot find symbol
+[ERROR]   symbol:   method getResponseDeadline()
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[40,26] cannot find symbol
+[ERROR]   symbol:   method getResponseDeadline()
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[47,26] cannot find symbol
+[ERROR]   symbol:   method getResponseDeadline()
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[56,26] cannot find symbol
+[ERROR]   symbol:   method getResponseDeadline()
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[63,26] cannot find symbol
+[ERROR]   symbol:   method isOverdue(java.time.Instant)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[70,26] cannot find symbol
+[ERROR]   symbol:   method isOverdue(java.time.Instant)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] /C:/Users/alhmo/abdulatif-helpdesk/src/test/java/edu/team13/helpdesk/ticket/domain/TicketDeadlineTest.java:[78,26] cannot find symbol
+[ERROR]   symbol:   method isOverdue(java.time.Instant)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

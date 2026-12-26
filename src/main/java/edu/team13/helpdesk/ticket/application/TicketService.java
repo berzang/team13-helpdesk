@@ -37,13 +37,19 @@ public class TicketService {
     }
 
     @Transactional(readOnly = true)
-    public List<Ticket> findAll() {
-        return tickets.findAllByOrderByCreatedAtDesc();
+    public List<Ticket> findVisible(Actor actor) {
+        return tickets.findAllByOrderByCreatedAtDesc().stream()
+                .filter(ticket -> ticket.isVisibleTo(actor))
+                .toList();
     }
 
     @Transactional(readOnly = true)
-    public Ticket find(long id) {
-        return tickets.findById(id).orElseThrow(() -> new NotFoundException("ticket " + id + " not found"));
+    public Ticket findVisible(long id, Actor actor) {
+        Ticket ticket = find(id);
+        if (!ticket.isVisibleTo(actor)) {
+            throw ticketNotFound(id);
+        }
+        return ticket;
     }
 
     public Ticket setPriority(long id, Actor actor, Priority priority) {
@@ -84,6 +90,14 @@ public class TicketService {
         Ticket ticket = find(id);
         ticket.close(actor, now());
         return ticket;
+    }
+
+    private Ticket find(long id) {
+        return tickets.findById(id).orElseThrow(() -> ticketNotFound(id));
+    }
+
+    private static NotFoundException ticketNotFound(long id) {
+        return new NotFoundException("ticket " + id + " not found");
     }
 
     private Instant now() {

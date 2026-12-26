@@ -17,6 +17,7 @@ import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
@@ -33,6 +34,7 @@ class TicketApiIntegrationTest {
 
     private static final String PASSWORD = "demo1234";
     private static final String STUDENT = "student@helpdesk.test";
+    private static final String OTHER_REQUESTER = "staff@helpdesk.test";
     private static final String SUPERVISOR = "supervisor@helpdesk.test";
     private static final String TECHNICIAN = "tech1@helpdesk.test";
 
@@ -208,8 +210,47 @@ class TicketApiIntegrationTest {
                 .andExpect(jsonPath("$.status").value("NEW"));
     }
 
+    @Test
+    void requesterCannotOpenTicketOfAnotherRequester() throws Exception {
+        long id = createTicket("Projector broken");
+
+        mvc.perform(get("/api/tickets/" + id).with(httpBasic(OTHER_REQUESTER, PASSWORD)))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("ticket " + id + " not found"));
+    }
+
+    @Test
+    void requesterListContainsOnlyOwnTickets() throws Exception {
+        long foreign = createTicket("Projector broken");
+        long own = createTicket(OTHER_REQUESTER, "Printer jam");
+
+        assertThat(listedIds(OTHER_REQUESTER)).contains(own).doesNotContain(foreign);
+    }
+
+    @Test
+    void technicianAndSupervisorSeeTicketsOfAllRequesters() throws Exception {
+        long first = createTicket("Projector broken");
+        long second = createTicket(OTHER_REQUESTER, "Printer jam");
+
+        assertThat(listedIds(TECHNICIAN)).contains(first, second);
+        assertThat(listedIds(SUPERVISOR)).contains(first, second);
+        mvc.perform(get("/api/tickets/" + first).with(httpBasic(TECHNICIAN, PASSWORD))).andExpect(status().isOk());
+    }
+
+    private List<Long> listedIds(String user) throws Exception {
+        String body = mvc.perform(get("/api/tickets").with(httpBasic(user, PASSWORD)))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        List<Number> ids = JsonPath.read(body, "$[*].id");
+        return ids.stream().map(Number::longValue).toList();
+    }
+
     private long createTicket(String title) throws Exception {
-        String body = mvc.perform(post("/api/tickets").with(httpBasic(STUDENT, PASSWORD))
+        return createTicket(STUDENT, title);
+    }
+
+    private long createTicket(String user, String title) throws Exception {
+        String body = mvc.perform(post("/api/tickets").with(httpBasic(user, PASSWORD))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"title": "%s", "description": "Does not turn on", "category": "HARDWARE", "location": "B204"}

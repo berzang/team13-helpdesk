@@ -1,0 +1,27 @@
+Command: ./mvnw -B test
+Date: 2026-12-25T20:56:55+03:00
+Result: exit code 1
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.18 s -- in edu.team13.helpdesk.HelpdeskApplicationTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.120 s -- in edu.team13.helpdesk.ticket.domain.DashboardSummaryTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in edu.team13.helpdesk.ticket.domain.TicketDeadlineTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.056 s -- in edu.team13.helpdesk.ticket.domain.TicketHistoryTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.074 s -- in edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.149 s -- in edu.team13.helpdesk.ticket.domain.TicketTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in edu.team13.helpdesk.ticket.domain.TicketVisibilityTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+[ERROR] Tests run: 15, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 8.114 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.requesterCannotOpenTicketOfAnotherRequester -- Time elapsed: 0.775 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.requesterListContainsOnlyOwnTickets -- Time elapsed: 0.411 s <<< FAILURE!
+[ERROR]   TicketApiIntegrationTest.requesterCannotOpenTicketOfAnotherRequester:218 Status expected:<404> but was:<200>
+[ERROR]   TicketApiIntegrationTest.requesterListContainsOnlyOwnTickets:227 
+[ERROR] Tests run: 91, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+[ERROR] Failures: 
+Expecting
+  [10L, 9L]
+not to contain
+  [9L]
+but found
+

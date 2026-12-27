@@ -160,7 +160,7 @@ State on 2026-12-27. API = `TicketApiIntegrationTest`.
 | SR-04 | `TicketAssignmentTest` (priority tests), API `requesterCannotSetPriority`, `rejectsUnknownPriorityWithClearMessage` |
 | SR-05 | `TicketAssignmentTest`, API `ticketGoesThroughWholeLifecycle` |
 | SR-06 | `TicketAssignmentTest` (4 and 5 open tickets), API `rejectsSixthOpenTicketForTechnicianWithConflict` |
-| SR-07 | `ParallelAssignmentTest` (same technician, different tickets); same ticket: no own test yet |
+| SR-07 | `ParallelAssignmentTest.secondAssignmentIsRejectedWhileFirstOneIsNotCommitted` (same technician), `sameTicketIsAssignedOnlyOnce` (same ticket) |
 | SR-08 | `TicketAssignmentTest`, `TicketWorkflowTest`, `TicketReopenCloseTest` (wrong-status tests, incl. `cannotResolveNewTicket`) |
 | SR-09, SR-10 | `TicketWorkflowTest`, API `ticketGoesThroughWholeLifecycle` |
 | SR-11 | `TicketReopenCloseTest`; no integration test yet |
@@ -168,7 +168,7 @@ State on 2026-12-27. API = `TicketApiIntegrationTest`.
 | SR-13 | `TicketHistoryTest`, API `statusHistoryIsStoredInDatabase`, `historyListsStatusChangesInOrder` |
 | SR-14, SR-15 | `TicketDeadlineTest`, API `ticketShowsResponseDeadlineOfItsPriority`, `onlyUnansweredTicketAfterItsDeadlineIsOverdue` |
 | SR-16 | `DashboardSummaryTest`, API `dashboardShowsCountsToSupervisor`, `dashboardIsForbiddenForOtherRoles` |
-| SR-17 | API `rejectsRequestWithoutLogin`, `wrongPasswordCreatesNoSession` |
+| SR-17 | API `rejectsRequestWithoutLogin`, `LoginSessionTest` |
 | SR-18 | `TicketVisibilityTest`, API `requesterCannotOpenTicketOfAnotherRequester`, `actionOnTicketOfAnotherRequesterReturnsNotFound`, `historyOfAnotherRequesterReturnsNotFound`, `requesterListContainsOnlyOwnTickets`, `technicianAndSupervisorSeeTicketsOfAllRequesters` |
 | NFR-01 | API `listReturnsTwentyNewestTicketsByDefault`, `listReturnsRequestedPage`, `sessionOfFirstRequestReplacesPasswordCheck`; official load measurement open |
 | NFR-03 | API `healthCheckIsPublic` (endpoint only; deployment check open) |

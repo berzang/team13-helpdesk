@@ -18,7 +18,7 @@ flowchart TB
         Web[ticket/web: TicketController, DashboardController, request and response records]
         Err[common/web: ApiExceptionHandler]
         App1[ticket/application: TicketService, transactions, clock]
-        Dom[ticket/domain + user/domain: Ticket rules, Actor, enums]
+        Dom[ticket/domain + user/domain: Ticket rules, DashboardSummary, Actor, enums]
         Per[ticket/persistence + user/persistence: Spring Data repositories]
         Health["Actuator: GET /actuator/health, public"]
     end
@@ -26,6 +26,7 @@ flowchart TB
 
     Client -->|HTTP + JSON| Sec --> Web --> App1 --> Dom
     App1 --> Per --> DB
+    Per --> Dom
     Web -. exceptions .-> Err
     Client --> Health
 ```
@@ -38,7 +39,7 @@ flowchart TB
 | `user/domain` | Who is acting | `Actor(id, role)`, `Role` | – |
 | `ticket/application` | One use case per method: load, call the rule, save, inside one transaction; supplies the current time and the technician's workload; hides tickets the user may not see; locks the technician during an assignment | `TicketService` | domain, persistence, `Clock` |
 | `ticket/persistence`, `user/persistence` | Store and query tickets and users | `TicketRepository`, `UserAccountRepository` | domain, Spring Data JPA |
-| `ticket/web` | HTTP mapping only: read JSON, call the service, return JSON | REST API `/api/tickets` and `/api/dashboard` (see [SRS §5](../requirements/srs.md#5-external-interfaces)) | application |
+| `ticket/web` | HTTP mapping only: read JSON, call the service, return JSON | REST API `/api/tickets` and `/api/dashboard` (see [SRS §5](../requirements/srs.md#5-external-interfaces)) | application, domain (returns `StatusChange` and `DashboardSummary` directly), `config` (logged-in user) |
 | `common/web` | Turn exceptions into HTTP status and a readable message | `ProblemDetail` JSON (`title`, `detail`, `status`) | exceptions of domain and application |
 | `config` | Login, password hashing, clock, synthetic demo users | `SecurityFilterChain`, `UserDetailsService`, `Clock` | user persistence, Spring Security |
 
@@ -50,7 +51,7 @@ Error mapping: invalid input 400 · not logged in 401 · not allowed 403 · not 
 | --- | --- | --- | --- | --- |
 | AD-01 | **Rich domain model**: rules inside `Ticket`, not in the service or controller | Rules in `TicketService` (anemic model) | One place per rule; rules testable in milliseconds without Spring; TDD cycles stay small; the same rule holds for API and UI | `Ticket` grows with every rule; it needs a protected no-arg constructor and non-final fields for JPA |
 | AD-02 | **Time and workload passed in as parameters** (`Instant now`, `int openTickets`) | Domain reads `Instant.now()` and queries the repository itself | Deterministic tests for deadline boundaries (SR-14, SR-15) and the 5-ticket limit (SR-06) | The service must remember to pass the correct values; a wrong count would break SR-06 silently, so it is covered by an integration test |
-| AD-03 | **HTTP Basic login that starts a session of 30 minutes, CSRF protection off** (changed in 0.2, before: stateless) | Stateless HTTP Basic, JWT, form login | BCrypt is slow on purpose. When every request checked the password, the ticket list did not reach NFR-01 (trial with 50 users: p95 2286 ms, with session 56 ms) | The server keeps sessions in memory, so they are lost after a restart. A session cookie can be misused by other sites, so it is `HttpOnly` and `SameSite=Strict`. HTTPS is required outside localhost |
+| AD-03 | **HTTP Basic login that starts a session of 30 minutes, CSRF protection off** (changed in 0.2, before: stateless) | Stateless HTTP Basic, JWT, form login | BCrypt is slow on purpose. When every request checked the password, the ticket list did not reach NFR-01 (trial with 50 users: p95 2286 ms, with session 56 ms) | The server keeps sessions in memory, so they are lost after a restart. A session cookie can be misused by other sites, so it is `HttpOnly` and `SameSite=Strict`. A failed login must not create a session (`LoginSessionTest`). HTTPS is required outside localhost |
 | AD-04 | **Optimistic locking (`@Version`) for a ticket, row lock on the technician for an assignment** (changed in 0.2, before: only `@Version`) | Only `@Version`; a workload counter in the user row | `@Version` holds no lock while a user thinks. It cannot protect the 5-ticket limit, because two assignments change two different tickets (defect D-02). The row lock is held only for one short transaction | Assignments to the same technician run one after another; assignments to other technicians do not wait |
 | AD-05 | **H2 in memory first, PostgreSQL in the test deployment** | PostgreSQL from day one | No installation for team members; fast tests | Database differences may show up late; mitigated by running the integration tests against PostgreSQL in Docker (planned) |
 | AD-06 | **One deployable application** (modular monolith with feature packages) | Separate services | Small team, one database, simple CI and deployment | Packages must be kept apart by discipline, not by the build |
@@ -61,7 +62,7 @@ Error mapping: invalid input 400 · not logged in 401 · not allowed 403 · not 
 
 - Java 21, Spring Boot 4.2, Maven wrapper; must build with `./mvnw verify` on GitHub Actions.
 - Only synthetic data; demo password comes from `DEMO_PASSWORD` (default `demo1234`).
-- Health endpoint public for the deployment smoke test (NFR-03); every other endpoint needs a login (SR-17).
+- `/actuator/health` (deployment smoke test, NFR-03) and `/actuator/info` are public; every other endpoint needs a login (SR-17).
 
 ## 5. Change history
 

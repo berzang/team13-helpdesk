@@ -157,6 +157,8 @@ Conditions are checked in this order; the first rule that matches decides.
 
 All endpoints except `/actuator/health` and `/actuator/info` require a login. The first request uses HTTP Basic and starts a session of 30 minutes; later requests can send the session cookie instead of the password. Request and response bodies are JSON. Errors use `application/problem+json` with `title`, `status` and `detail`, except 401, which has no body.
 
+Error codes: 400 invalid input · 401 no valid login · 403 role or person not allowed · 404 ticket or user not found, or ticket not visible · 409 rule violated or ticket changed by someone else at the same time.
+
 | Method and path | Role | Body | Success | Requirements |
 | --- | --- | --- | --- | --- |
 | `POST /api/tickets` | Requester (role not enforced yet, G-3) | `{title, description, category, location}` | 201 ticket | SR-01 … SR-03 |
@@ -207,15 +209,15 @@ A simple browser UI is planned on top of the same API (requester form, technicia
   6. Sara closes T1 → CLOSED.
 - **Exceptions:** In step 3 technician Deniz tries to resolve T1 → 403, T1 stays IN_PROGRESS. In step 3 Tarik sends a blank note → 400, T1 stays IN_PROGRESS.
 - **Final state:** T1 CLOSED, reopen count 1, Tarik back to 2 open tickets; no further status change is accepted.
-- **Requirements:** SR-01, SR-03 … SR-05, SR-09 … SR-12. Covered by `TicketApiIntegrationTest.ticketGoesThroughWholeLifecycle` (without reopen) and the domain tests.
+- **Requirements:** SR-01, SR-03 … SR-05, SR-09 … SR-12, SR-14. Covered by `TicketApiIntegrationTest.ticketGoesThroughWholeLifecycle` (without reopen) and the domain tests.
 
 ### SC-02 Workload limit and concurrent assignment
 - **Initial state:** Technician Tarik has 4 open tickets. Tickets T5 and T6 are NEW with priority set.
 - **Normal flow:** Selin assigns T5 to Tarik → ASSIGNED, Tarik has 5. Selin tries to assign T6 to Tarik → 409 "technician already has 5 open tickets", T6 stays NEW and is assigned to Deniz instead.
-- **Concurrent activity (alternative to the last step):** Two supervisors open T6 at the same time and both assign it to Deniz. The first request succeeds. The second fails with 409: "cannot assign a ticket in status ASSIGNED" if it reads the ticket after the first one saved, or "the ticket was changed by someone else" if both read it before either saved (SR-07, `@Version`). T6 is assigned exactly once.
+- **Concurrent activity (alternative to the last step):** Two supervisors open T6 at the same time and both assign it, to Deniz or to different technicians. The first request succeeds. The second fails with 409: "cannot assign a ticket in status ASSIGNED" if it reads the ticket after the first one saved, or "the ticket was changed by someone else" if both read it before either saved (SR-07, `@Version`). T6 is assigned exactly once.
 - **Concurrent activity with different tickets:** Two supervisors assign **different** tickets to Tarik at the same moment while he has 4. The second request waits until the first one is finished, counts 5 and gets 409. Before the fix of defect [D-02](../defects/defect-log.md) both could succeed.
 - **Final state:** Tarik has at most 5 open tickets; every rejected ticket is unchanged.
-- **Requirements:** SR-05, SR-06, SR-07. Covered by `rejectsSixthOpenTicketForTechnicianWithConflict` and `ParallelAssignmentTest`; the case of the same ticket has no own test yet.
+- **Requirements:** SR-05, SR-06, SR-07. Covered by `rejectsSixthOpenTicketForTechnicianWithConflict` and `ParallelAssignmentTest` (different tickets and the same ticket).
 
 ### SC-03 Overdue ticket on the dashboard
 - **Initial state:** It is 09:00. Ticket T7 (no priority, so MEDIUM deadline 24 h) was created yesterday at 08:00 and is still NEW. Ticket T8 HIGH was created today at 05:00 and is NEW.

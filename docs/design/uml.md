@@ -4,7 +4,7 @@
 | --- | --- |
 | Version | 0.2 |
 | Date | 2026-12-27 |
-| Based on | [Requirements register v1.1](../requirements/requirements.md), code after TDD cycle 14 (branch `KAN-17-read-api`) |
+| Based on | [Requirements register v1.1](../requirements/requirements.md), code after TDD cycle 15 (branch `KAN-17-read-api`) |
 
 Diagrams are written in Mermaid so they are versioned with the code and rendered by GitHub. Everything shown in version 0.2 is implemented. How the models changed is listed in the [Model history](#model-history).
 
@@ -59,8 +59,8 @@ Every use case includes *Log in* (SR-17); only three include arrows are drawn to
 
 | Use case | Actor | Requirements |
 | --- | --- | --- |
-| Report problem | Requester | UR-01, SR-01, SR-02, SR-03 |
-| View tickets | Requester (own tickets), Technician, Supervisor | UR-01, SR-14, SR-15, SR-18 |
+| Report problem | Requester (the other roles are not blocked yet, gap [G-3](#7-known-gaps-and-limitations)) | UR-01, SR-01, SR-02, SR-03 |
+| View tickets | Requester (own tickets), Technician, Supervisor | UR-01, UR-05, SR-14, SR-15, SR-18 |
 | Set priority | Supervisor | UR-02, SR-04 |
 | Assign ticket | Supervisor | UR-02, SR-05, SR-06, SR-07 |
 | Start work, Resolve with note | Technician (assigned) | UR-03, SR-09, SR-10 |
@@ -75,15 +75,15 @@ The diagram shows **who may start** a use case. It does not define the full auth
 
 ## 2. Class diagram (core domain)
 
-Only domain and persistence classes that carry project decisions are shown; Spring framework classes are left out.
+Only domain and persistence classes that carry project decisions are shown, and of the simple getters only `getHistory`; Spring framework classes are left out.
 
 ```mermaid
 classDiagram
     direction LR
 
     class Ticket {
-        +MAX_OPEN_TICKETS_PER_TECHNICIAN = 5
-        +MAX_REOPENS = 2
+        +int MAX_OPEN_TICKETS_PER_TECHNICIAN = 5$
+        +int MAX_REOPENS = 2$
         -Long id
         -long version
         -long requesterId
@@ -99,7 +99,7 @@ classDiagram
         -String resolutionNote
         -Instant resolvedAt
         -int reopenCount
-        +create(Actor, title, description, Category, location, Instant)$ Ticket
+        +create(Actor requester, String title, String description, Category, String location, Instant)$ Ticket
         +setPriority(Actor, Priority)
         +assign(Actor, Actor technician, int openTickets, Instant)
         +start(Actor, Instant)
@@ -177,6 +177,8 @@ classDiagram
     UserAccount "1" <-- "0..*" Ticket : requested by
     UserAccount "0..1" <-- "0..*" Ticket : assigned technician
     Ticket "1" *-- "0..*" StatusChange : history
+    UserAccount "1" <-- "0..*" StatusChange : changed by
+    StatusChange --> "2" TicketStatus : from, to
     Ticket --> TicketStatus
     Ticket --> "0..1" Priority
     Ticket --> Category
@@ -191,7 +193,7 @@ classDiagram
 
 - **Rules live in `Ticket`.** Every state-changing method checks *who* acts (`NotAllowedException` → 403) and *whether the rule allows it* (`TicketRuleException` → 409) before it changes any field. A rejected request therefore leaves the ticket unchanged (SR-04, SR-06, SR-08).
 - **`Actor` instead of `UserAccount` in the domain.** The domain only needs id and role; it never sees email or password hash (NFR-04) and can be tested without a database.
-- **References by id.** `Ticket` stores `requesterId` and `technicianId` instead of object references. The multiplicities above are the logical relationships; the code keeps the aggregate small and avoids loading users for every ticket.
+- **References by id.** `Ticket` stores `requesterId` and `technicianId` instead of object references, and `StatusChange` stores `actorId`. The multiplicities above are the logical relationships; the code keeps the aggregate small and avoids loading users for every ticket.
 - **Workload is passed in.** `assign` receives the technician's current open-ticket count from the service, so the domain stays free of queries and the 5-ticket boundary is unit-tested (SR-06).
 - **Time is passed in.** Every status method takes `Instant now`; tests use fixed times and check the SR-14/SR-15 deadline boundaries exactly.
 - **The deadline is calculated, not stored.** `getResponseDeadline` adds the response time of the priority (4, 24 or 72 hours) to the creation time. A new priority therefore changes the deadline at once and no second value can become wrong.
@@ -221,8 +223,9 @@ stateDiagram-v2
 
 - Any event not drawn from a state is rejected with 409 and the ticket keeps its state (SR-08). Example: `close` in ASSIGNED.
 - If the state fits but the **actor** is wrong, the request is rejected with 403 (for example another technician calls `start`). Another requester gets 404 for every action, because the ticket is hidden from them (SR-18). `start`, `resolve`, `reopen` and `close` check the state first; `assign` checks the role first.
+- A missing or too long resolution note is invalid input: 400, and the ticket stays IN_PROGRESS (SR-10).
 - `setPriority` is not a transition. The code currently accepts it in every state, including CLOSED (see [§7](#7-known-gaps-and-limitations)).
-- After reopen the ticket goes back to the **same technician** (SR-11), which is why the target is ASSIGNED and not NEW.
+- After reopen the ticket goes back to the **same technician** (SR-11), which is why the target is ASSIGNED and not NEW. The last resolution note stays visible until the next one replaces it; the history keeps all notes.
 - The diagram matches the [transition table](../requirements/requirements.md#status-transition-table) one to one, and each transition has unit tests in `TicketAssignmentTest`, `TicketWorkflowTest` and `TicketReopenCloseTest`.
 
 ---
@@ -246,7 +249,7 @@ sequenceDiagram
     TR-->>Sv: ticket (404 if missing or not visible to the actor)
     Sv->>UR: findWithLockById(technicianId)
     Note over Sv,UR: Locks the technician row until the transaction ends.<br/>A parallel assignment to the same technician waits here (SR-07)
-    UR-->>Sv: userAccount.toActor()
+    UR-->>Sv: userAccount.toActor() (404 if missing)
     Sv->>TR: countByTechnicianIdAndStatusIn(technicianId, {ASSIGNED, IN_PROGRESS})
     TR-->>Sv: openTickets
     Sv->>T: assign(actor, technician, openTickets, now)
@@ -272,6 +275,8 @@ The other rejections (status not NEW, no priority, target not a technician) foll
 
 **Two assignments at the same time.** The count is only correct if no other assignment to this technician is still open. The second request therefore waits for the lock, counts again after the first one is committed and takes the "limit reached" path. Without the lock both requests were accepted (defect [D-02](../defects/defect-log.md)). `ParallelAssignmentTest` checks this path.
 
+**The same ticket twice at the same time.** If two supervisors give one ticket to two technicians, the lock does not help, because it is not the same technician. Here `version` protects the ticket: the second request gets 409 "the ticket was changed by someone else, reload and try again" (`concurrentChange` in `ApiExceptionHandler`), checked by `ParallelAssignmentTest.sameTicketIsAssignedOnlyOnce`.
+
 ---
 
 ## 5. Sequence diagram: report a problem (normal and invalid-input paths)
@@ -290,11 +295,13 @@ sequenceDiagram
     alt no valid session and no or wrong login
         Sec-->>R: 401 Unauthorized (SR-17)
     else logged in
-        Sec->>C: create(user, body)
-        alt category is not a known value (defect D-01)
+        Sec->>C: request with the logged-in user
+        Note over C: Spring reads the JSON body before create() is called
+        alt category is not a known value (defect D-01) or the JSON is broken
             C->>H: HttpMessageNotReadableException
-            H-->>R: 400 "category must be one of: HARDWARE, SOFTWARE, NETWORK, ACCOUNT"
+            H-->>R: 400 {detail}, e.g. "category must be one of: HARDWARE, SOFTWARE, NETWORK, ACCOUNT"
         else body readable
+            Note over C: create(user, body)
             C->>Sv: create(actor, title, description, category, location)
             Sv->>T: Ticket.create(..., now)
             alt a field is missing or too long (SR-01)
@@ -313,7 +320,7 @@ sequenceDiagram
     end
 ```
 
-No ticket is stored on any rejected path (checked by `rejectsInvalidTicketWithBadRequest` and `rejectsUnknownCategoryWithClearMessage`).
+No ticket is stored on any rejected path (checked by `rejectsInvalidTicketWithBadRequest`, `rejectsUnknownCategoryWithClearMessage` and `rejectsMalformedJsonWithClearMessage`).
 
 ---
 
@@ -323,8 +330,8 @@ No ticket is stored on any rejected path (checked by `rejectsInvalidTicketWithBa
 | --- | --- |
 | Use case | UR-01 … UR-07, SR-17 |
 | Class | SR-01 … SR-16, SR-18, NFR-04 (no password in the domain), SR-07 (`version`) |
-| State | SR-03, SR-05, SR-06, SR-08 … SR-12, transition table |
-| Sequence: assign | SR-05, SR-06, SR-07 (lock), SR-17, SR-18, defect D-02 |
+| State | SR-01, SR-03 … SR-06, SR-08 … SR-12, SR-15, transition table |
+| Sequence: assign | SR-05, SR-06, SR-07 (lock and `version`), SR-17, SR-18, defect D-02 |
 | Sequence: report | SR-01, SR-02, SR-03, SR-17, defect D-01 |
 
 ---
@@ -349,6 +356,6 @@ G-1 to G-4 were found while checking the models against the running application 
 | Version | Date | Change | Reason |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-22 | First version of all five diagrams | Drawn after TDD cycles 1–5 and the REST API (PR #1, PR #2), so they describe the existing code plus the planned SR-13 and SR-16 classes |
-| 0.2 | 2026-12-27 | Use case: history is open to everyone who may see the ticket. Class: `StatusChange`, `DashboardSummary`, deadline, overdue and visibility methods are real code. Sequence "assign": the technician row is locked before counting. Gap G-1 closed, G-5 and G-6 added | PR #3 (SR-13), PR #4 and #7 (SR-18), PR #5 (SR-14, SR-15), PR #6 (SR-16), PR #9 (D-02) and the read API |
+| 0.2 | 2026-12-27 | Use case: history is open to everyone who may see the ticket. Class: `StatusChange`, `DashboardSummary`, deadline, overdue and visibility methods are real code. Class: relations of `StatusChange` added. Sequence "assign": the technician row is locked before counting. Sequence "report": broken JSON is rejected before `create` is called. Gap G-1 closed, G-5 and G-6 added | PR #3 (SR-13), PR #4 and #7 (SR-18), PR #5 (SR-14, SR-15), PR #6 (SR-16), PR #9 (D-02) and the read API |
 
 Later changes to the models are added here together with the pull request that caused them.

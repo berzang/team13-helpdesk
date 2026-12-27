@@ -1,0 +1,28 @@
+Command: ./mvnw -B test
+Date: 2026-12-27T04:48:36+03:00
+Result: exit code 1
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.95 s -- in edu.team13.helpdesk.HelpdeskApplicationTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.189 s -- in edu.team13.helpdesk.ticket.domain.DashboardSummaryTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in edu.team13.helpdesk.ticket.domain.TicketDeadlineTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in edu.team13.helpdesk.ticket.domain.TicketHistoryTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.200 s -- in edu.team13.helpdesk.ticket.domain.TicketTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in edu.team13.helpdesk.ticket.domain.TicketVisibilityTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+[ERROR] Tests run: 21, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 8.926 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.actionOnTicketOfAnotherRequesterReturnsNotFound(String, String)[1] -- Time elapsed: 0.293 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.actionOnTicketOfAnotherRequesterReturnsNotFound(String, String)[2] -- Time elapsed: 0.298 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.actionOnTicketOfAnotherRequesterReturnsNotFound(String, String)[3] -- Time elapsed: 0.230 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.actionOnTicketOfAnotherRequesterReturnsNotFound(String, String)[4] -- Time elapsed: 0.233 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.actionOnTicketOfAnotherRequesterReturnsNotFound(String, String)[5] -- Time elapsed: 0.224 s <<< FAILURE!
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.actionOnTicketOfAnotherRequesterReturnsNotFound(String, String)[6] -- Time elapsed: 0.224 s <<< FAILURE!
+[ERROR]   TicketApiIntegrationTest.actionOnTicketOfAnotherRequesterReturnsNotFound:237 Status expected:<404> but was:<403>
+[ERROR]   TicketApiIntegrationTest.actionOnTicketOfAnotherRequesterReturnsNotFound:237 Status expected:<404> but was:<403>
+[ERROR]   TicketApiIntegrationTest.actionOnTicketOfAnotherRequesterReturnsNotFound:237 Status expected:<404> but was:<409>
+[ERROR]   TicketApiIntegrationTest.actionOnTicketOfAnotherRequesterReturnsNotFound:237 Status expected:<404> but was:<409>
+[ERROR]   TicketApiIntegrationTest.actionOnTicketOfAnotherRequesterReturnsNotFound:237 Status expected:<404> but was:<409>
+[ERROR]   TicketApiIntegrationTest.actionOnTicketOfAnotherRequesterReturnsNotFound:237 Status expected:<404> but was:<409>
+[ERROR] Tests run: 97, Failures: 6, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

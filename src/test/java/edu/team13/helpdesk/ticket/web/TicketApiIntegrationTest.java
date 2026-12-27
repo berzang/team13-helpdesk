@@ -8,9 +8,12 @@ import edu.team13.helpdesk.ticket.persistence.TicketRepository;
 import edu.team13.helpdesk.user.persistence.UserAccountRepository;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
@@ -24,6 +27,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.request;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -215,6 +219,21 @@ class TicketApiIntegrationTest {
         long id = createTicket("Projector broken");
 
         mvc.perform(get("/api/tickets/" + id).with(httpBasic(OTHER_REQUESTER, PASSWORD)))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("ticket " + id + " not found"));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"PUT, priority", "POST, assign", "POST, start", "POST, resolve", "POST, reopen", "POST, close"})
+    void actionOnTicketOfAnotherRequesterReturnsNotFound(String method, String action) throws Exception {
+        long id = createTicket("Projector broken");
+
+        mvc.perform(request(HttpMethod.valueOf(method), "/api/tickets/" + id + "/" + action)
+                        .with(httpBasic(OTHER_REQUESTER, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"priority": "HIGH", "technicianId": %d, "note": "Done"}
+                                """.formatted(userId(TECHNICIAN))))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").value("ticket " + id + " not found"));
     }

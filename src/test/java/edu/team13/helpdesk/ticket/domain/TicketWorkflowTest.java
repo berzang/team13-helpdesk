@@ -120,6 +120,15 @@ class TicketWorkflowTest {
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.ASSIGNED);
     }
 
+    @Test
+    void cannotResolveNewTicket() {
+        Ticket ticket = newTicket();
+
+        assertThatThrownBy(() -> ticket.resolve(technician, "Lamp replaced", RESOLVED))
+                .isInstanceOf(TicketRuleException.class);
+        assertThat(ticket.getStatus()).isEqualTo(TicketStatus.NEW);
+    }
+
     private Ticket newTicket() {
         return Ticket.create(requester, "Projector broken", "Projector in B204 does not turn on",
                 Category.HARDWARE, "B204", CREATED);

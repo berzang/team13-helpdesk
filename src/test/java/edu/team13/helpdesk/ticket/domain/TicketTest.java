@@ -64,6 +64,13 @@ class TicketTest {
     }
 
     @Test
+    void acceptsDescriptionOfExactly2000Characters() {
+        Ticket ticket = create("Projector broken", "a".repeat(2000), Category.HARDWARE, "B204");
+
+        assertThat(ticket.getDescription()).hasSize(2000);
+    }
+
+    @Test
     void rejectsDescriptionLongerThan2000Characters() {
         assertThatThrownBy(() -> create("Projector broken", "a".repeat(2001), Category.HARDWARE, "B204"))
                 .isInstanceOf(IllegalArgumentException.class)
@@ -84,6 +91,13 @@ class TicketTest {
         assertThatThrownBy(() -> create("Projector broken", "desc", Category.HARDWARE, location))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("location");
+    }
+
+    @Test
+    void acceptsLocationOfExactly50Characters() {
+        Ticket ticket = create("Projector broken", "desc", Category.HARDWARE, "a".repeat(50));
+
+        assertThat(ticket.getLocation()).hasSize(50);
     }
 
     @Test

@@ -1,0 +1,100 @@
+package edu.team13.helpdesk.ticket.application;
+
+import edu.team13.helpdesk.ticket.domain.Category;
+import edu.team13.helpdesk.ticket.domain.Priority;
+import edu.team13.helpdesk.ticket.domain.Ticket;
+import edu.team13.helpdesk.ticket.domain.TicketRuleException;
+import edu.team13.helpdesk.ticket.domain.TicketStatus;
+import edu.team13.helpdesk.ticket.persistence.TicketRepository;
+import edu.team13.helpdesk.user.domain.Actor;
+import edu.team13.helpdesk.user.domain.Role;
+import edu.team13.helpdesk.user.persistence.UserAccount;
+import edu.team13.helpdesk.user.persistence.UserAccountRepository;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.support.TransactionTemplate;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
+
+@SpringBootTest
+class ParallelAssignmentTest {
+
+    private static final Actor REQUESTER = new Actor(1L, Role.REQUESTER);
+    private static final Actor SUPERVISOR = new Actor(3L, Role.SUPERVISOR);
+
+    @Autowired
+    TicketService service;
+
+    @Autowired
+    TicketRepository tickets;
+
+    @Autowired
+    UserAccountRepository users;
+
+    @Autowired
+    TransactionTemplate transaction;
+
+    private final List<Long> ticketIds = new ArrayList<>();
+    private long technicianId;
+
+    @BeforeEach
+    void technicianHasFourOpenTickets() {
+        technicianId = users.save(new UserAccount("Parallel Technician", "parallel@helpdesk.test", "unused",
+                Role.TECHNICIAN)).getId();
+        for (int i = 0; i < 4; i++) {
+            service.assign(prioritizedTicket(), SUPERVISOR, technicianId);
+        }
+    }
+
+    @AfterEach
+    void removeTestData() {
+        tickets.deleteAllById(ticketIds);
+        users.deleteById(technicianId);
+    }
+
+    @Test
+    void secondAssignmentIsRejectedWhileFirstOneIsNotCommitted() {
+        long first = prioritizedTicket();
+        long second = prioritizedTicket();
+
+        CompletableFuture<Throwable> secondResult = transaction.execute(status -> {
+            service.assign(first, SUPERVISOR, technicianId);
+            tickets.flush();
+            CompletableFuture<Throwable> result = CompletableFuture.supplyAsync(
+                    () -> catchThrowable(() -> service.assign(second, SUPERVISOR, technicianId)));
+            waitUpToHalfASecond(result);
+            return result;
+        });
+
+        Throwable rejection = secondResult.join();
+        assertThat(openTicketsOfTechnician()).isEqualTo(Ticket.MAX_OPEN_TICKETS_PER_TECHNICIAN);
+        assertThat(rejection).isInstanceOf(TicketRuleException.class);
+        assertThat(tickets.findById(first).orElseThrow().getStatus()).isEqualTo(TicketStatus.ASSIGNED);
+        assertThat(tickets.findById(second).orElseThrow().getStatus()).isEqualTo(TicketStatus.NEW);
+    }
+
+    private long openTicketsOfTechnician() {
+        return tickets.countByTechnicianIdAndStatusIn(technicianId,
+                List.of(TicketStatus.ASSIGNED, TicketStatus.IN_PROGRESS));
+    }
+
+    private long prioritizedTicket() {
+        Ticket ticket = service.create(REQUESTER, "Projector broken", "Does not turn on", Category.HARDWARE, "B204");
+        ticketIds.add(ticket.getId());
+        service.setPriority(ticket.getId(), SUPERVISOR, Priority.MEDIUM);
+        return ticket.getId();
+    }
+
+    private static void waitUpToHalfASecond(CompletableFuture<?> result) {
+        result.copy().completeOnTimeout(null, 500, TimeUnit.MILLISECONDS).join();
+    }
+}

@@ -1,0 +1,23 @@
+Command: ./mvnw -B test
+Date: 2026-12-27T17:28:58+03:00
+Result: exit code 1
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 28.11 s -- in edu.team13.helpdesk.HelpdeskApplicationTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.186 s -- in edu.team13.helpdesk.ticket.domain.DashboardSummaryTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in edu.team13.helpdesk.ticket.domain.TicketDeadlineTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in edu.team13.helpdesk.ticket.domain.TicketHistoryTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.203 s -- in edu.team13.helpdesk.ticket.domain.TicketTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in edu.team13.helpdesk.ticket.domain.TicketVisibilityTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 s -- in edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.06 s -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.442 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.application.ParallelAssignmentTest
+[ERROR] edu.team13.helpdesk.ticket.application.ParallelAssignmentTest.secondAssignmentIsRejectedWhileFirstOneIsNotCommitted -- Time elapsed: 0.379 s <<< FAILURE!
+expected: 5L
+ but was: 6L
+[ERROR]   ParallelAssignmentTest.secondAssignmentIsRejectedWhileFirstOneIsNotCommitted:79 
+expected: 5L
+ but was: 6L
+[ERROR] Tests run: 98, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

@@ -150,22 +150,26 @@ Every other combination is rejected (SR-08).
 
 ## Traceability: system requirements to tests
 
-State on 2026-12-22. API = `TicketApiIntegrationTest`.
+State on 2026-12-27. API = `TicketApiIntegrationTest`.
 
 | Requirement | Tests |
 | --- | --- |
-| SR-01 | `TicketTest`, API `rejectsInvalidTicketWithBadRequest` |
+| SR-01 | `TicketTest` (incl. exactly 100, 2000 and 50 characters), API `rejectsInvalidTicketWithBadRequest` |
 | SR-02 | `TicketTest.rejectsMissingCategory`, API `rejectsUnknownCategoryWithClearMessage` |
 | SR-03 | `TicketTest.newTicketStartsAsNewWithoutPriorityOrTechnician`, API `requesterCreatesTicketThatIsStored` |
 | SR-04 | `TicketAssignmentTest` (priority tests), API `requesterCannotSetPriority`, `rejectsUnknownPriorityWithClearMessage` |
 | SR-05 | `TicketAssignmentTest`, API `ticketGoesThroughWholeLifecycle` |
 | SR-06 | `TicketAssignmentTest` (4 and 5 open tickets), API `rejectsSixthOpenTicketForTechnicianWithConflict` |
-| SR-07 | No test yet |
-| SR-08 | `TicketAssignmentTest`, `TicketWorkflowTest`, `TicketReopenCloseTest` (wrong-status tests) |
+| SR-07 | `ParallelAssignmentTest` (same technician, different tickets); same ticket: no own test yet |
+| SR-08 | `TicketAssignmentTest`, `TicketWorkflowTest`, `TicketReopenCloseTest` (wrong-status tests, incl. `cannotResolveNewTicket`) |
 | SR-09, SR-10 | `TicketWorkflowTest`, API `ticketGoesThroughWholeLifecycle` |
 | SR-11 | `TicketReopenCloseTest`; no integration test yet |
 | SR-12 | `TicketReopenCloseTest`, API `ticketGoesThroughWholeLifecycle` |
-| SR-13 to SR-16, SR-18 | Not implemented yet |
-| SR-17 | API `rejectsRequestWithoutLogin` |
+| SR-13 | `TicketHistoryTest`, API `statusHistoryIsStoredInDatabase`, `historyListsStatusChangesInOrder` |
+| SR-14, SR-15 | `TicketDeadlineTest`, API `ticketShowsResponseDeadlineOfItsPriority`, `onlyUnansweredTicketAfterItsDeadlineIsOverdue` |
+| SR-16 | `DashboardSummaryTest`, API `dashboardShowsCountsToSupervisor`, `dashboardIsForbiddenForOtherRoles` |
+| SR-17 | API `rejectsRequestWithoutLogin`, `wrongPasswordCreatesNoSession` |
+| SR-18 | `TicketVisibilityTest`, API `requesterCannotOpenTicketOfAnotherRequester`, `actionOnTicketOfAnotherRequesterReturnsNotFound`, `historyOfAnotherRequesterReturnsNotFound`, `requesterListContainsOnlyOwnTickets`, `technicianAndSupervisorSeeTicketsOfAllRequesters` |
+| NFR-01 | API `listReturnsTwentyNewestTicketsByDefault`, `listReturnsRequestedPage`, `sessionOfFirstRequestReplacesPasswordCheck`; official load measurement open |
 | NFR-03 | API `healthCheckIsPublic` (endpoint only; deployment check open) |
-| NFR-01, NFR-02, NFR-04 | No check yet |
+| NFR-02, NFR-04 | No check yet |

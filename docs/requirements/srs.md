@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Version | 0.1 (initial SRS) |
-| Date | 2026-12-22 |
+| Version | 0.2 |
+| Date | 2026-12-27 |
 | Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
 | Status | Draft; requirements marked *Proposed* await client validation |
 | Requirement source of truth | [requirements.md](requirements.md) v1.1 – this SRS refers to requirement IDs instead of copying them |
@@ -116,7 +116,7 @@ Full statements, sources, priorities and verification methods: [requirements.md 
 | category | One of HARDWARE, SOFTWARE, NETWORK, ACCOUNT | `category is required` / `category must be one of: HARDWARE, SOFTWARE, NETWORK, ACCOUNT` |
 | location | 1–50 characters after trimming | `location is required` / `location must be at most 50 characters` |
 
-Tested in `TicketTest`: a 100-character title is accepted; 101, 2001 and 51 characters are rejected; null, empty and blank values are rejected. Not tested yet: accepting exactly 2000 (description) and 50 (location) characters.
+Tested in `TicketTest`: a 100-character title is accepted; 101, 2001 and 51 characters are rejected; null, empty and blank values are rejected. Exactly 2000 (description) and 50 (location) characters are accepted.
 
 ### 4.2 Form-based specification: Assign ticket
 
@@ -128,8 +128,8 @@ Tested in `TicketTest`: a 100-character title is accepted; 101, 2001 and 51 char
 | Inputs | Ticket id (path), `technicianId` |
 | Source | Supervisor through UI or `POST /api/tickets/{id}/assign` |
 | Outputs | The ticket with status ASSIGNED, `technicianId` and `assignedAt`; HTTP 200 |
-| Action | Load ticket and technician; count the technician's tickets in ASSIGNED or IN_PROGRESS; apply the decision table in §4.3; on success set technician, assignment time and status ASSIGNED |
-| Requires | Valid login; ticket and technician exist (otherwise 404) |
+| Action | Load the ticket; load and lock the technician, so that a parallel assignment to the same technician waits; count the technician's tickets in ASSIGNED or IN_PROGRESS; apply the decision table in §4.3; on success set technician, assignment time and status ASSIGNED |
+| Requires | Valid login; ticket exists and is visible to the user, technician exists (otherwise 404) |
 | Pre-condition | Ticket is NEW and has a priority |
 | Post-condition | Success: ticket ASSIGNED, technician's open count + 1. Rejection: ticket unchanged |
 | Side effects | Ticket no longer counts as unassigned or overdue on the dashboard |
@@ -155,22 +155,26 @@ Conditions are checked in this order; the first rule that matches decides.
 
 ### 5.1 REST API
 
-All endpoints except health require HTTP Basic login. Request and response bodies are JSON. Errors use `application/problem+json` with `title`, `status` and `detail`, except 401, which has no body.
+All endpoints except `/actuator/health` and `/actuator/info` require a login. The first request uses HTTP Basic and starts a session of 30 minutes; later requests can send the session cookie instead of the password. Request and response bodies are JSON. Errors use `application/problem+json` with `title`, `status` and `detail`, except 401, which has no body.
 
 | Method and path | Role | Body | Success | Requirements |
 | --- | --- | --- | --- | --- |
 | `POST /api/tickets` | Requester (role not enforced yet, G-3) | `{title, description, category, location}` | 201 ticket | SR-01 … SR-03 |
-| `GET /api/tickets` | Any | – | 200 list of all tickets, newest first; no paging yet (NFR-01 measures a first page of 20) | UR-01, SR-18 (planned) |
-| `GET /api/tickets/{id}` | Any | – | 200 ticket / 404 | UR-01, SR-18 (planned) |
+| `GET /api/tickets?page=0&size=20` | Any; a requester gets only own tickets | – | 200 list, newest first; total number in the header `X-Total-Count` / 400 if `page` < 0 or `size` is not 1–100 | UR-01, SR-18, NFR-01 |
+| `GET /api/tickets/{id}` | Any; a requester only own tickets | – | 200 ticket / 404 | UR-01, SR-14, SR-15, SR-18 |
+| `GET /api/tickets/{id}/history` | Same as above | – | 200 list of `{from, to, actorId, at, note}`, oldest first / 404 | UR-07, SR-13 |
 | `PUT /api/tickets/{id}/priority` | Supervisor | `{priority}` | 200 ticket | SR-04 |
 | `POST /api/tickets/{id}/assign` | Supervisor | `{technicianId}` | 200 ticket | SR-05 … SR-07 |
 | `POST /api/tickets/{id}/start` | Assigned technician | – | 200 ticket | SR-09 |
 | `POST /api/tickets/{id}/resolve` | Assigned technician | `{note}` | 200 ticket | SR-09, SR-10 |
 | `POST /api/tickets/{id}/reopen` | Own requester | – | 200 ticket | SR-11 |
 | `POST /api/tickets/{id}/close` | Own requester or supervisor | – | 200 ticket | SR-12 |
+| `GET /api/dashboard` | Supervisor | – | 200 `{open, unassigned, overdue, openPerTechnician}` | UR-06, SR-16 |
 | `GET /actuator/health` | Public | – | 200 `{"status":"UP"}` | NFR-03 |
 
-Ticket response fields: `id, title, description, category, location, status, priority, requesterId, technicianId, createdAt, assignedAt, resolutionNote, resolvedAt, reopenCount`.
+Ticket response fields: `id, title, description, category, location, status, priority, requesterId, technicianId, createdAt, assignedAt, resolutionNote, resolvedAt, reopenCount, responseDeadline, overdue`.
+
+A ticket of another requester gives 404 on every endpoint, also on the actions, so its existence is not revealed (SR-18).
 
 ### 5.2 User interface
 A simple browser UI is planned on top of the same API (requester form, technician list, supervisor dashboard). Its usability is measured by NFR-02.
@@ -209,16 +213,16 @@ A simple browser UI is planned on top of the same API (requester form, technicia
 - **Initial state:** Technician Tarik has 4 open tickets. Tickets T5 and T6 are NEW with priority set.
 - **Normal flow:** Selin assigns T5 to Tarik → ASSIGNED, Tarik has 5. Selin tries to assign T6 to Tarik → 409 "technician already has 5 open tickets", T6 stays NEW and is assigned to Deniz instead.
 - **Concurrent activity (alternative to the last step):** Two supervisors open T6 at the same time and both assign it to Deniz. The first request succeeds. The second fails with 409: "cannot assign a ticket in status ASSIGNED" if it reads the ticket after the first one saved, or "the ticket was changed by someone else" if both read it before either saved (SR-07, `@Version`). T6 is assigned exactly once.
-- **Exception (known gap G-1):** Two supervisors assign **different** tickets to Tarik at the same moment while he has 4. Required: only one succeeds. Currently both can succeed; see [uml.md §7](../design/uml.md#7-known-gaps-and-limitations).
-- **Required final state:** Tarik has at most 5 open tickets; every rejected ticket is unchanged. This does not hold yet for the G-1 case.
-- **Requirements:** SR-05, SR-06, SR-07.
+- **Concurrent activity with different tickets:** Two supervisors assign **different** tickets to Tarik at the same moment while he has 4. The second request waits until the first one is finished, counts 5 and gets 409. Before the fix of defect [D-02](../defects/defect-log.md) both could succeed.
+- **Final state:** Tarik has at most 5 open tickets; every rejected ticket is unchanged.
+- **Requirements:** SR-05, SR-06, SR-07. Covered by `rejectsSixthOpenTicketForTechnicianWithConflict` and `ParallelAssignmentTest`; the case of the same ticket has no own test yet.
 
-### SC-03 Overdue ticket on the dashboard (planned)
+### SC-03 Overdue ticket on the dashboard
 - **Initial state:** It is 09:00. Ticket T7 (no priority, so MEDIUM deadline 24 h) was created yesterday at 08:00 and is still NEW. Ticket T8 HIGH was created today at 05:00 and is NEW.
 - **Normal flow:** Selin opens the dashboard → open 2, unassigned 2, overdue 1 (T7: deadline yesterday 08:00 + 24 h = today 08:00 < 09:00). T8's deadline is exactly 09:00 → **not** overdue (SR-15 boundary).
 - **Exception:** At 09:01 T8 becomes overdue; when Selin assigns T8 it is no longer overdue, because only NEW tickets can be overdue.
 - **Final state:** Dashboard counts match the ticket states; no ticket is changed by viewing the dashboard.
-- **Requirements:** SR-14, SR-15, SR-16. Implemented by task cards of Abdulatif Favaz and Mert Erten.
+- **Requirements:** SR-14, SR-15, SR-16. Covered by `TicketDeadlineTest`, `DashboardSummaryTest` and `TicketApiIntegrationTest.dashboardShowsCountsToSupervisor`.
 
 ---
 
@@ -228,7 +232,7 @@ NFR-01 … NFR-04 with measure, threshold and conditions: [requirements.md – N
 
 | NFR | Measure | Status |
 | --- | --- | --- |
-| NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | Not measured yet (needs Docker environment) |
+| NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | Not measured officially yet (needs Docker environment). Trial on a laptop with 1,000 tickets and 50 users for 15 s: p95 56 ms |
 | NFR-02 usability | 4 of 5 participants within 2 min | Not measured yet (needs UI) |
 | NFR-03 health | `UP` within 60 s of `docker compose up` | Endpoint exists and is tested (`healthCheckIsPublic`); Docker check planned |
 | NFR-04 privacy | 0 plaintext passwords | BCrypt implemented; inspection test planned |
@@ -245,5 +249,6 @@ Given–When–Then criteria for the functional Must requirements: [requirements
 | SRS version | Date | Change |
 | --- | --- | --- |
 | 0.1 | 2026-12-22 | First SRS, based on requirements register v1.1 (CR-00, CR-01) |
+| 0.2 | 2026-12-27 | Updated to the implemented system: visibility, history, deadline, dashboard, paging, session login, lock for parallel assignments. No requirement changed |
 
 Requirement-level changes: [change-log.md](change-log.md).

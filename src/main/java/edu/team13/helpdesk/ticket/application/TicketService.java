@@ -1,11 +1,15 @@
 package edu.team13.helpdesk.ticket.application;
 
 import edu.team13.helpdesk.ticket.domain.Category;
+import edu.team13.helpdesk.ticket.domain.DashboardSummary;
+import edu.team13.helpdesk.ticket.domain.NotAllowedException;
 import edu.team13.helpdesk.ticket.domain.Priority;
+import edu.team13.helpdesk.ticket.domain.StatusChange;
 import edu.team13.helpdesk.ticket.domain.Ticket;
 import edu.team13.helpdesk.ticket.domain.TicketStatus;
 import edu.team13.helpdesk.ticket.persistence.TicketRepository;
 import edu.team13.helpdesk.user.domain.Actor;
+import edu.team13.helpdesk.user.domain.Role;
 import edu.team13.helpdesk.user.persistence.UserAccountRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,6 +52,19 @@ public class TicketService {
         return tickets.findById(id)
                 .filter(ticket -> ticket.isVisibleTo(actor))
                 .orElseThrow(() -> new NotFoundException("ticket " + id + " not found"));
+    }
+
+    @Transactional(readOnly = true)
+    public List<StatusChange> history(long id, Actor actor) {
+        return findVisible(id, actor).getHistory();
+    }
+
+    @Transactional(readOnly = true)
+    public DashboardSummary dashboard(Actor actor) {
+        if (actor.role() != Role.SUPERVISOR) {
+            throw new NotAllowedException("only SUPERVISOR can see the dashboard");
+        }
+        return DashboardSummary.of(tickets.findAll(), now());
     }
 
     public Ticket setPriority(long id, Actor actor, Priority priority) {

@@ -19,7 +19,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
-import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
@@ -77,15 +76,6 @@ class TicketApiIntegrationTest {
 
         assertThat(session).isNotNull();
         mvc.perform(get("/api/tickets").session(session)).andExpect(status().isOk());
-    }
-
-    @Test
-    void wrongPasswordCreatesNoSession() throws Exception {
-        MockHttpServletRequest request = mvc.perform(get("/api/tickets").with(httpBasic(STUDENT, "wrong")))
-                .andExpect(status().isUnauthorized())
-                .andReturn().getRequest();
-
-        assertThat(request.getSession(false)).isNull();
     }
 
     @Test

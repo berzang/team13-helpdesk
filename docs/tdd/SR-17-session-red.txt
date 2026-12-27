@@ -1,0 +1,26 @@
+Command: ./mvnw -B test
+Date: 2026-12-27T20:28:22+03:00
+Result: exit code 1
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.03 s -- in edu.team13.helpdesk.HelpdeskApplicationTests
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.169 s -- in edu.team13.helpdesk.ticket.domain.DashboardSummaryTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.061 s -- in edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in edu.team13.helpdesk.ticket.domain.TicketDeadlineTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in edu.team13.helpdesk.ticket.domain.TicketHistoryTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.176 s -- in edu.team13.helpdesk.ticket.domain.TicketTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in edu.team13.helpdesk.ticket.domain.TicketVisibilityTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 4.397 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.LoginSessionTest
+[ERROR] edu.team13.helpdesk.ticket.web.LoginSessionTest.wrongPasswordCreatesNoSession -- Time elapsed: 1.299 s <<< FAILURE!
+Expecting an empty Optional but was containing value: "JSESSIONID=9533BC2C8868E1FB24AEBAAF71E85A6B; Path=/; HttpOnly; SameSite=Strict"
+[ERROR] edu.team13.helpdesk.ticket.web.LoginSessionTest.requestWithoutLoginCreatesNoSession -- Time elapsed: 0.039 s <<< FAILURE!
+Expecting an empty Optional but was containing value: "JSESSIONID=C702BC399AA0B8D08003F3346797EFC6; Path=/; HttpOnly; SameSite=Strict"
+[INFO] Tests run: 35, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.18 s -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.715 s -- in edu.team13.helpdesk.ticket.application.ParallelAssignmentTest
+[ERROR]   LoginSessionTest.requestWithoutLoginCreatesNoSession:45
+Expecting an empty Optional but was containing value: "JSESSIONID=C702BC399AA0B8D08003F3346797EFC6; Path=/; HttpOnly; SameSite=Strict"
+[ERROR]   LoginSessionTest.wrongPasswordCreatesNoSession:37
+Expecting an empty Optional but was containing value: "JSESSIONID=9533BC2C8868E1FB24AEBAAF71E85A6B; Path=/; HttpOnly; SameSite=Strict"
+[ERROR] Tests run: 118, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

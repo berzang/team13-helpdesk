@@ -45,21 +45,19 @@ public class TicketService {
 
     @Transactional(readOnly = true)
     public Ticket findVisible(long id, Actor actor) {
-        Ticket ticket = find(id);
-        if (!ticket.isVisibleTo(actor)) {
-            throw ticketNotFound(id);
-        }
-        return ticket;
+        return tickets.findById(id)
+                .filter(ticket -> ticket.isVisibleTo(actor))
+                .orElseThrow(() -> new NotFoundException("ticket " + id + " not found"));
     }
 
     public Ticket setPriority(long id, Actor actor, Priority priority) {
-        Ticket ticket = find(id);
+        Ticket ticket = findVisible(id, actor);
         ticket.setPriority(actor, priority);
         return ticket;
     }
 
     public Ticket assign(long id, Actor actor, long technicianUserId) {
-        Ticket ticket = find(id);
+        Ticket ticket = findVisible(id, actor);
         Actor technician = users.findById(technicianUserId)
                 .orElseThrow(() -> new NotFoundException("user " + technicianUserId + " not found"))
                 .toActor();
@@ -69,35 +67,27 @@ public class TicketService {
     }
 
     public Ticket start(long id, Actor actor) {
-        Ticket ticket = find(id);
+        Ticket ticket = findVisible(id, actor);
         ticket.start(actor, now());
         return ticket;
     }
 
     public Ticket resolve(long id, Actor actor, String note) {
-        Ticket ticket = find(id);
+        Ticket ticket = findVisible(id, actor);
         ticket.resolve(actor, note, now());
         return ticket;
     }
 
     public Ticket reopen(long id, Actor actor) {
-        Ticket ticket = find(id);
+        Ticket ticket = findVisible(id, actor);
         ticket.reopen(actor, now());
         return ticket;
     }
 
     public Ticket close(long id, Actor actor) {
-        Ticket ticket = find(id);
+        Ticket ticket = findVisible(id, actor);
         ticket.close(actor, now());
         return ticket;
-    }
-
-    private Ticket find(long id) {
-        return tickets.findById(id).orElseThrow(() -> ticketNotFound(id));
-    }
-
-    private static NotFoundException ticketNotFound(long id) {
-        return new NotFoundException("ticket " + id + " not found");
     }
 
     private Instant now() {

@@ -1,0 +1,13 @@
+Command: script of the CI step "Reject unresolved merge conflicts", run locally with bash -e
+Date: 2026-12-27T19:10:12+03:00
+
+Commit 0f6cb9f (with markers)
+docs/process/ai-usage-log.md:17:<<<<<<< HEAD
+docs/process/ai-usage-log.md:24:>>>>>>> origin/main
+docs/tdd/README.md:12:<<<<<<< HEAD
+docs/tdd/README.md:16:>>>>>>> origin/main
+::error::Unresolved merge conflict markers found
+Result: exit code 1
+
+Branch with the fix (no markers)
+Result: exit code 0

@@ -1,0 +1,14 @@
+Source: GitHub Actions run 51680616577 (pull_request, 2026-12-24T22:44:57Z)
+Commit: 0f6cb9f (conflict markers in docs/process/ai-usage-log.md and docs/tdd/README.md)
+Expected: the run fails
+Result: conclusion success
+
+Set up job: success
+Checkout code: success
+Set up Java 21: success
+Build and run tests: success
+Publish test report: success
+Upload test reports: success
+Post Set up Java 21: success
+Post Checkout code: success
+Complete job: success

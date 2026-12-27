@@ -15,6 +15,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import java.util.ArrayList;
@@ -66,20 +67,36 @@ class ParallelAssignmentTest {
         long first = prioritizedTicket();
         long second = prioritizedTicket();
 
-        CompletableFuture<Throwable> secondResult = transaction.execute(status -> {
-            service.assign(first, SUPERVISOR, technicianId);
-            tickets.flush();
-            CompletableFuture<Throwable> result = CompletableFuture.supplyAsync(
-                    () -> catchThrowable(() -> service.assign(second, SUPERVISOR, technicianId)));
-            waitUpToHalfASecond(result);
-            return result;
-        });
+        Throwable rejection = rejectionOfParallelAssignment(first, second, technicianId);
 
-        Throwable rejection = secondResult.join();
         assertThat(openTicketsOfTechnician()).isEqualTo(Ticket.MAX_OPEN_TICKETS_PER_TECHNICIAN);
         assertThat(rejection).isInstanceOf(TicketRuleException.class);
         assertThat(tickets.findById(first).orElseThrow().getStatus()).isEqualTo(TicketStatus.ASSIGNED);
         assertThat(tickets.findById(second).orElseThrow().getStatus()).isEqualTo(TicketStatus.NEW);
+    }
+
+    @Test
+    void sameTicketIsAssignedOnlyOnce() {
+        long ticket = prioritizedTicket();
+        long otherTechnicianId = users.findByEmail("tech2@helpdesk.test").orElseThrow().getId();
+
+        Throwable rejection = rejectionOfParallelAssignment(ticket, ticket, otherTechnicianId);
+
+        assertThat(rejection).isInstanceOf(ObjectOptimisticLockingFailureException.class);
+        assertThat(service.history(ticket, SUPERVISOR)).hasSize(1);
+        assertThat(tickets.findById(ticket).orElseThrow().getTechnicianId()).contains(technicianId);
+    }
+
+    private Throwable rejectionOfParallelAssignment(long first, long second, long secondTechnicianId) {
+        CompletableFuture<Throwable> secondResult = transaction.execute(status -> {
+            service.assign(first, SUPERVISOR, technicianId);
+            tickets.flush();
+            CompletableFuture<Throwable> result = CompletableFuture.supplyAsync(
+                    () -> catchThrowable(() -> service.assign(second, SUPERVISOR, secondTechnicianId)));
+            waitUpToHalfASecond(result);
+            return result;
+        });
+        return secondResult.join();
     }
 
     private long openTicketsOfTechnician() {

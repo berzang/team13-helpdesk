@@ -34,13 +34,13 @@ public class TicketController {
     }
 
     @GetMapping
-    public List<TicketResponse> list() {
-        return service.findAll().stream().map(TicketResponse::from).toList();
+    public List<TicketResponse> list(@AuthenticationPrincipal HelpdeskUser user) {
+        return service.findVisible(user.actor()).stream().map(TicketResponse::from).toList();
     }
 
     @GetMapping("/{id}")
-    public TicketResponse get(@PathVariable long id) {
-        return response(service.find(id));
+    public TicketResponse get(@AuthenticationPrincipal HelpdeskUser user, @PathVariable long id) {
+        return response(service.findVisible(id, user.actor()));
     }
 
     @PutMapping("/{id}/priority")

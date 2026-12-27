@@ -118,6 +118,8 @@ Every other combination is rejected (SR-08).
 | --- | --- | --- | --- |
 | SR-01 | A requester is logged in | they submit a ticket with an empty title | the request is rejected with an error on `title` and no ticket is created |
 | SR-01 | A requester is logged in | they submit a ticket with a 100-character title and all other fields valid | a ticket with status NEW is created |
+| SR-02 | A requester is logged in | they submit a ticket with category PRINTER | the request is rejected with an error that lists the four allowed categories and no ticket is created |
+| SR-03 | A requester is logged in | they submit a valid ticket | the ticket has status NEW, no priority, no technician, reopen count 0 and the current time as creation time |
 | SR-04 | Ticket T1 is NEW | the requester tries to set priority HIGH | the request is rejected and T1 has no priority |
 | SR-05 | Ticket T1 is NEW with no priority | a supervisor assigns it to technician Ali | the request is rejected and T1 stays NEW |
 | SR-06 | Technician Ali has 5 tickets in ASSIGNED or IN_PROGRESS | a supervisor assigns NEW ticket T6 to Ali | the request is rejected and T6 stays NEW |
@@ -144,4 +146,26 @@ Every other combination is rejected (SR-08).
 | UR-06 | SR-16 |
 | UR-07 | SR-13 |
 
-Test-level traceability (requirement → test class) is added as tests are written.
+---
+
+## Traceability: system requirements to tests
+
+State on 2026-12-22. API = `TicketApiIntegrationTest`.
+
+| Requirement | Tests |
+| --- | --- |
+| SR-01 | `TicketTest`, API `rejectsInvalidTicketWithBadRequest` |
+| SR-02 | `TicketTest.rejectsMissingCategory`, API `rejectsUnknownCategoryWithClearMessage` |
+| SR-03 | `TicketTest.newTicketStartsAsNewWithoutPriorityOrTechnician`, API `requesterCreatesTicketThatIsStored` |
+| SR-04 | `TicketAssignmentTest` (priority tests), API `requesterCannotSetPriority`, `rejectsUnknownPriorityWithClearMessage` |
+| SR-05 | `TicketAssignmentTest`, API `ticketGoesThroughWholeLifecycle` |
+| SR-06 | `TicketAssignmentTest` (4 and 5 open tickets), API `rejectsSixthOpenTicketForTechnicianWithConflict` |
+| SR-07 | No test yet |
+| SR-08 | `TicketAssignmentTest`, `TicketWorkflowTest`, `TicketReopenCloseTest` (wrong-status tests) |
+| SR-09, SR-10 | `TicketWorkflowTest`, API `ticketGoesThroughWholeLifecycle` |
+| SR-11 | `TicketReopenCloseTest`; no integration test yet |
+| SR-12 | `TicketReopenCloseTest`, API `ticketGoesThroughWholeLifecycle` |
+| SR-13 to SR-16, SR-18 | Not implemented yet |
+| SR-17 | API `rejectsRequestWithoutLogin` |
+| NFR-03 | API `healthCheckIsPublic` (endpoint only; deployment check open) |
+| NFR-01, NFR-02, NFR-04 | No check yet |

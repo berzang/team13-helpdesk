@@ -1,0 +1,37 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#222222", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "lineColor": "#222222", "textColor": "#000000", "mainBkg": "#ffffff", "nodeBorder": "#222222", "clusterBkg": "#fafafa", "clusterBorder": "#222222", "edgeLabelBackground": "#ffffff", "classText": "#000000", "actorBkg": "#ffffff", "actorBorder": "#222222", "actorLineColor": "#777777", "signalColor": "#222222", "labelBoxBkgColor": "#ffffff", "labelBoxBorderColor": "#222222", "loopTextColor": "#000000", "noteBkgColor": "#fffbe6", "noteBorderColor": "#222222", "noteTextColor": "#000000"}}}%%
+sequenceDiagram
+    actor R as Requester
+    participant Sec as Spring Security
+    participant C as TicketController
+    participant Sv as TicketService
+    participant T as Ticket
+    participant TR as TicketRepository
+    participant H as ApiExceptionHandler
+
+    R->>Sec: POST /api/tickets {title, description, category, location}
+    alt no valid session and no or wrong login
+        Sec-->>R: 401 Unauthorized (SR-17)
+    else logged in
+        Sec->>C: request with the logged-in user
+        Note over C: Spring reads the JSON body<br/>before create() is called
+        alt category is not a known value (defect D-01) or the JSON is broken
+            C->>H: HttpMessageNotReadableException
+            H-->>R: 400 {detail}, e.g. "category must be one of: HARDWARE, SOFTWARE, NETWORK, ACCOUNT"
+        else body readable
+            Note over C: create(user, body)
+            C->>Sv: create(actor, title, description, category, location)
+            Sv->>T: Ticket.create(..., now)
+            alt a field is missing or too long (SR-01)
+                T--xSv: IllegalArgumentException, e.g. "title is required"
+                Sv--xC: exception
+                C->>H: invalidInput(e)
+                H-->>R: 400 {detail}
+            else valid
+                T-->>Sv: new Ticket (status NEW, no priority)
+                Sv->>TR: save(ticket)
+                TR-->>Sv: ticket with id
+                Sv-->>C: ticket
+                C-->>R: 201 Created {id, status: NEW}
+            end
+        end
+    end

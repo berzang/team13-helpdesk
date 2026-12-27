@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" font-family="Liberation Sans, Arial, sans-serif" font-size="15">
+<title>Use case diagram: IT Help Desk</title>
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#222" stroke-width="1.4"/></marker></defs>
+<rect width="1280" height="760" fill="#fff"/>
+<rect x="270" y="30" width="740" height="690" fill="#fafafa" stroke="#222" stroke-width="1.6"/>
+<text x="640" y="60" text-anchor="middle" font-size="18" font-weight="bold">IT Help Desk system</text>
+<line x1="152" y1="205" x2="345.3" y2="141.3" stroke="#222" stroke-width="1.2"/>
+<line x1="152" y1="205" x2="318.2" y2="201.8" stroke="#222" stroke-width="1.2"/>
+<line x1="152" y1="205" x2="557.8" y2="271.5" stroke="#222" stroke-width="1.2"/>
+<line x1="152" y1="205" x2="577.1" y2="353.1" stroke="#222" stroke-width="1.2"/>
+<line x1="152" y1="205" x2="592.0" y2="439.4" stroke="#222" stroke-width="1.2"/>
+<line x1="152" y1="585" x2="318.3" y2="580.5" stroke="#222" stroke-width="1.2"/>
+<line x1="152" y1="585" x2="341.3" y2="640.0" stroke="#222" stroke-width="1.2"/>
+<line x1="152" y1="585" x2="584.4" y2="398.9" stroke="#222" stroke-width="1.2"/>
+<line x1="152" y1="585" x2="566.5" y2="483.1" stroke="#222" stroke-width="1.2"/>
+<line x1="1128" y1="350" x2="901.6" y2="148.2" stroke="#222" stroke-width="1.2"/>
+<line x1="1128" y1="350" x2="920.5" y2="247.1" stroke="#222" stroke-width="1.2"/>
+<line x1="1128" y1="350" x2="725.2" y2="296.3" stroke="#222" stroke-width="1.2"/>
+<line x1="1128" y1="350" x2="730.9" y2="370.3" stroke="#222" stroke-width="1.2"/>
+<line x1="1128" y1="350" x2="714.6" y2="447.4" stroke="#222" stroke-width="1.2"/>
+<line x1="1128" y1="350" x2="901.8" y2="549.9" stroke="#222" stroke-width="1.2"/>
+<line x1="502.0" y1="660.0" x2="548.0" y2="660.0" stroke="#222" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="640.0" y1="495.0" x2="640.0" y2="630.0" stroke="#222" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="807.9" y1="600.1" x2="702.1" y2="637.9" stroke="#222" stroke-width="1.2" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<ellipse cx="410" cy="120" rx="92" ry="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="410" y="125" text-anchor="middle">Report problem</text>
+<ellipse cx="410" cy="200" rx="92" ry="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="410" y="205" text-anchor="middle">Reopen ticket</text>
+<ellipse cx="410" cy="578" rx="92" ry="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="410" y="583" text-anchor="middle">Start work</text>
+<ellipse cx="410" cy="660" rx="92" ry="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="410" y="665" text-anchor="middle">Resolve with note</text>
+<ellipse cx="640" cy="285" rx="92" ry="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="640" y="290" text-anchor="middle">Close ticket</text>
+<ellipse cx="640" cy="375" rx="92" ry="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="640" y="380" text-anchor="middle">View tickets</text>
+<ellipse cx="640" cy="465" rx="92" ry="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="640" y="470" text-anchor="middle">View ticket history</text>
+<ellipse cx="870" cy="120" rx="92" ry="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="870" y="125" text-anchor="middle">Set priority</text>
+<ellipse cx="870" cy="222" rx="92" ry="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="870" y="227" text-anchor="middle">Assign ticket</text>
+<ellipse cx="870" cy="578" rx="92" ry="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="870" y="583" text-anchor="middle">View dashboard</text>
+<ellipse cx="640" cy="660" rx="92" ry="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="640" y="665" text-anchor="middle">Log in</text>
+<text x="525" y="634" text-anchor="middle" font-size="12.5">«include»</text>
+<text x="684" y="570" text-anchor="middle" font-size="12.5">«include»</text>
+<text x="778" y="640" text-anchor="middle" font-size="12.5">«include»</text>
+<g fill="none" stroke="#222" stroke-width="2"><circle cx="110" cy="167" r="13"/><path d="M110 180V220M86 195H134M110 220L90 249M110 220L130 249"/></g><text x="110" y="271" text-anchor="middle" font-weight="bold">Requester</text>
+<g fill="none" stroke="#222" stroke-width="2"><circle cx="110" cy="547" r="13"/><path d="M110 560V600M86 575H134M110 600L90 629M110 600L130 629"/></g><text x="110" y="651" text-anchor="middle" font-weight="bold">Technician</text>
+<g fill="none" stroke="#222" stroke-width="2"><circle cx="1170" cy="312" r="13"/><path d="M1170 325V365M1146 340H1194M1170 365L1150 394M1170 365L1190 394"/></g><text x="1170" y="416" text-anchor="middle" font-weight="bold">Supervisor</text>
+<path d="M1040 610H1228L1246 628V700H1040Z" fill="#fffbe6" stroke="#222"/><path d="M1228 610V628H1246" fill="none" stroke="#222"/>
+<g font-size="13"><text x="1052" y="634">Every use case includes</text><text x="1052" y="653">Log in (SR-17). Only three</text><text x="1052" y="672">arrows are drawn to keep</text><text x="1052" y="691">the diagram readable.</text></g>
+<line x1="1040" y1="675" x2="731.4" y2="663.4" stroke="#222" stroke-dasharray="3 4"/>
+</svg>

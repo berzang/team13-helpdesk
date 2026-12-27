@@ -10,26 +10,9 @@
 
 A single Spring Boot application with a REST API. A browser UI (planned) and the tests talk to the same API.
 
-```mermaid
-flowchart TB
-    Client[Browser UI - planned / API client / tests]
-    subgraph App[Spring Boot application]
-        Sec[Spring Security: HTTP Basic login, then session]
-        Web[ticket/web: TicketController, DashboardController, request and response records]
-        Err[common/web: ApiExceptionHandler]
-        App1[ticket/application: TicketService, transactions, clock]
-        Dom[ticket/domain + user/domain: Ticket rules, DashboardSummary, Actor, enums]
-        Per[ticket/persistence + user/persistence: Spring Data repositories]
-        Health["Actuator: GET /actuator/health, public"]
-    end
-    DB[(H2 in memory now, PostgreSQL planned)]
+![Architecture overview](diagrams/architecture.png)
 
-    Client -->|HTTP + JSON| Sec --> Web --> App1 --> Dom
-    App1 --> Per --> DB
-    Per --> Dom
-    Web -. exceptions .-> Err
-    Client --> Health
-```
+Source: [architecture.mmd](diagrams/architecture.mmd)
 
 ## 2. Responsibilities and interfaces
 

@@ -1,0 +1,110 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#222222", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "lineColor": "#222222", "textColor": "#000000", "mainBkg": "#ffffff", "nodeBorder": "#222222", "clusterBkg": "#fafafa", "clusterBorder": "#222222", "edgeLabelBackground": "#ffffff", "classText": "#000000", "actorBkg": "#ffffff", "actorBorder": "#222222", "actorLineColor": "#777777", "signalColor": "#222222", "labelBoxBkgColor": "#ffffff", "labelBoxBorderColor": "#222222", "loopTextColor": "#000000", "noteBkgColor": "#fffbe6", "noteBorderColor": "#222222", "noteTextColor": "#000000"}}}%%
+classDiagram
+    direction LR
+
+    class Ticket {
+        +int MAX_OPEN_TICKETS_PER_TECHNICIAN = 5$
+        +int MAX_REOPENS = 2$
+        -Long id
+        -long version
+        -long requesterId
+        -String title
+        -String description
+        -Category category
+        -String location
+        -Instant createdAt
+        -TicketStatus status
+        -Priority priority
+        -Long technicianId
+        -Instant assignedAt
+        -String resolutionNote
+        -Instant resolvedAt
+        -int reopenCount
+        +create(Actor requester, String title, String description, Category, String location, Instant)$ Ticket
+        +setPriority(Actor, Priority)
+        +assign(Actor, Actor technician, int openTickets, Instant)
+        +start(Actor, Instant)
+        +resolve(Actor, String note, Instant)
+        +reopen(Actor, Instant)
+        +close(Actor, Instant)
+        +getResponseDeadline() Instant
+        +isOverdue(Instant now) boolean
+        +isVisibleTo(Actor) boolean
+        +getHistory() List~StatusChange~
+    }
+
+    class StatusChange {
+        <<record>>
+        TicketStatus from
+        TicketStatus to
+        long actorId
+        Instant at
+        String note
+    }
+
+    class DashboardSummary {
+        <<record>>
+        long open
+        long unassigned
+        long overdue
+        Map~Long,Long~ openPerTechnician
+        +of(List~Ticket~, Instant)$ DashboardSummary
+    }
+
+    class Actor {
+        <<record>>
+        long id
+        Role role
+    }
+
+    class UserAccount {
+        -Long id
+        -String name
+        -String email
+        -String passwordHash
+        -Role role
+        +toActor() Actor
+    }
+
+    class TicketStatus {
+        <<enumeration>>
+        NEW
+        ASSIGNED
+        IN_PROGRESS
+        RESOLVED
+        CLOSED
+    }
+    class Priority {
+        <<enumeration>>
+        LOW
+        MEDIUM
+        HIGH
+        -Duration responseTime
+    }
+    class Category {
+        <<enumeration>>
+        HARDWARE
+        SOFTWARE
+        NETWORK
+        ACCOUNT
+    }
+    class Role {
+        <<enumeration>>
+        REQUESTER
+        TECHNICIAN
+        SUPERVISOR
+    }
+
+    UserAccount "1" <-- "0..*" Ticket : requested by
+    UserAccount "0..1" <-- "0..*" Ticket : assigned technician
+    Ticket "1" *-- "0..*" StatusChange : history
+    UserAccount "1" <-- "0..*" StatusChange : changed by
+    StatusChange --> "2" TicketStatus : from, to
+    Ticket --> TicketStatus
+    Ticket --> "0..1" Priority
+    Ticket --> Category
+    UserAccount --> Role
+    Actor --> Role
+    UserAccount ..> Actor : creates
+    Ticket ..> Actor : checks permission
+    DashboardSummary ..> Ticket : counts

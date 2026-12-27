@@ -3,6 +3,7 @@
 | ID | Date found | Found by | How found | Requirement | Severity | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | D-01 | 2026-12-22 | Berzan Geçit | Manual API testing | SR-01, SR-02 | Low | Fixed |
+| D-02 | 2026-12-22 | Claude (AI assistant), working for Berzan Geçit | Script that sent 20 assignment requests at the same time | SR-06, SR-07 | High | Fixed |
 
 ## D-01 – Unknown category returns 400 without an explanation
 
@@ -28,3 +29,28 @@
 | Passing tests after the fix (61/61) | [D-01-green.txt](D-01-green.txt) |
 
 **Prevention:** Integration tests for new endpoints should include at least one invalid enum value and one malformed body.
+
+## D-02 – Parallel assignments can exceed the 5-ticket limit
+
+**Steps to reproduce**
+1. Create a technician with 4 open tickets and two more tickets with status NEW and a priority.
+2. Assign both tickets to this technician at the same time.
+
+**Expected:** One assignment is accepted and the other is rejected. The technician has 5 open tickets.
+
+**Actual:** Both assignments are accepted and the technician has 6 open tickets. With the script, 6 of 20 parallel requests were accepted for a technician without open tickets.
+
+**Root cause:** `TicketService.assign` counts the open tickets of the technician and then saves the assignment. Nothing connected two requests for the same technician, so the second request counted before the first one was committed. The `@Version` field did not help, because the two requests change two different tickets.
+
+**Why tests missed it:** The domain tests pass the number of open tickets as a parameter, and the integration tests send one request at a time.
+
+**Fix:** `assign` reads the technician with `UserAccountRepository.findWithLockById`, which locks the row of this user until the transaction ends. A second assignment to the same technician waits, counts again and is rejected. Assignments to other technicians do not wait.
+
+**Regression test:** `ParallelAssignmentTest.secondAssignmentIsRejectedWhileFirstOneIsNotCommitted`. It holds the first transaction open while the second one runs, so the result does not depend on luck.
+
+| Evidence | File |
+| --- | --- |
+| Failing test before the fix (6 open tickets instead of 5) | [D-02-red.txt](D-02-red.txt) |
+| Passing tests after the fix (98/98) | [D-02-green.txt](D-02-green.txt) |
+
+**Prevention:** A rule that counts several rows needs a lock or a database constraint and a test with two open transactions.

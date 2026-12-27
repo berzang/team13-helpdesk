@@ -26,6 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
+import java.util.stream.IntStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
@@ -33,6 +34,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.request;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -334,12 +336,57 @@ class TicketApiIntegrationTest {
                 .andExpect(status().isForbidden());
     }
 
+    @Test
+    void listReturnsTwentyNewestTicketsByDefault() throws Exception {
+        List<Long> ids = storeTickets(21);
+
+        mvc.perform(get("/api/tickets").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(header().string("X-Total-Count", "21"));
+        assertThat(listedIds(SUPERVISOR)).isEqualTo(ids.reversed().subList(0, 20));
+    }
+
+    @Test
+    void listReturnsRequestedPage() throws Exception {
+        List<Long> ids = storeTickets(5);
+
+        mvc.perform(get("/api/tickets?page=2&size=2").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(header().string("X-Total-Count", "5"))
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(ids.getFirst()));
+    }
+
+    @Test
+    void totalCountOfRequesterContainsOnlyOwnTickets() throws Exception {
+        storeTickets(3);
+        createTicket(OTHER_REQUESTER, "Printer jam");
+
+        mvc.perform(get("/api/tickets").with(httpBasic(OTHER_REQUESTER, PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "1"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"page=-1", "size=0", "size=101"})
+    void rejectsInvalidPage(String query) throws Exception {
+        mvc.perform(get("/api/tickets?" + query).with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("page must be at least 0 and size must be between 1 and 100"));
+    }
+
     private List<Long> listedIds(String user) throws Exception {
         String body = mvc.perform(get("/api/tickets").with(httpBasic(user, PASSWORD)))
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
         List<Number> ids = JsonPath.read(body, "$[*].id");
         return ids.stream().map(Number::longValue).toList();
+    }
+
+    private List<Long> storeTickets(int count) {
+        Instant first = Instant.parse("2026-12-01T08:00:00Z");
+        return IntStream.range(0, count)
+                .mapToObj(i -> storeTicket("Ticket " + i, first.plusSeconds(i)))
+                .toList();
     }
 
     private long storeTicket(String title, Instant createdAt) {

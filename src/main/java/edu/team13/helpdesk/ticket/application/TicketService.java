@@ -11,6 +11,10 @@ import edu.team13.helpdesk.ticket.persistence.TicketRepository;
 import edu.team13.helpdesk.user.domain.Actor;
 import edu.team13.helpdesk.user.domain.Role;
 import edu.team13.helpdesk.user.persistence.UserAccountRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +27,7 @@ import java.util.List;
 @Transactional
 public class TicketService {
 
+    private static final int MAX_PAGE_SIZE = 100;
     private static final EnumSet<TicketStatus> WORKLOAD_STATUSES =
             EnumSet.of(TicketStatus.ASSIGNED, TicketStatus.IN_PROGRESS);
 
@@ -41,10 +46,15 @@ public class TicketService {
     }
 
     @Transactional(readOnly = true)
-    public List<Ticket> findVisible(Actor actor) {
-        return tickets.findAllByOrderByCreatedAtDesc().stream()
-                .filter(ticket -> ticket.isVisibleTo(actor))
-                .toList();
+    public Page<Ticket> findVisible(Actor actor, int page, int size) {
+        if (page < 0 || size < 1 || size > MAX_PAGE_SIZE) {
+            throw new IllegalArgumentException(
+                    "page must be at least 0 and size must be between 1 and " + MAX_PAGE_SIZE);
+        }
+        Pageable newestFirst = PageRequest.of(page, size, Sort.by("createdAt", "id").descending());
+        return actor.role() == Role.REQUESTER
+                ? tickets.findByRequesterId(actor.id(), newestFirst)
+                : tickets.findAll(newestFirst);
     }
 
     @Transactional(readOnly = true)

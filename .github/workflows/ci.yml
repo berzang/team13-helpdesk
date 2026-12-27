@@ -49,3 +49,28 @@ jobs:
         with:
           name: test-reports
           path: target/surefire-reports/
+
+      - name: Show code coverage
+        shell: bash # With pipefail, so missing data fails the step
+        run: |
+          awk -F, '
+            NR > 1 {
+              all_missed += $8; all_covered += $9
+              if ($2 ~ /\.domain$/) { domain_missed += $8; domain_covered += $9 }
+            }
+            END {
+              if (all_covered == 0 || domain_covered == 0) { print "::error::No coverage data" > "/dev/stderr"; exit 1 }
+              print "### Code coverage (lines)\n"
+              print "| Scope | Covered | Total | Coverage |"
+              print "| --- | --- | --- | --- |"
+              printf "| Domain layer (ORG-02: at least 80 %%) | %d | %d | %.1f %% |\n", domain_covered, domain_covered + domain_missed, 100 * domain_covered / (domain_covered + domain_missed)
+              printf "| All code | %d | %d | %.1f %% |\n", all_covered, all_covered + all_missed, 100 * all_covered / (all_covered + all_missed)
+            }
+          ' target/site/jacoco/jacoco.csv | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: target/site/jacoco/
+          if-no-files-found: error

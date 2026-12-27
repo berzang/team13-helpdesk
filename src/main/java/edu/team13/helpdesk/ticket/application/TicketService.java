@@ -58,7 +58,7 @@ public class TicketService {
 
     public Ticket assign(long id, Actor actor, long technicianUserId) {
         Ticket ticket = findVisible(id, actor);
-        Actor technician = users.findById(technicianUserId)
+        Actor technician = users.findWithLockById(technicianUserId)
                 .orElseThrow(() -> new NotFoundException("user " + technicianUserId + " not found"))
                 .toActor();
         long openTickets = tickets.countByTechnicianIdAndStatusIn(technicianUserId, WORKLOAD_STATUSES);

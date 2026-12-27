@@ -1,15 +1,19 @@
 package edu.team13.helpdesk.ticket.web;
 
 import com.jayway.jsonpath.JsonPath;
+import edu.team13.helpdesk.ticket.domain.Category;
 import edu.team13.helpdesk.ticket.domain.StatusChange;
 import edu.team13.helpdesk.ticket.domain.Ticket;
 import edu.team13.helpdesk.ticket.domain.TicketStatus;
 import edu.team13.helpdesk.ticket.persistence.TicketRepository;
+import edu.team13.helpdesk.user.domain.Actor;
+import edu.team13.helpdesk.user.domain.Role;
 import edu.team13.helpdesk.user.persistence.UserAccountRepository;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -19,6 +23,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 
@@ -256,12 +261,91 @@ class TicketApiIntegrationTest {
         mvc.perform(get("/api/tickets/" + first).with(httpBasic(TECHNICIAN, PASSWORD))).andExpect(status().isOk());
     }
 
+    @Test
+    void historyListsStatusChangesInOrder() throws Exception {
+        long id = createTicket("Projector broken");
+        setPriority(id, SUPERVISOR).andExpect(status().isOk());
+        assign(id).andExpect(status().isOk());
+        mvc.perform(post("/api/tickets/" + id + "/start").with(httpBasic(TECHNICIAN, PASSWORD)))
+                .andExpect(status().isOk());
+
+        mvc.perform(get("/api/tickets/" + id + "/history").with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].from").value("NEW"))
+                .andExpect(jsonPath("$[0].to").value("ASSIGNED"))
+                .andExpect(jsonPath("$[0].actorId").value(userId(SUPERVISOR)))
+                .andExpect(jsonPath("$[0].at").isNotEmpty())
+                .andExpect(jsonPath("$[1].to").value("IN_PROGRESS"))
+                .andExpect(jsonPath("$[1].actorId").value(userId(TECHNICIAN)));
+    }
+
+    @Test
+    void historyOfAnotherRequesterReturnsNotFound() throws Exception {
+        long id = createTicket("Projector broken");
+
+        mvc.perform(get("/api/tickets/" + id + "/history").with(httpBasic(OTHER_REQUESTER, PASSWORD)))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("ticket " + id + " not found"));
+    }
+
+    @Test
+    void ticketShowsResponseDeadlineOfItsPriority() throws Exception {
+        Instant createdAt = Instant.parse("2026-12-01T08:00:00Z");
+        long id = storeTicket("Projector broken", createdAt);
+
+        mvc.perform(get("/api/tickets/" + id).with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(jsonPath("$.responseDeadline").value("2026-12-02T08:00:00Z"));
+        setPriority(id, SUPERVISOR)
+                .andExpect(jsonPath("$.responseDeadline").value("2026-12-01T12:00:00Z"));
+    }
+
+    @Test
+    void onlyUnansweredTicketAfterItsDeadlineIsOverdue() throws Exception {
+        long late = storeTicket("Projector broken", Instant.now().minus(Duration.ofHours(25)));
+        long inTime = storeTicket("Printer jam", Instant.now().minus(Duration.ofHours(23)));
+
+        mvc.perform(get("/api/tickets/" + late).with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(jsonPath("$.overdue").value(true));
+        mvc.perform(get("/api/tickets/" + inTime).with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(jsonPath("$.overdue").value(false));
+    }
+
+    @Test
+    void dashboardShowsCountsToSupervisor() throws Exception {
+        storeTicket("Projector broken", Instant.now().minus(Duration.ofHours(25)));
+        createTicket("Printer jam");
+        long assigned = createTicket("No network");
+        setPriority(assigned, SUPERVISOR).andExpect(status().isOk());
+        assign(assigned).andExpect(status().isOk());
+
+        mvc.perform(get("/api/dashboard").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.open").value(3))
+                .andExpect(jsonPath("$.unassigned").value(2))
+                .andExpect(jsonPath("$.overdue").value(1))
+                .andExpect(jsonPath("$.openPerTechnician['" + userId(TECHNICIAN) + "']").value(1));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {STUDENT, TECHNICIAN})
+    void dashboardIsForbiddenForOtherRoles(String user) throws Exception {
+        mvc.perform(get("/api/dashboard").with(httpBasic(user, PASSWORD)))
+                .andExpect(status().isForbidden());
+    }
+
     private List<Long> listedIds(String user) throws Exception {
         String body = mvc.perform(get("/api/tickets").with(httpBasic(user, PASSWORD)))
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
         List<Number> ids = JsonPath.read(body, "$[*].id");
         return ids.stream().map(Number::longValue).toList();
+    }
+
+    private long storeTicket(String title, Instant createdAt) {
+        Actor requester = new Actor(userId(STUDENT), Role.REQUESTER);
+        return tickets.save(Ticket.create(requester, title, "Does not turn on", Category.HARDWARE, "B204", createdAt))
+                .getId();
     }
 
     private long createTicket(String title) throws Exception {

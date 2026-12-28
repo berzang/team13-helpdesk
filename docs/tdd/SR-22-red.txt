@@ -1,0 +1,9 @@
+Command: ./mvnw -B test -Dtest=WebInterfaceTest
+Date: 2026-12-28T21:44:12+03:00
+Result: exit code 1
+
+[ERROR] Tests run: 13, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 13.04 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.WebInterfaceTest
+[ERROR]   WebInterfaceTest.startAddressShowsThePage:56 Status expected:<200> but was:<401>
+[ERROR]   WebInterfaceTest.ticketAndHistoryShowNamesOfPeople:110 No value at JSON path "$.requesterName"
+[ERROR] Tests run: 13, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

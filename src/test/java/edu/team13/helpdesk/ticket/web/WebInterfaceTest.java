@@ -16,8 +16,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.head;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -51,6 +53,7 @@ class WebInterfaceTest {
     @Test
     void startAddressShowsThePage() throws Exception {
         mvc.perform(get("/")).andExpect(status().isOk());
+        mvc.perform(head("/")).andExpect(status().isOk());
     }
 
     @Test
@@ -89,12 +92,7 @@ class WebInterfaceTest {
     @Test
     void supervisorSeesTechniciansWithTheirOpenTickets() throws Exception {
         long id = createTicket();
-        mvc.perform(put("/api/tickets/" + id + "/priority").with(httpBasic(SUPERVISOR, PASSWORD))
-                .contentType(MediaType.APPLICATION_JSON).content("{\"priority\": \"LOW\"}"));
-        mvc.perform(post("/api/tickets/" + id + "/assign").with(httpBasic(SUPERVISOR, PASSWORD))
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"technicianId\": " + userId(TECHNICIAN) + "}"))
-                .andExpect(status().isOk());
+        assign(id);
 
         mvc.perform(get("/api/technicians").with(httpBasic(SUPERVISOR, PASSWORD)))
                 .andExpect(status().isOk())
@@ -103,6 +101,22 @@ class WebInterfaceTest {
                 .andExpect(jsonPath("$[0].openTickets").value(0))
                 .andExpect(jsonPath("$[1].id").value(userId(TECHNICIAN)))
                 .andExpect(jsonPath("$[1].openTickets").value(1));
+    }
+
+    @Test
+    void ticketAndHistoryShowNamesOfPeople() throws Exception {
+        long id = createTicket();
+        mvc.perform(get("/api/tickets/" + id).with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(jsonPath("$.requesterName").value("Sara Student"))
+                .andExpect(jsonPath("$.technicianName").value(nullValue()));
+        assign(id);
+
+        mvc.perform(get("/api/tickets").with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(jsonPath("$[0].requesterName").value("Sara Student"))
+                .andExpect(jsonPath("$[0].technicianName").value("Tarik Technician"));
+        mvc.perform(get("/api/tickets/" + id + "/history").with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(jsonPath("$[0].actorId").value(userId(SUPERVISOR)))
+                .andExpect(jsonPath("$[0].actorName").value("Selin Supervisor"));
     }
 
     @ParameterizedTest
@@ -122,6 +136,15 @@ class WebInterfaceTest {
                 .andExpect(status().isCreated())
                 .andReturn().getResponse().getContentAsString();
         return ((Number) JsonPath.read(body, "$.id")).longValue();
+    }
+
+    private void assign(long id) throws Exception {
+        mvc.perform(put("/api/tickets/" + id + "/priority").with(httpBasic(SUPERVISOR, PASSWORD))
+                .contentType(MediaType.APPLICATION_JSON).content("{\"priority\": \"LOW\"}"));
+        mvc.perform(post("/api/tickets/" + id + "/assign").with(httpBasic(SUPERVISOR, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"technicianId\": " + userId(TECHNICIAN) + "}"))
+                .andExpect(status().isOk());
     }
 
     private long userId(String email) {

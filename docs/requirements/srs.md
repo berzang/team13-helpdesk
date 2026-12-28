@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Version | 0.2 |
-| Date | 2026-12-27 |
+| Version | 0.3 |
+| Date | 2026-12-28 |
 | Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
 | Status | Draft; requirements marked *Proposed* await client validation |
 | Requirement source of truth | [requirements.md](requirements.md) v1.1 – this SRS refers to requirement IDs instead of copying them |
@@ -234,9 +234,9 @@ NFR-01 … NFR-04 with measure, threshold and conditions: [requirements.md – N
 
 | NFR | Measure | Status |
 | --- | --- | --- |
-| NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | Not measured officially yet (needs Docker environment). Trial on a laptop with 1,000 tickets and 50 users for 15 s: p95 56 ms |
+| NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | Not measured officially yet; the measurement in the Docker environment is open. Trial on a laptop with 1,000 tickets and 50 users for 15 s: p95 56 ms |
 | NFR-02 usability | 4 of 5 participants within 2 min | Not measured yet (needs UI) |
-| NFR-03 health | `UP` within 60 s of `docker compose up` | Endpoint exists and is tested (`healthCheckIsPublic`); Docker check planned |
+| NFR-03 health | `UP` within 60 s of `docker compose up` | Checked by `scripts/smoke-test.sh` in every CI run, limit 60 s; first local trial: 10 s after the start of the application container |
 | NFR-04 privacy | 0 plaintext passwords | BCrypt implemented; inspection test planned |
 
 ---
@@ -252,5 +252,6 @@ Given–When–Then criteria for the functional Must requirements: [requirements
 | --- | --- | --- |
 | 0.1 | 2026-12-22 | First SRS, based on requirements register v1.1 (CR-00, CR-01) |
 | 0.2 | 2026-12-27 | Updated to the implemented system: visibility, history, deadline, dashboard, paging, session login, lock for parallel assignments. No requirement changed |
+| 0.3 | 2026-12-28 | Test deployment with Docker added to the status of NFR-01 and NFR-03. No requirement changed |
 
 Requirement-level changes: [change-log.md](change-log.md).

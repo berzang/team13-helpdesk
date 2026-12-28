@@ -36,3 +36,6 @@ build/
 *.kate-swp
 *.swp
 *~
+
+### Local settings ###
+.env

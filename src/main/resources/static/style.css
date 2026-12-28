@@ -68,6 +68,7 @@ input, select, textarea {
   background: #fff;
   color: var(--ink);
   font: inherit;
+  font-weight: 400;
 }
 
 textarea { min-height: 96px; resize: vertical; }
@@ -126,6 +127,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .history { list-style: none; margin: 0; padding: 0; }
 .history li { padding: 10px 0; border-top: 1px solid var(--line); }
 .history li:first-child { border-top: 0; }
+.panel > :first-child, .panel > div > :first-child { margin-top: 0; }
+.panel > :last-child { margin-bottom: 0; }
 .empty, .small { color: var(--muted); }
 .small { font-size: 0.875rem; }
 

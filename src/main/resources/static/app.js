@@ -219,7 +219,7 @@ async function listPanel(title) {
         el('td', { class: 'fixed' }, '#' + ticket.id),
         el('td', {}, el('a', { href: '#/tickets/' + ticket.id }, ticket.title)),
         el('td', {}, tags(ticket)),
-        el('td', {}, PRIORITIES[ticket.priority] || 'Not set'),
+        el('td', { class: 'fixed' }, PRIORITIES[ticket.priority] || 'Not set'),
         el('td', {}, ticket.location),
         el('td', { class: 'fixed' }, date(ticket.createdAt)))))))
       : el('p', { class: 'empty' }, 'There are no tickets here.'),
@@ -257,11 +257,7 @@ async function ticketPage(id) {
     api('/api/tickets/' + id + '/history'),
     me.role === 'SUPERVISOR' ? api('/api/technicians') : { data: [] }
   ]);
-  const person = userId => {
-    if (userId === me.id) return 'you';
-    const technician = technicians.find(each => each.id === userId);
-    return technician ? technician.name : 'user ' + userId;
-  };
+  const person = (userId, name) => userId === me.id ? name + ' (you)' : name;
   const row = (name, value) => value != null && [el('dt', {}, name), el('dd', {}, value)];
   const actions = ticketActions(ticket, technicians);
   return [
@@ -280,17 +276,18 @@ async function ticketPage(id) {
             row('Category', CATEGORIES[ticket.category]),
             row('Location', ticket.location),
             row('Priority', PRIORITIES[ticket.priority] || 'Not set'),
+            row('Reported by', person(ticket.requesterId, ticket.requesterName)),
             row('Reported', date(ticket.createdAt)),
             ticket.status === 'NEW' && row('Answer until', date(ticket.responseDeadline)),
-            row('Assigned to', ticket.technicianId == null ? 'Nobody yet' : person(ticket.technicianId)),
+            row('Assigned to', ticket.technicianId == null ? 'Nobody yet' : person(ticket.technicianId, ticket.technicianName)),
             ticket.reopenCount > 0 && row('Reopened', ticket.reopenCount + ' of ' + MAX_REOPENS + ' times')),
           ticket.resolutionNote && el('div', {}, el('h2', {}, 'Solution'), el('p', { class: 'text' }, ticket.resolutionNote))),
         el('section', { class: 'panel' },
           el('h2', {}, 'History'),
           el('ul', { class: 'history' },
-            el('li', {}, 'Reported by ' + person(ticket.requesterId), el('div', { class: 'small' }, date(ticket.createdAt))),
+            el('li', {}, 'Reported by ' + person(ticket.requesterId, ticket.requesterName), el('div', { class: 'small' }, date(ticket.createdAt))),
             changes.map(change => el('li', {},
-              STATUSES[change.from] + ' → ' + STATUSES[change.to] + ' by ' + person(change.actorId),
+              STATUSES[change.from] + ' → ' + STATUSES[change.to] + ' by ' + person(change.actorId, change.actorName),
               change.note && el('div', { class: 'text' }, change.note),
               el('div', { class: 'small' }, date(change.at))))))))
   ];

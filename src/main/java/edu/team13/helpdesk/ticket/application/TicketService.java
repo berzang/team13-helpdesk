@@ -10,6 +10,7 @@ import edu.team13.helpdesk.ticket.domain.TicketStatus;
 import edu.team13.helpdesk.ticket.persistence.TicketRepository;
 import edu.team13.helpdesk.user.domain.Actor;
 import edu.team13.helpdesk.user.domain.Role;
+import edu.team13.helpdesk.user.persistence.UserAccount;
 import edu.team13.helpdesk.user.persistence.UserAccountRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -22,8 +23,12 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @Transactional
@@ -84,6 +89,12 @@ public class TicketService {
             throw new NotAllowedException("only SUPERVISOR can see the dashboard");
         }
         return DashboardSummary.of(tickets.findAll(), now());
+    }
+
+    @Transactional(readOnly = true)
+    public Map<Long, String> userNames(Collection<Long> userIds) {
+        return users.findAllById(Set.copyOf(userIds)).stream()
+                .collect(Collectors.toMap(UserAccount::getId, UserAccount::getName));
     }
 
     @Transactional(readOnly = true)

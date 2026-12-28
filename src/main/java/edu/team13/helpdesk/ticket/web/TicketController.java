@@ -20,7 +20,10 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Clock;
+import java.time.Instant;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
 
 @RestController
 @RequestMapping("/api/tickets")
@@ -50,7 +53,7 @@ public class TicketController {
         Page<Ticket> tickets = service.findVisible(user.actor(), status, mine, page, size);
         return ResponseEntity.ok()
                 .header("X-Total-Count", String.valueOf(tickets.getTotalElements()))
-                .body(tickets.map(this::response).getContent());
+                .body(responses(tickets.getContent()));
     }
 
     @GetMapping("/{id}")
@@ -59,8 +62,10 @@ public class TicketController {
     }
 
     @GetMapping("/{id}/history")
-    public List<StatusChange> history(@AuthenticationPrincipal HelpdeskUser user, @PathVariable long id) {
-        return service.history(id, user.actor());
+    public List<HistoryEntry> history(@AuthenticationPrincipal HelpdeskUser user, @PathVariable long id) {
+        List<StatusChange> changes = service.history(id, user.actor());
+        Map<Long, String> names = service.userNames(changes.stream().map(StatusChange::actorId).toList());
+        return changes.stream().map(change -> HistoryEntry.from(change, names)).toList();
     }
 
     @PutMapping("/{id}/priority")
@@ -97,6 +102,14 @@ public class TicketController {
     }
 
     private TicketResponse response(Ticket ticket) {
-        return TicketResponse.from(ticket, clock.instant());
+        return responses(List.of(ticket)).getFirst();
+    }
+
+    private List<TicketResponse> responses(List<Ticket> tickets) {
+        Map<Long, String> names = service.userNames(tickets.stream()
+                .flatMap(ticket -> Stream.concat(Stream.of(ticket.getRequesterId()), ticket.getTechnicianId().stream()))
+                .toList());
+        Instant now = clock.instant();
+        return tickets.stream().map(ticket -> TicketResponse.from(ticket, names, now)).toList();
     }
 }

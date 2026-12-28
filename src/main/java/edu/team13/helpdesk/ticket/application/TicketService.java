@@ -86,6 +86,16 @@ public class TicketService {
         return DashboardSummary.of(tickets.findAll(), now());
     }
 
+    @Transactional(readOnly = true)
+    public List<TechnicianWorkload> technicians(Actor actor) {
+        if (actor.role() != Role.SUPERVISOR) {
+            throw new NotAllowedException("only SUPERVISOR can see the technicians");
+        }
+        return users.findByRoleOrderByName(Role.TECHNICIAN).stream()
+                .map(user -> new TechnicianWorkload(user.getId(), user.getName(), openTicketsOf(user.getId())))
+                .toList();
+    }
+
     public Ticket setPriority(long id, Actor actor, Priority priority) {
         Ticket ticket = findVisible(id, actor);
         ticket.setPriority(actor, priority);
@@ -103,8 +113,7 @@ public class TicketService {
         Actor technician = users.findWithLockById(technicianUserId)
                 .orElseThrow(() -> new NotFoundException("user " + technicianUserId + " not found"))
                 .toActor();
-        long openTickets = tickets.countByTechnicianIdAndStatusIn(technicianUserId, WORKLOAD_STATUSES);
-        ticket.assign(actor, technician, (int) openTickets, now());
+        ticket.assign(actor, technician, (int) openTicketsOf(technicianUserId), now());
         return ticket;
     }
 
@@ -130,6 +139,10 @@ public class TicketService {
         Ticket ticket = findVisible(id, actor);
         ticket.close(actor, now());
         return ticket;
+    }
+
+    private long openTicketsOf(long technicianUserId) {
+        return tickets.countByTechnicianIdAndStatusIn(technicianUserId, WORKLOAD_STATUSES);
     }
 
     private static Specification<Ticket> hasValue(String field, Object value) {

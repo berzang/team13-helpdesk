@@ -98,6 +98,21 @@ class TicketApiIntegrationTest {
         assertThat(tickets.findById(id)).isPresent();
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {TECHNICIAN, SUPERVISOR})
+    void onlyRequesterAccountsCanCreateTickets(String user) throws Exception {
+        long before = tickets.count();
+
+        mvc.perform(post("/api/tickets").with(httpBasic(user, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"title": "Printer jam", "description": "desc", "category": "HARDWARE", "location": "B204"}
+                                """))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.detail").value("only REQUESTER can create tickets"));
+        assertThat(tickets.count()).isEqualTo(before);
+    }
+
     @Test
     void rejectsInvalidTicketWithBadRequest() throws Exception {
         long before = tickets.count();

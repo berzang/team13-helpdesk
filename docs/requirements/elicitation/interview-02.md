@@ -1,0 +1,54 @@
+# Elicitation Session 02 – Validation of Open Questions
+
+| | |
+| --- | --- |
+| Technique | Structured interview with an option sheet |
+| Date | 2026-12-28 |
+| Interviewer | Ali Berkay Eren |
+| Interviewee | Moaaz Alhamoud, role-playing the **Head of the IT Support Unit** (simulated client, see [role card](simulated-client-profile.md)) |
+| Recorded by | Berzan Geçit |
+| Simulation notice | The client is simulated. Answers come from the agreed role-player, not from a real organization. |
+| Format | The team prepared questions with options and recommended one option for most of them. The client accepted or rejected the recommendation, or chose from a list. The question sheet and the recommendations were drafted with an AI assistant (see the [AI usage log](../../process/ai-usage-log.md)). |
+
+## Goals of this session
+
+1. Answer the questions left open in [session 01](interview-01.md) (OQ-01 to OQ-03).
+2. Decide the gaps G-2 to G-6 that the team found while checking the models against the running application ([uml.md §7](../../design/uml.md#7-known-gaps-and-limitations)).
+3. Decide what happens to tickets that are not answered in time.
+
+## Questions and answers
+
+"Accepted" means the client accepted the team's proposal without change. The reasons in the table are the team's reasons for the proposal, not statements of the client.
+
+| # | Question | Answer | Reason given by the team |
+| --- | --- | --- | --- |
+| 1 | What is the biggest problem today? (OQ-01) | Chosen from a list of four: **everyone says their request is urgent** | – (no proposal) |
+| 2 | Who may create a ticket? (OQ-02, G-3) | Accepted: only requester accounts (students and staff) | A technician can create a ticket today, but cannot confirm or reopen it |
+| 3 | Which information is required? (OQ-03) | Accepted: title, description, category and location | Only necessary personal data; the requester is known from the account |
+| 4 | A technician has 5 open tickets and an old ticket is reopened. What happens? (G-2) | Accepted: the ticket returns to the same technician, who may then have 6 | This technician knows the problem; the requester should not wait |
+| 5 | May the priority of a closed ticket be changed? (G-4) | Accepted: no | A closed ticket is a record of the past |
+| 6 | When does the response time start if the priority is raised later? (G-5) | Accepted: at the creation of the ticket, as today | The requester has been waiting since then |
+| 7 | What happens to a ticket that is not answered in time? | Accepted: it is **escalated** and shown separately on the dashboard. HIGH after 4 hours, MEDIUM after 48 hours, LOW never | Urgent work must stand out; an automatic higher priority would break the rule that only the supervisor sets it |
+| 8 | Should a late assignment stay visible afterwards? (G-6) | Accepted: not in this release | The assignment time is already stored |
+| 9 | Should a rule from session 01 change (5 open tickets, 2 reopens, 4/24/72 hours)? | No, all rules stay | – (no proposal) |
+| 10 | What must be ready by 1 January? (at most two) | Escalation (7) and the locked priority of closed tickets (5) | – (no proposal) |
+
+## Findings
+
+- The answer to question 1 confirms the urgency conflict from the role card. Escalation separates tickets that are really urgent and late from all other late tickets.
+- In session 01 (F4) an overdue ticket was only displayed, with no other action. Question 7 changes this decision.
+- Question 5 changes the implemented rule SR-04, which allowed a new priority in every state.
+
+## Decisions
+
+| Decision | Change request | Release |
+| --- | --- | --- |
+| Escalate unanswered HIGH and MEDIUM tickets | CR-02 | This release |
+| Lock the priority of closed tickets | CR-03 | This release |
+| Only requester accounts create tickets | CR-04 | Deferred, because the client chose two other changes |
+| A reopened ticket may exceed the limit of 5 | CR-05 | This release (clarification and test, the code already works this way) |
+| Show late assignments afterwards | – | Deferred |
+
+## Open point
+
+The client was not asked what applies while a ticket has no priority. The team uses the MEDIUM rule, as SR-14 does for the deadline (assumption AS-03). To be confirmed in the client acceptance session.

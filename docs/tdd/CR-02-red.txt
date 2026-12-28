@@ -1,0 +1,61 @@
+Command: ./mvnw -B test -Dtest=TicketEscalationTest,DashboardSummaryTest,TicketApiIntegrationTest
+Date: 2026-12-28T20:50:25+03:00
+Result: exit code 1
+
+[ERROR] COMPILATION ERROR : 
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/DashboardSummaryTest.java:[31,27] cannot find symbol
+  symbol:   method escalated()
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/DashboardSummaryTest.java:[90,27] cannot find symbol
+  symbol:   method escalated()
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[27,26] cannot find symbol
+  symbol:   method isEscalated(java.time.Instant)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[34,26] cannot find symbol
+  symbol:   method isEscalated(java.time.Instant)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[42,26] cannot find symbol
+  symbol:   method isEscalated(java.time.Instant)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[49,26] cannot find symbol
+  symbol:   method isEscalated(java.time.Instant)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[56,26] cannot find symbol
+  symbol:   method isEscalated(java.time.Instant)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[65,26] cannot find symbol
+  symbol:   method isEscalated(java.time.Instant)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[72,26] cannot find symbol
+  symbol:   method isEscalated(java.time.Instant)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[73,26] cannot find symbol
+  symbol:   method isEscalated(java.time.Instant)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[81,26] cannot find symbol
+  symbol:   method isEscalated(java.time.Instant)
+[ERROR] BUILD FAILURE
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/DashboardSummaryTest.java:[31,27] cannot find symbol
+[ERROR]   symbol:   method escalated()
+[ERROR]   location: variable summary of type edu.team13.helpdesk.ticket.domain.DashboardSummary
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/DashboardSummaryTest.java:[90,27] cannot find symbol
+[ERROR]   symbol:   method escalated()
+[ERROR]   location: variable summary of type edu.team13.helpdesk.ticket.domain.DashboardSummary
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[27,26] cannot find symbol
+[ERROR]   symbol:   method isEscalated(java.time.Instant)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[34,26] cannot find symbol
+[ERROR]   symbol:   method isEscalated(java.time.Instant)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[42,26] cannot find symbol
+[ERROR]   symbol:   method isEscalated(java.time.Instant)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[49,26] cannot find symbol
+[ERROR]   symbol:   method isEscalated(java.time.Instant)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[56,26] cannot find symbol
+[ERROR]   symbol:   method isEscalated(java.time.Instant)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[65,26] cannot find symbol
+[ERROR]   symbol:   method isEscalated(java.time.Instant)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[72,26] cannot find symbol
+[ERROR]   symbol:   method isEscalated(java.time.Instant)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[73,26] cannot find symbol
+[ERROR]   symbol:   method isEscalated(java.time.Instant)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketEscalationTest.java:[81,26] cannot find symbol
+[ERROR]   symbol:   method isEscalated(java.time.Instant)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket

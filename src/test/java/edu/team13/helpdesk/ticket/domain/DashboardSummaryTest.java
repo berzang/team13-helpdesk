@@ -28,6 +28,7 @@ class DashboardSummaryTest {
         assertThat(summary.open()).isZero();
         assertThat(summary.unassigned()).isZero();
         assertThat(summary.overdue()).isZero();
+        assertThat(summary.escalated()).isZero();
         assertThat(summary.openPerTechnician()).isEmpty();
     }
 
@@ -74,6 +75,19 @@ class DashboardSummaryTest {
         DashboardSummary summary = DashboardSummary.of(List.of(afterDeadline, exactlyAtDeadline), AFTER_24_HOURS);
 
         assertThat(summary.overdue()).isEqualTo(1);
+    }
+
+    @Test
+    void escalatedTicketsAreCountedSeparatelyFromOverdueTickets() {
+        Ticket high = newTicket(CREATED);
+        high.setPriority(supervisor, Priority.HIGH);
+        Ticket low = newTicket(CREATED.minusSeconds(72 * 3600));
+        low.setPriority(supervisor, Priority.LOW);
+
+        DashboardSummary summary = DashboardSummary.of(List.of(high, low), AFTER_24_HOURS);
+
+        assertThat(summary.overdue()).isEqualTo(2);
+        assertThat(summary.escalated()).isEqualTo(1);
     }
 
     private Ticket newTicket(Instant createdAt) {

@@ -355,6 +355,24 @@ class TicketApiIntegrationTest {
                 .andExpect(jsonPath("$.openPerTechnician['" + userId(TECHNICIAN) + "']").value(1));
     }
 
+    @Test
+    void escalatedTicketIsShownInTicketAndOnDashboard() throws Exception {
+        long urgent = storeTicket("Projector broken", Instant.now().minus(Duration.ofHours(5)));
+        setPriority(urgent, SUPERVISOR).andExpect(jsonPath("$.escalated").value(true));
+        long late = storeTicket("Printer jam", Instant.now().minus(Duration.ofHours(25)));
+
+        mvc.perform(get("/api/tickets/" + late).with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(jsonPath("$.overdue").value(true))
+                .andExpect(jsonPath("$.escalated").value(false));
+        mvc.perform(get("/api/dashboard").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(jsonPath("$.overdue").value(2))
+                .andExpect(jsonPath("$.escalated").value(1));
+
+        assign(urgent).andExpect(jsonPath("$.escalated").value(false));
+        mvc.perform(get("/api/dashboard").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(jsonPath("$.escalated").value(0));
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {STUDENT, TECHNICIAN})
     void dashboardIsForbiddenForOtherRoles(String user) throws Exception {

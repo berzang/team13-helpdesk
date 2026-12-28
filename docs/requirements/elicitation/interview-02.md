@@ -33,6 +33,14 @@
 | 9 | Should a rule from session 01 change (5 open tickets, 2 reopens, 4/24/72 hours)? | No, all rules stay | – (no proposal) | Change the limit, the number of reopens or the times |
 | 10 | What must be ready by 1 January? (at most two) | Escalation (7) and the locked priority of closed tickets (5) | – (no proposal) | Only requester accounts create tickets (2) |
 
+### Follow-up question on the same evening
+
+The sheet did not say what applies while a ticket has no priority. Berzan passed this question on to the client after the session.
+
+| # | Question | Answer | Reason given by the team | Other option |
+| --- | --- | --- | --- | --- |
+| 11 | Should a ticket that still has no priority also be escalated after 48 hours? | Accepted: yes, like a MEDIUM ticket | A ticket that nobody looked at must not be forgotten | Only tickets with a priority are escalated |
+
 ## Findings
 
 - The answer to question 1 confirms the urgency conflict from the role card. Escalation separates late tickets that the supervisor marked as urgent from all other late tickets.
@@ -54,4 +62,3 @@
 ## Open points
 
 - The first part of OQ-01 (how problems are reported today) was not answered. The assumption from the role card stays: email, phone and walk-in.
-- The client was not asked what applies while a ticket has no priority. The team uses the MEDIUM rule, as SR-14 does for the deadline (assumption AS-06). To be confirmed in the client acceptance session.

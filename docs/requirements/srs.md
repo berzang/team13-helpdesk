@@ -73,7 +73,7 @@ See the [use case diagram](../design/uml.md#1-use-case-diagram). Each user has e
 | AS-03 | Deadlines use calendar hours, not working hours | Interview 01, F3 | SR-14 logic changes |
 | AS-04 | Users are created by the IT unit; no self-registration in this release | Team | New use case "Register" |
 | AS-05 | The system runs on one server with one database; at most 50 concurrent users | Interview 01, I1 | NFR-01 conditions change |
-| AS-06 | A ticket without a priority is escalated like a MEDIUM ticket | Team, same rule as SR-14 | SR-19 changes |
+| AS-06 | A ticket without a priority is escalated like a MEDIUM ticket | Team, **confirmed** in session 02 (Q11) | – |
 
 ---
 
@@ -255,6 +255,6 @@ Given–When–Then criteria for the functional Must requirements and the change
 | 0.1 | 2026-12-22 | First SRS, based on requirements register v1.1 (CR-00, CR-01) |
 | 0.2 | 2026-12-27 | Updated to the implemented system: visibility, history, deadline, dashboard, paging, session login, lock for parallel assignments. No requirement changed |
 | 0.3 | 2026-12-28 | Test deployment with Docker added to the status of NFR-01 and NFR-03. No requirement changed |
-| 0.4 | 2026-12-28 | Client session 02: escalation (CR-02, SR-19), locked priority of closed tickets (CR-03), reopen above the workload limit (CR-05); AS-01 and AS-02 confirmed, AS-06 added |
+| 0.4 | 2026-12-28 | Client session 02: escalation (CR-02, SR-19), locked priority of closed tickets (CR-03), reopen above the workload limit (CR-05); AS-01, AS-02 and AS-06 confirmed |
 
 Requirement-level changes: [change-log.md](change-log.md).

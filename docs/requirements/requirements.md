@@ -67,7 +67,7 @@
 | SR-14 | The response deadline shall be the creation time plus 4 hours (HIGH), 24 hours (MEDIUM) or 72 hours (LOW) in calendar hours; until a priority is set, the MEDIUM target shall apply. | F | INT-01 F1, F3; INT-02 Q6 | Agreed service level | S | SR-04 | Approved | 1.0 | UT |
 | SR-15 | A ticket shall be overdue when it is still NEW after its response deadline; a ticket checked exactly at the deadline shall not be overdue. | F | INT-01 F2, F4 | Defined boundary | S | SR-14 | Approved | 1.0 | UT |
 | SR-16 | The dashboard shall show the number of open tickets (not CLOSED), unassigned tickets (NEW), overdue tickets, escalated tickets, and open tickets per technician (ASSIGNED or IN_PROGRESS, as in SR-06). | F | INT-01 G1; INT-02 Q7 (CR-02) | Daily overview | S | SR-15, SR-19 | Changed | 1.2 | UT, IT, AT |
-| SR-19 | A ticket shall be escalated when it is still NEW more than 4 hours (HIGH) or more than 48 hours (MEDIUM) after its creation; a LOW ticket shall never be escalated. Exactly at the limit a ticket shall not be escalated. Until a priority is set, the MEDIUM rule shall apply (assumption AS-06). Escalation shall not change the priority. | F | INT-02 Q7 (CR-02) | Urgent work must stand out from other late work | S | SR-14 | Approved | 1.2 | UT, IT |
+| SR-19 | A ticket shall be escalated when it is still NEW more than 4 hours (HIGH) or more than 48 hours (MEDIUM) after its creation; a LOW ticket shall never be escalated. Exactly at the limit a ticket shall not be escalated. Until a priority is set, the MEDIUM rule shall apply. Escalation shall not change the priority. | F | INT-02 Q7, Q11 (CR-02) | Urgent work must stand out from other late work | S | SR-14 | Approved | 1.2 | UT, IT |
 
 ### Users and access
 

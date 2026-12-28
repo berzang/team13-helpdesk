@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Version | 0.4 |
+| Version | 0.5 |
 | Date | 2026-12-28 |
 | Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
 | Status | Draft; requirements marked *Proposed* await client validation |
-| Requirement source of truth | [requirements.md](requirements.md) v1.2 – this SRS refers to requirement IDs instead of copying them |
+| Requirement source of truth | [requirements.md](requirements.md) v1.3 – this SRS refers to requirement IDs instead of copying them |
 
 ---
 
@@ -20,7 +20,7 @@ The system lets students and staff report IT problems as tickets, lets a supervi
 
 **In scope:** ticket creation and classification, priority, assignment with a workload limit, status workflow with resolution note, reopen limit, closing, status history, response deadline, overdue detection and escalation, dashboard, role-based access.
 
-**Deferred (out of scope for this release):** email notifications, file attachments, integration with a university login (SSO), creating tickets only with requester accounts (CR-04), showing late assignments afterwards (G-6), reporting exports.
+**Deferred (out of scope for this release):** email notifications, file attachments, integration with a university login (SSO), showing late assignments afterwards (G-6), reporting exports.
 
 ### 1.3 Definitions and glossary
 
@@ -101,12 +101,12 @@ Full statements, sources, priorities and verification methods: [requirements.md 
 | --- | --- |
 | Function | Create ticket |
 | Requirements | SR-01, SR-02, SR-03, SR-17 |
-| Description | A logged-in user reports a new IT problem. Intended for requesters; the role is not enforced in this release (CR-04, gap G-3 in [uml.md §7](../design/uml.md#7-known-gaps-and-limitations)) |
+| Description | A requester reports a new IT problem. Technicians and supervisors cannot create tickets (CR-04) |
 | Inputs | `title`, `description`, `category`, `location` |
 | Source | Requester through UI or `POST /api/tickets` |
 | Outputs | The stored ticket with `id`, status NEW, creation time; HTTP 201 |
 | Action | Trim text fields; check category, title, description and location in this order; on the first violation reject and report only that field; otherwise store the ticket with status NEW, no priority, no technician, reopen count 0 and the current time |
-| Requires | Valid login (otherwise 401) |
+| Requires | Valid login (otherwise 401) with the role REQUESTER (otherwise 403) |
 | Pre-condition | – |
 | Post-condition | Exactly one new ticket in status NEW; on rejection no ticket is stored |
 | Side effects | None. Creation is not a status change, so SR-13 stores no history entry for it |
@@ -131,7 +131,7 @@ Tested in `TicketTest`: a 100-character title is accepted; 101, 2001 and 51 char
 | Source | Supervisor through UI or `POST /api/tickets/{id}/assign` |
 | Outputs | The ticket with status ASSIGNED, `technicianId` and `assignedAt`; HTTP 200 |
 | Action | Load the ticket; load and lock the technician, so that a parallel assignment to the same technician waits; count the technician's tickets in ASSIGNED or IN_PROGRESS; apply the decision table in §4.3; on success set technician, assignment time and status ASSIGNED |
-| Requires | Valid login; ticket exists and is visible to the user, technician exists (otherwise 404) |
+| Requires | Valid login; ticket exists and is visible to the user (otherwise 404); role SUPERVISOR (otherwise 403); `technicianId` is given and is a number (otherwise 400); the user exists (otherwise 404). The role is checked before the user is looked up, so other roles do not learn which users exist |
 | Pre-condition | Ticket is NEW and has a priority |
 | Post-condition | Success: ticket ASSIGNED, technician's open count + 1. Rejection: ticket unchanged |
 | Side effects | Ticket no longer counts as unassigned, overdue or escalated on the dashboard |
@@ -163,7 +163,7 @@ Error codes: 400 invalid input · 401 no valid login · 403 role or person not a
 
 | Method and path | Role | Body | Success | Requirements |
 | --- | --- | --- | --- | --- |
-| `POST /api/tickets` | Requester (role not enforced in this release, CR-04) | `{title, description, category, location}` | 201 ticket | SR-01 … SR-03 |
+| `POST /api/tickets` | Requester | `{title, description, category, location}` | 201 ticket / 403 for other roles | UR-01, SR-01 … SR-03 |
 | `GET /api/tickets?page=0&size=20` | Any; a requester gets only own tickets | – | 200 list, newest first; total number in the header `X-Total-Count` / 400 if `page` < 0 or `size` is not 1–100 | UR-01, SR-18, NFR-01 |
 | `GET /api/tickets/{id}` | Any; a requester only own tickets | – | 200 ticket / 404 | UR-01, SR-14, SR-15, SR-18, SR-19 |
 | `GET /api/tickets/{id}/history` | Same as above | – | 200 list of `{from, to, actorId, at, note}`, oldest first / 404 | UR-07, SR-13 |
@@ -173,7 +173,7 @@ Error codes: 400 invalid input · 401 no valid login · 403 role or person not a
 | `POST /api/tickets/{id}/resolve` | Assigned technician | `{note}` | 200 ticket | SR-09, SR-10 |
 | `POST /api/tickets/{id}/reopen` | Own requester | – | 200 ticket | SR-11 |
 | `POST /api/tickets/{id}/close` | Own requester or supervisor | – | 200 ticket | SR-12 |
-| `GET /api/dashboard` | Supervisor | – | 200 `{open, unassigned, overdue, escalated, openPerTechnician}` | UR-06, SR-16, SR-19 |
+| `GET /api/dashboard` | Supervisor | – | 200 `{open, unassigned, overdue, escalated, escalatedTicketIds, openPerTechnician}`; the ids are sorted from the oldest ticket | UR-06, SR-16, SR-19 |
 | `GET /actuator/health` | Public | – | 200 `{"status":"UP"}` | NFR-03 |
 
 Ticket response fields: `id, title, description, category, location, status, priority, requesterId, technicianId, createdAt, assignedAt, resolutionNote, resolvedAt, reopenCount, responseDeadline, overdue, escalated`.
@@ -224,7 +224,7 @@ A simple browser UI is planned on top of the same API (requester form, technicia
 ### SC-03 Overdue and escalated tickets on the dashboard
 - **Initial state:** It is 09:00. Ticket T7 (no priority, so MEDIUM deadline 24 h) was created yesterday at 08:00 and is still NEW. Ticket T8 HIGH was created today at 05:00 and is NEW.
 - **Normal flow:** Selin opens the dashboard → open 2, unassigned 2, overdue 1 (T7: deadline yesterday 08:00 + 24 h = today 08:00 < 09:00), escalated 0 (T7 counts as MEDIUM and is only 25 hours old). T8's deadline is exactly 09:00 → **not** overdue (SR-15 boundary) and not escalated (SR-19 boundary).
-- **Exception:** At 09:01 T8 is overdue and escalated; when Selin assigns T8 it is neither, because only NEW tickets can be overdue or escalated.
+- **Exception:** At 09:01 T8 is overdue and escalated and its id is in the list of escalated tickets; when Selin assigns T8 it is neither, because only NEW tickets can be overdue or escalated.
 - **Final state:** Dashboard counts match the ticket states; no ticket is changed by viewing the dashboard.
 - **Requirements:** SR-14, SR-15, SR-16, SR-19. Covered by `TicketDeadlineTest`, `TicketEscalationTest`, `DashboardSummaryTest` and `TicketApiIntegrationTest.dashboardShowsCountsToSupervisor`.
 
@@ -256,5 +256,6 @@ Given–When–Then criteria for the functional Must requirements and the change
 | 0.2 | 2026-12-27 | Updated to the implemented system: visibility, history, deadline, dashboard, paging, session login, lock for parallel assignments. No requirement changed |
 | 0.3 | 2026-12-28 | Test deployment with Docker added to the status of NFR-01 and NFR-03. No requirement changed |
 | 0.4 | 2026-12-28 | Client session 02: escalation (CR-02, SR-19), locked priority of closed tickets (CR-03), reopen above the workload limit (CR-05); AS-01, AS-02 and AS-06 confirmed |
+| 0.5 | 2026-12-28 | Only requesters create tickets (CR-04); the dashboard lists the escalated tickets (CR-02); order of the checks for an assignment (defects D-04 and D-05) |
 
 Requirement-level changes: [change-log.md](change-log.md).

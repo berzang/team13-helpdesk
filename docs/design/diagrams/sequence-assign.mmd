@@ -1,6 +1,6 @@
 %%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#222222", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "lineColor": "#222222", "textColor": "#000000", "mainBkg": "#ffffff", "nodeBorder": "#222222", "clusterBkg": "#fafafa", "clusterBorder": "#222222", "edgeLabelBackground": "#ffffff", "classText": "#000000", "actorBkg": "#ffffff", "actorBorder": "#222222", "actorLineColor": "#777777", "signalColor": "#222222", "labelBoxBkgColor": "#ffffff", "labelBoxBorderColor": "#222222", "loopTextColor": "#000000", "noteBkgColor": "#fffbe6", "noteBorderColor": "#222222", "noteTextColor": "#000000"}}}%%
 sequenceDiagram
-    actor S as Supervisor
+    actor S as User
     participant C as TicketController
     participant Sv as TicketService
     participant TR as TicketRepository
@@ -13,25 +13,27 @@ sequenceDiagram
     C->>Sv: assign(id, actor, technicianId)
     Sv->>TR: findById(id)
     TR-->>Sv: ticket (404 if missing or not visible to the actor)
-    Sv->>UR: findWithLockById(technicianId)
-    Note over Sv,UR: Locks the technician row until the transaction ends.<br/>A parallel assignment to the same technician waits here (SR-07)
-    UR-->>Sv: userAccount.toActor() (404 if missing)
-    Sv->>TR: countByTechnicianIdAndStatusIn(technicianId, {ASSIGNED, IN_PROGRESS})
-    TR-->>Sv: openTickets
-    Sv->>T: assign(actor, technician, openTickets, now)
 
-    alt actor is not a supervisor (SR-05)
-        T--xSv: NotAllowedException
-        Sv--xC: exception, transaction rolls back
+    alt actor is not a supervisor (SR-05, defect D-05)
+        Sv--xC: NotAllowedException, transaction rolls back
         C->>H: notAllowed(e)
         H-->>S: 403 Forbidden {detail}
-    else supervisor, status NEW, priority set, technician, openTickets < 5
-        T-->>Sv: status = ASSIGNED, assignedAt = now
-        Sv-->>C: ticket (transaction commits, version + 1, lock released)
-        C-->>S: 200 OK {status: ASSIGNED}
-    else openTickets >= 5 (SR-06)
-        T--xSv: TicketRuleException("technician already has 5 open tickets")
-        Sv--xC: exception, transaction rolls back
-        C->>H: ruleViolation(e)
-        H-->>S: 409 Conflict {detail}
+    else actor is a supervisor
+        Sv->>UR: findWithLockById(technicianId)
+        Note over Sv,UR: Locks the technician row until the transaction ends.<br/>A parallel assignment to the same technician waits here (SR-07)
+        UR-->>Sv: userAccount.toActor() (404 if missing)
+        Sv->>TR: countByTechnicianIdAndStatusIn(technicianId, {ASSIGNED, IN_PROGRESS})
+        TR-->>Sv: openTickets
+        Sv->>T: assign(actor, technician, openTickets, now)
+
+        alt status NEW, priority set, technician, openTickets < 5
+            T-->>Sv: status = ASSIGNED, assignedAt = now
+            Sv-->>C: ticket (transaction commits, version + 1, lock released)
+            C-->>S: 200 OK {status: ASSIGNED}
+        else openTickets >= 5 (SR-06)
+            T--xSv: TicketRuleException("technician already has 5 open tickets")
+            Sv--xC: exception, transaction rolls back
+            C->>H: ruleViolation(e)
+            H-->>S: 409 Conflict {detail}
+        end
     end

@@ -1,0 +1,408 @@
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:+UseSerialGC
+[INFO] Scanning for projects...
+[INFO] Loaded 25112 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ------------------------< edu.team13:helpdesk >-------------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (measure-tests) @ helpdesk ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ helpdesk ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ helpdesk ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 30 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ helpdesk ---
+[INFO] skip non existing resourceDirectory /home/berzan/Desktop/SWE-Project/helpdesk-fault/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ helpdesk ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 17 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ helpdesk ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:+UseSerialGC
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:+UseSerialGC
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:+UseSerialGC
+[INFO] Running edu.team13.helpdesk.ticket.domain.DashboardSummaryTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+[INFO] Running edu.team13.helpdesk.ticket.application.ParallelAssignmentTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.101 s -- in edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in edu.team13.helpdesk.ticket.domain.DashboardSummaryTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketDeadlineTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketEscalationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in edu.team13.helpdesk.ticket.domain.TicketDeadlineTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in edu.team13.helpdesk.ticket.domain.TicketEscalationTest
+02:25:41.640 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.team13.helpdesk.ticket.application.ParallelAssignmentTest]: ParallelAssignmentTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketHistoryTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in edu.team13.helpdesk.ticket.domain.TicketHistoryTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketReassignTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in edu.team13.helpdesk.ticket.domain.TicketReassignTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketVisibilityTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.team13.helpdesk.ticket.domain.TicketVisibilityTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in edu.team13.helpdesk.ticket.domain.TicketTest
+[INFO] Running edu.team13.helpdesk.ticket.web.LoginSessionTest
+02:25:41.760 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.ticket.application.ParallelAssignmentTest
+[INFO] Running edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+02:25:41.952 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.team13.helpdesk.ticket.web.LoginSessionTest]: LoginSessionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+02:25:41.998 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest]: TicketApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T02:25:42.097+03:00  INFO 9071 --- [helpdesk] [           main] e.t.h.t.a.ParallelAssignmentTest         : Starting ParallelAssignmentTest using Java 27.0.1.1 with PID 9071 (started by berzan in /home/berzan/Desktop/SWE-Project/helpdesk-fault)
+2026-12-29T02:25:42.100+03:00  INFO 9071 --- [helpdesk] [           main] e.t.h.t.a.ParallelAssignmentTest         : No active profile set, falling back to 1 default profile: "default"
+02:25:42.096 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.ticket.web.LoginSessionTest
+02:25:42.130 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-29T02:25:42.444+03:00  INFO 9072 --- [helpdesk] [           main] e.t.h.ticket.web.LoginSessionTest        : Starting LoginSessionTest using Java 27.0.1.1 with PID 9072 (started by berzan in /home/berzan/Desktop/SWE-Project/helpdesk-fault)
+2026-12-29T02:25:42.447+03:00  INFO 9072 --- [helpdesk] [           main] e.t.h.ticket.web.LoginSessionTest        : No active profile set, falling back to 1 default profile: "default"
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-29T02:25:42.529+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.t.web.TicketApiIntegrationTest     : Starting TicketApiIntegrationTest using Java 27.0.1.1 with PID 9070 (started by berzan in /home/berzan/Desktop/SWE-Project/helpdesk-fault)
+2026-12-29T02:25:42.531+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.t.web.TicketApiIntegrationTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T02:25:42.913+03:00  INFO 9071 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T02:25:42.963+03:00  INFO 9071 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 39 ms. Found 2 JPA repository interfaces.
+2026-12-29T02:25:43.132+03:00  INFO 9072 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T02:25:43.179+03:00  INFO 9072 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 39 ms. Found 2 JPA repository interfaces.
+2026-12-29T02:25:43.223+03:00  INFO 9070 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T02:25:43.269+03:00  INFO 9070 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 38 ms. Found 2 JPA repository interfaces.
+2026-12-29T02:25:43.438+03:00  INFO 9071 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T02:25:43.479+03:00  INFO 9071 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-29T02:25:43.789+03:00  INFO 9072 --- [helpdesk] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-29T02:25:43.799+03:00  INFO 9072 --- [helpdesk] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-29T02:25:43.799+03:00  INFO 9072 --- [helpdesk] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-29T02:25:43.827+03:00  INFO 9072 --- [helpdesk] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1350 ms
+2026-12-29T02:25:43.821+03:00  INFO 9070 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T02:25:43.857+03:00  INFO 9070 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-29T02:25:43.885+03:00  INFO 9071 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T02:25:43.910+03:00  INFO 9071 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T02:25:44.048+03:00  INFO 9071 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-29T02:25:44.050+03:00  INFO 9071 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T02:25:44.093+03:00  INFO 9071 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T02:25:44.033+03:00  INFO 9072 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T02:25:44.068+03:00  INFO 9072 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-29T02:25:44.163+03:00  INFO 9070 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T02:25:44.188+03:00  INFO 9070 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T02:25:44.320+03:00  INFO 9070 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-29T02:25:44.322+03:00  INFO 9070 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T02:25:44.368+03:00  INFO 9070 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T02:25:44.371+03:00  INFO 9072 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T02:25:44.394+03:00  INFO 9072 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T02:25:44.518+03:00  INFO 9072 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-29T02:25:44.520+03:00  INFO 9072 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T02:25:44.566+03:00  INFO 9072 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T02:25:44.854+03:00  INFO 9071 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T02:25:44.916+03:00  INFO 9071 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T02:25:44.975+03:00  INFO 9071 --- [helpdesk] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-29T02:25:45.152+03:00  INFO 9070 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T02:25:45.215+03:00  INFO 9070 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T02:25:45.283+03:00  INFO 9070 --- [helpdesk] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-29T02:25:45.353+03:00  INFO 9072 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T02:25:45.299+03:00  INFO 9071 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-29T02:25:45.421+03:00  INFO 9072 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T02:25:45.491+03:00  INFO 9072 --- [helpdesk] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-29T02:25:45.506+03:00  INFO 9071 --- [helpdesk] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-29T02:25:45.634+03:00  INFO 9070 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-29T02:25:45.816+03:00  INFO 9072 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-29T02:25:45.892+03:00  INFO 9070 --- [helpdesk] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-29T02:25:45.979+03:00  INFO 9072 --- [helpdesk] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-29T02:25:46.021+03:00  INFO 9071 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-29T02:25:46.078+03:00  INFO 9071 --- [helpdesk] [           main] e.t.h.t.a.ParallelAssignmentTest         : Started ParallelAssignmentTest in 4.201 seconds (process running for 5.156)
+2026-12-29T02:25:46.281+03:00  INFO 9070 --- [helpdesk] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T02:25:46.281+03:00  INFO 9070 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T02:25:46.296+03:00  INFO 9070 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-29T02:25:46.307+03:00  INFO 9070 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 24 ms
+2026-12-29T02:25:46.341+03:00  INFO 9072 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-29T02:25:46.398+03:00  INFO 9072 --- [helpdesk] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 43723 (http) with context path '/'
+2026-12-29T02:25:46.406+03:00  INFO 9072 --- [helpdesk] [           main] e.t.h.ticket.web.LoginSessionTest        : Started LoginSessionTest in 4.207 seconds (process running for 5.484)
+2026-12-29T02:25:46.437+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.t.web.TicketApiIntegrationTest     : Started TicketApiIntegrationTest in 4.199 seconds (process running for 5.515)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/berzan/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/berzan/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+WARNING: A Java agent has been loaded dynamically (/home/berzan/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-29T02:25:47.322+03:00  INFO 9072 --- [helpdesk] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-29T02:25:47.323+03:00  INFO 9072 --- [helpdesk] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-29T02:25:47.325+03:00  INFO 9072 --- [helpdesk] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-29T02:25:47.667+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 1 not found
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.098 s -- in edu.team13.helpdesk.ticket.web.LoginSessionTest
+[INFO] Running edu.team13.helpdesk.ticket.web.WebInterfaceTest
+2026-12-29T02:25:48.067+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 4 not found
+2026-12-29T02:25:47.957+03:00  INFO 9072 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.team13.helpdesk.ticket.web.WebInterfaceTest]: WebInterfaceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T02:25:47.962+03:00  INFO 9072 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.ticket.web.WebInterfaceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-29T02:25:47.981+03:00  INFO 9072 --- [helpdesk] [           main] e.t.h.ticket.web.WebInterfaceTest        : Starting WebInterfaceTest using Java 27.0.1.1 with PID 9072 (started by berzan in /home/berzan/Desktop/SWE-Project/helpdesk-fault)
+2026-12-29T02:25:47.981+03:00  INFO 9072 --- [helpdesk] [           main] e.t.h.ticket.web.WebInterfaceTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T02:25:48.125+03:00  INFO 9072 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T02:25:48.132+03:00  INFO 9072 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 2 JPA repository interfaces.
+2026-12-29T02:25:48.260+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 5 not found
+2026-12-29T02:25:48.225+03:00  INFO 9072 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T02:25:48.242+03:00  INFO 9072 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T02:25:48.243+03:00  INFO 9072 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-29T02:25:48.245+03:00  INFO 9072 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-29T02:25:48.245+03:00  INFO 9072 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-29T02:25:48.246+03:00  INFO 9072 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T02:25:48.287+03:00  INFO 9072 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T02:25:48.294+03:00  INFO 9072 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T02:25:48.365+03:00  INFO 9072 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-29T02:25:48.452+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 6 not found
+2026-12-29T02:25:48.428+03:00  INFO 9072 --- [helpdesk] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-29T02:25:48.532+03:00  INFO 9072 --- [helpdesk] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T02:25:48.533+03:00  INFO 9072 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T02:25:48.538+03:00  INFO 9072 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-29T02:25:48.544+03:00  INFO 9072 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 11 ms
+2026-12-29T02:25:48.577+03:00  INFO 9072 --- [helpdesk] [           main] e.t.h.ticket.web.WebInterfaceTest        : Started WebInterfaceTest in 0.609 seconds (process running for 7.655)
+2026-12-29T02:25:48.632+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 7 not found
+2026-12-29T02:25:48.813+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 8 not found
+2026-12-29T02:25:48.986+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 9 not found
+2026-12-29T02:25:49.077+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only REQUESTER can create tickets
+2026-12-29T02:25:49.164+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only REQUESTER can create tickets
+2026-12-29T02:25:49.260+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot change the priority of a ticket in status CLOSED
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.817 s -- in edu.team13.helpdesk.ticket.application.ParallelAssignmentTest
+[INFO] Running edu.team13.helpdesk.user.persistence.StoredUserDataTest
+2026-12-29T02:25:49.338+03:00  INFO 9071 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.team13.helpdesk.user.persistence.StoredUserDataTest]: StoredUserDataTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T02:25:49.343+03:00  INFO 9071 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.user.persistence.StoredUserDataTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in edu.team13.helpdesk.user.persistence.StoredUserDataTest
+[INFO] Running edu.team13.helpdesk.acceptance.AcceptanceTest
+2026-12-29T02:25:49.447+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: request body is not valid JSON
+2026-12-29T02:25:49.394+03:00  INFO 9071 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.team13.helpdesk.acceptance.AcceptanceTest]: AcceptanceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T02:25:49.403+03:00  INFO 9071 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.acceptance.AcceptanceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-29T02:25:49.421+03:00  INFO 9071 --- [helpdesk] [           main] e.t.helpdesk.acceptance.AcceptanceTest   : Starting AcceptanceTest using Java 27.0.1.1 with PID 9071 (started by berzan in /home/berzan/Desktop/SWE-Project/helpdesk-fault)
+2026-12-29T02:25:49.422+03:00  INFO 9071 --- [helpdesk] [           main] e.t.helpdesk.acceptance.AcceptanceTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T02:25:49.570+03:00  INFO 9071 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T02:25:49.578+03:00  INFO 9071 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 2 JPA repository interfaces.
+2026-12-29T02:25:49.829+03:00  INFO 9071 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T02:25:49.851+03:00  INFO 9071 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T02:25:49.853+03:00  INFO 9071 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-29T02:25:49.854+03:00  INFO 9071 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-29T02:25:49.854+03:00  INFO 9071 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-29T02:25:49.855+03:00  INFO 9071 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T02:25:49.899+03:00  INFO 9071 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T02:25:49.907+03:00  INFO 9071 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T02:25:50.124+03:00  INFO 9071 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-29T02:25:50.197+03:00  INFO 9071 --- [helpdesk] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-29T02:25:50.363+03:00  INFO 9072 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can see the technicians
+2026-12-29T02:25:50.338+03:00  INFO 9071 --- [helpdesk] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T02:25:50.339+03:00  INFO 9071 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T02:25:50.345+03:00  INFO 9071 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-29T02:25:50.351+03:00  INFO 9071 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 12 ms
+2026-12-29T02:25:50.395+03:00  INFO 9071 --- [helpdesk] [           main] e.t.helpdesk.acceptance.AcceptanceTest   : Started AcceptanceTest in 0.988 seconds (process running for 9.473)
+2026-12-29T02:25:50.467+03:00  INFO 9072 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can see the technicians
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.514 s -- in edu.team13.helpdesk.ticket.web.WebInterfaceTest
+[INFO] Running edu.team13.helpdesk.HelpdeskApplicationTests
+2026-12-29T02:25:50.485+03:00  INFO 9072 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.team13.helpdesk.HelpdeskApplicationTests]: HelpdeskApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T02:25:50.494+03:00  INFO 9072 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.HelpdeskApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-29T02:25:50.508+03:00  INFO 9072 --- [helpdesk] [           main] e.t.helpdesk.HelpdeskApplicationTests    : Starting HelpdeskApplicationTests using Java 27.0.1.1 with PID 9072 (started by berzan in /home/berzan/Desktop/SWE-Project/helpdesk-fault)
+2026-12-29T02:25:50.508+03:00  INFO 9072 --- [helpdesk] [           main] e.t.helpdesk.HelpdeskApplicationTests    : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T02:25:50.621+03:00  INFO 9072 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T02:25:50.626+03:00  INFO 9072 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 2 JPA repository interfaces.
+2026-12-29T02:25:50.696+03:00  INFO 9072 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T02:25:50.710+03:00  INFO 9072 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T02:25:50.711+03:00  INFO 9072 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-29T02:25:50.712+03:00  INFO 9072 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-29T02:25:50.712+03:00  INFO 9072 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-29T02:25:50.713+03:00  INFO 9072 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T02:25:50.763+03:00  INFO 9072 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T02:25:50.766+03:00  INFO 9072 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T02:25:50.823+03:00  INFO 9072 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-29T02:25:50.875+03:00  INFO 9072 --- [helpdesk] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-29T02:25:50.990+03:00  INFO 9072 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-29T02:25:51.005+03:00  INFO 9072 --- [helpdesk] [           main] e.t.helpdesk.HelpdeskApplicationTests    : Started HelpdeskApplicationTests in 0.509 seconds (process running for 10.083)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.528 s -- in edu.team13.helpdesk.HelpdeskApplicationTests
+2026-12-29T02:25:51.945+03:00  INFO 9071 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only the assigned technician can resolve
+2026-12-29T02:25:51.971+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: technician already has 5 open tickets
+2026-12-29T02:25:52.116+03:00  INFO 9071 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: resolution note is required
+2026-12-29T02:25:52.711+03:00  INFO 9071 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot assign a ticket in status CLOSED
+2026-12-29T02:25:52.796+03:00  INFO 9071 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot reassign a ticket in status CLOSED
+2026-12-29T02:25:52.877+03:00  INFO 9071 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot start work a ticket in status CLOSED
+2026-12-29T02:25:52.957+03:00  INFO 9071 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot resolve a ticket in status CLOSED
+2026-12-29T02:25:53.037+03:00  INFO 9071 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot reopen a ticket in status CLOSED
+2026-12-29T02:25:53.119+03:00  INFO 9071 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot close a ticket in status CLOSED
+2026-12-29T02:25:54.083+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: request body must be a JSON object
+2026-12-29T02:25:55.171+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: status must be one of: NEW, ASSIGNED, IN_PROGRESS, RESOLVED, CLOSED
+2026-12-29T02:25:55.510+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: technicianId is required
+2026-12-29T02:25:55.763+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: technicianId is required
+2026-12-29T02:25:55.857+03:00  INFO 9071 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: technician already has 5 open tickets
+2026-12-29T02:25:56.021+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: technicianId has an invalid value
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.811 s -- in edu.team13.helpdesk.acceptance.AcceptanceTest
+2026-12-29T02:25:56.608+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot resolve a ticket in status ASSIGNED
+2026-12-29T02:25:56.767+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 60 not found
+2026-12-29T02:25:56.848+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: category must be one of: HARDWARE, SOFTWARE, NETWORK, ACCOUNT
+2026-12-29T02:25:57.168+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can see the dashboard
+2026-12-29T02:25:57.247+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can see the dashboard
+2026-12-29T02:25:57.406+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can set priority
+2026-12-29T02:25:57.487+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: id has an invalid value
+2026-12-29T02:25:57.566+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: page has an invalid value
+2026-12-29T02:25:58.506+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: page must be at least 0 and size must be between 1 and 100
+2026-12-29T02:25:58.586+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: page must be at least 0 and size must be between 1 and 100
+2026-12-29T02:25:58.665+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: page must be at least 0 and size must be between 1 and 100
+2026-12-29T02:25:59.226+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: priority must be one of: LOW, MEDIUM, HIGH
+2026-12-29T02:25:59.386+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can assign tickets
+2026-12-29T02:25:59.545+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can assign tickets
+2026-12-29T02:26:00.993+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: title is required
+2026-12-29T02:26:01.556+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 999999 not found
+2026-12-29T02:26:01.868+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can reassign tickets
+2026-12-29T02:26:01.944+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: technicianId is required
+2026-12-29T02:26:02.021+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: user 999999 not found
+2026-12-29T02:26:02.098+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: reason is required
+2026-12-29T02:26:02.174+03:00  INFO 9070 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 86 not found
+[INFO] Tests run: 57, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.68 s -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 187, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  24.361 s
+[INFO] Finished at: 2026-12-29T02:26:02+03:00
+[INFO] ------------------------------------------------------------------------

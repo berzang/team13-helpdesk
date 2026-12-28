@@ -1,0 +1,1862 @@
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:+UseSerialGC
+[INFO] Scanning for projects...
+[INFO] Loaded 25112 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ------------------------< edu.team13:helpdesk >-------------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (measure-tests) @ helpdesk ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ helpdesk ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ helpdesk ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 30 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ helpdesk ---
+[INFO] skip non existing resourceDirectory /home/berzan/Desktop/SWE-Project/helpdesk-fault/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ helpdesk ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 17 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ helpdesk ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:+UseSerialGC
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:+UseSerialGC
+Picked up JAVA_TOOL_OPTIONS: -XX:TieredStopAtLevel=1 -XX:+UseSerialGC
+[INFO] Running edu.team13.helpdesk.ticket.domain.DashboardSummaryTest
+[INFO] Running edu.team13.helpdesk.ticket.application.ParallelAssignmentTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.119 s -- in edu.team13.helpdesk.ticket.domain.DashboardSummaryTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketDeadlineTest
+[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.124 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketAssignmentTest.rejectsAssignmentWhenTechnicianHasFiveOpenTickets -- Time elapsed: 0.008 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at edu.team13.helpdesk.ticket.domain.TicketAssignmentTest.rejectsAssignmentWhenTechnicianHasFiveOpenTickets(TicketAssignmentTest.java:121)
+
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketEscalationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in edu.team13.helpdesk.ticket.domain.TicketDeadlineTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketHistoryTest
+02:25:16.606 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.team13.helpdesk.ticket.application.ParallelAssignmentTest]: ParallelAssignmentTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in edu.team13.helpdesk.ticket.domain.TicketEscalationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in edu.team13.helpdesk.ticket.domain.TicketHistoryTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketReassignTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketTest
+[ERROR] Tests run: 13, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.079 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.domain.TicketReassignTest
+[ERROR] edu.team13.helpdesk.ticket.domain.TicketReassignTest.newTechnicianWithFourOpenTicketsIsAcceptedAndWithFiveRejected -- Time elapsed: 0.002 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting code to raise a throwable.
+	at edu.team13.helpdesk.ticket.domain.TicketReassignTest.newTechnicianWithFourOpenTicketsIsAcceptedAndWithFiveRejected(TicketReassignTest.java:77)
+
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketVisibilityTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in edu.team13.helpdesk.ticket.domain.TicketVisibilityTest
+[INFO] Running edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.077 s -- in edu.team13.helpdesk.ticket.domain.TicketTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+[INFO] Running edu.team13.helpdesk.ticket.web.LoginSessionTest
+02:25:16.742 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.ticket.application.ParallelAssignmentTest
+[INFO] Running edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+02:25:16.945 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.team13.helpdesk.ticket.web.LoginSessionTest]: LoginSessionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+02:25:16.988 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest]: TicketApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-29T02:25:17.082+03:00  INFO 8567 --- [helpdesk] [           main] e.t.h.t.a.ParallelAssignmentTest         : Starting ParallelAssignmentTest using Java 27.0.1.1 with PID 8567 (started by berzan in /home/berzan/Desktop/SWE-Project/helpdesk-fault)
+2026-12-29T02:25:17.085+03:00  INFO 8567 --- [helpdesk] [           main] e.t.h.t.a.ParallelAssignmentTest         : No active profile set, falling back to 1 default profile: "default"
+02:25:17.074 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.ticket.web.LoginSessionTest
+02:25:17.129 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-29T02:25:17.451+03:00  INFO 8568 --- [helpdesk] [           main] e.t.h.ticket.web.LoginSessionTest        : Starting LoginSessionTest using Java 27.0.1.1 with PID 8568 (started by berzan in /home/berzan/Desktop/SWE-Project/helpdesk-fault)
+2026-12-29T02:25:17.453+03:00  INFO 8568 --- [helpdesk] [           main] e.t.h.ticket.web.LoginSessionTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T02:25:17.501+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.t.web.TicketApiIntegrationTest     : Starting TicketApiIntegrationTest using Java 27.0.1.1 with PID 8569 (started by berzan in /home/berzan/Desktop/SWE-Project/helpdesk-fault)
+2026-12-29T02:25:17.503+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.t.web.TicketApiIntegrationTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T02:25:17.898+03:00  INFO 8567 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T02:25:17.950+03:00  INFO 8567 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 40 ms. Found 2 JPA repository interfaces.
+2026-12-29T02:25:18.138+03:00  INFO 8568 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T02:25:18.110+03:00  INFO 8569 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T02:25:18.187+03:00  INFO 8568 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 39 ms. Found 2 JPA repository interfaces.
+2026-12-29T02:25:18.156+03:00  INFO 8569 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 38 ms. Found 2 JPA repository interfaces.
+2026-12-29T02:25:18.425+03:00  INFO 8567 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T02:25:18.464+03:00  INFO 8567 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-29T02:25:18.679+03:00  INFO 8569 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T02:25:18.719+03:00  INFO 8569 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-29T02:25:18.795+03:00  INFO 8568 --- [helpdesk] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 0 (http)
+2026-12-29T02:25:18.806+03:00  INFO 8568 --- [helpdesk] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-29T02:25:18.807+03:00  INFO 8568 --- [helpdesk] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-12-29T02:25:18.832+03:00  INFO 8568 --- [helpdesk] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1356 ms
+2026-12-29T02:25:18.895+03:00  INFO 8567 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T02:25:18.920+03:00  INFO 8567 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T02:25:19.025+03:00  INFO 8568 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T02:25:19.044+03:00  INFO 8569 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T02:25:19.058+03:00  INFO 8567 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-29T02:25:19.059+03:00  INFO 8567 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T02:25:19.106+03:00  INFO 8567 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T02:25:19.061+03:00  INFO 8568 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-29T02:25:19.068+03:00  INFO 8569 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T02:25:19.194+03:00  INFO 8569 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-29T02:25:19.196+03:00  INFO 8569 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T02:25:19.243+03:00  INFO 8569 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T02:25:19.359+03:00  INFO 8568 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T02:25:19.383+03:00  INFO 8568 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T02:25:19.512+03:00  INFO 8568 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-29T02:25:19.513+03:00  INFO 8568 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T02:25:19.557+03:00  INFO 8568 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T02:25:19.905+03:00  INFO 8567 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T02:25:19.968+03:00  INFO 8567 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T02:25:20.028+03:00  INFO 8567 --- [helpdesk] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-29T02:25:20.017+03:00  INFO 8569 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T02:25:20.072+03:00  INFO 8569 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T02:25:20.137+03:00  INFO 8569 --- [helpdesk] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-29T02:25:20.351+03:00  INFO 8568 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T02:25:20.353+03:00  INFO 8567 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-29T02:25:20.412+03:00  INFO 8568 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T02:25:20.447+03:00  INFO 8569 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-29T02:25:20.543+03:00  INFO 8567 --- [helpdesk] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-29T02:25:20.473+03:00  INFO 8568 --- [helpdesk] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-29T02:25:20.634+03:00  INFO 8569 --- [helpdesk] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-29T02:25:20.793+03:00  INFO 8568 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-29T02:25:20.945+03:00  INFO 8568 --- [helpdesk] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-29T02:25:20.989+03:00  INFO 8567 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-29T02:25:21.042+03:00  INFO 8567 --- [helpdesk] [           main] e.t.h.t.a.ParallelAssignmentTest         : Started ParallelAssignmentTest in 4.175 seconds (process running for 5.133)
+2026-12-29T02:25:21.017+03:00  INFO 8569 --- [helpdesk] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T02:25:21.018+03:00  INFO 8569 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T02:25:21.037+03:00  INFO 8569 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-29T02:25:21.048+03:00  INFO 8569 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 30 ms
+2026-12-29T02:25:21.177+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.t.web.TicketApiIntegrationTest     : Started TicketApiIntegrationTest in 3.946 seconds (process running for 5.268)
+2026-12-29T02:25:21.319+03:00  INFO 8568 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-29T02:25:21.377+03:00  INFO 8568 --- [helpdesk] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 37053 (http) with context path '/'
+2026-12-29T02:25:21.384+03:00  INFO 8568 --- [helpdesk] [           main] e.t.h.ticket.web.LoginSessionTest        : Started LoginSessionTest in 4.2 seconds (process running for 5.475)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/berzan/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/berzan/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/berzan/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-29T02:25:22.257+03:00  INFO 8568 --- [helpdesk] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-29T02:25:22.257+03:00  INFO 8568 --- [helpdesk] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-29T02:25:22.259+03:00  INFO 8568 --- [helpdesk] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-29T02:25:22.383+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 1 not found
+2026-12-29T02:25:22.792+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 4 not found
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.028 s -- in edu.team13.helpdesk.ticket.web.LoginSessionTest
+[INFO] Running edu.team13.helpdesk.ticket.web.WebInterfaceTest
+2026-12-29T02:25:22.976+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 5 not found
+2026-12-29T02:25:22.881+03:00  INFO 8568 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.team13.helpdesk.ticket.web.WebInterfaceTest]: WebInterfaceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T02:25:22.886+03:00  INFO 8568 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.ticket.web.WebInterfaceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-29T02:25:22.904+03:00  INFO 8568 --- [helpdesk] [           main] e.t.h.ticket.web.WebInterfaceTest        : Starting WebInterfaceTest using Java 27.0.1.1 with PID 8568 (started by berzan in /home/berzan/Desktop/SWE-Project/helpdesk-fault)
+2026-12-29T02:25:22.904+03:00  INFO 8568 --- [helpdesk] [           main] e.t.h.ticket.web.WebInterfaceTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T02:25:23.041+03:00  INFO 8568 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T02:25:23.047+03:00  INFO 8568 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 2 JPA repository interfaces.
+2026-12-29T02:25:23.161+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 6 not found
+2026-12-29T02:25:23.129+03:00  INFO 8568 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T02:25:23.145+03:00  INFO 8568 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T02:25:23.146+03:00  INFO 8568 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-29T02:25:23.147+03:00  INFO 8568 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-29T02:25:23.148+03:00  INFO 8568 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-29T02:25:23.148+03:00  INFO 8568 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T02:25:23.195+03:00  INFO 8568 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T02:25:23.204+03:00  INFO 8568 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T02:25:23.270+03:00  INFO 8568 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-29T02:25:23.349+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 7 not found
+2026-12-29T02:25:23.329+03:00  INFO 8568 --- [helpdesk] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-29T02:25:23.428+03:00  INFO 8568 --- [helpdesk] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T02:25:23.429+03:00  INFO 8568 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T02:25:23.433+03:00  INFO 8568 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-29T02:25:23.440+03:00  INFO 8568 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 11 ms
+2026-12-29T02:25:23.472+03:00  INFO 8568 --- [helpdesk] [           main] e.t.h.ticket.web.WebInterfaceTest        : Started WebInterfaceTest in 0.58 seconds (process running for 7.563)
+2026-12-29T02:25:23.525+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 8 not found
+2026-12-29T02:25:23.697+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 9 not found
+2026-12-29T02:25:23.797+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only REQUESTER can create tickets
+2026-12-29T02:25:23.887+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only REQUESTER can create tickets
+2026-12-29T02:25:23.982+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot change the priority of a ticket in status CLOSED
+2026-12-29T02:25:24.150+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: request body is not valid JSON
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 7.802 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.application.ParallelAssignmentTest
+[ERROR] edu.team13.helpdesk.ticket.application.ParallelAssignmentTest.reassignmentIsRejectedWhileLastFreePlaceIsTaken -- Time elapsed: 1.043 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual not to be null
+	at edu.team13.helpdesk.ticket.application.ParallelAssignmentTest.reassignmentIsRejectedWhileLastFreePlaceIsTaken(ParallelAssignmentTest.java:101)
+
+[ERROR] edu.team13.helpdesk.ticket.application.ParallelAssignmentTest.secondAssignmentIsRejectedWhileFirstOneIsNotCommitted -- Time elapsed: 0.555 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual not to be null
+	at edu.team13.helpdesk.ticket.application.ParallelAssignmentTest.secondAssignmentIsRejectedWhileFirstOneIsNotCommitted(ParallelAssignmentTest.java:73)
+
+[INFO] Running edu.team13.helpdesk.user.persistence.StoredUserDataTest
+2026-12-29T02:25:24.295+03:00  INFO 8567 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.team13.helpdesk.user.persistence.StoredUserDataTest]: StoredUserDataTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T02:25:24.301+03:00  INFO 8567 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.user.persistence.StoredUserDataTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in edu.team13.helpdesk.user.persistence.StoredUserDataTest
+[INFO] Running edu.team13.helpdesk.HelpdeskApplicationTests
+2026-12-29T02:25:24.342+03:00  INFO 8567 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.team13.helpdesk.HelpdeskApplicationTests]: HelpdeskApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T02:25:24.345+03:00  INFO 8567 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.HelpdeskApplicationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in edu.team13.helpdesk.HelpdeskApplicationTests
+[INFO] Running edu.team13.helpdesk.acceptance.AcceptanceTest
+2026-12-29T02:25:24.372+03:00  INFO 8567 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.team13.helpdesk.acceptance.AcceptanceTest]: AcceptanceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-29T02:25:24.381+03:00  INFO 8567 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.team13.helpdesk.HelpdeskApplication for test class edu.team13.helpdesk.acceptance.AcceptanceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-29T02:25:24.399+03:00  INFO 8567 --- [helpdesk] [           main] e.t.helpdesk.acceptance.AcceptanceTest   : Starting AcceptanceTest using Java 27.0.1.1 with PID 8567 (started by berzan in /home/berzan/Desktop/SWE-Project/helpdesk-fault)
+2026-12-29T02:25:24.399+03:00  INFO 8567 --- [helpdesk] [           main] e.t.helpdesk.acceptance.AcceptanceTest   : No active profile set, falling back to 1 default profile: "default"
+2026-12-29T02:25:24.558+03:00  INFO 8567 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-29T02:25:24.566+03:00  INFO 8567 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 6 ms. Found 2 JPA repository interfaces.
+2026-12-29T02:25:24.829+03:00  INFO 8567 --- [helpdesk] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-29T02:25:24.851+03:00  INFO 8567 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-29T02:25:24.852+03:00  INFO 8567 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-29T02:25:24.853+03:00  INFO 8567 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:helpdesk user=SA
+2026-12-29T02:25:24.854+03:00  INFO 8567 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-29T02:25:24.855+03:00  INFO 8567 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:helpdesk]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: HELPDESK/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-29T02:25:24.900+03:00  INFO 8567 --- [helpdesk] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-29T02:25:24.909+03:00  INFO 8567 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-29T02:25:25.118+03:00  INFO 8567 --- [helpdesk] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name userDetailsService
+2026-12-29T02:25:25.188+03:00  INFO 8567 --- [helpdesk] [           main] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page: class path resource [static/index.html]
+2026-12-29T02:25:25.212+03:00  INFO 8568 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can see the technicians
+2026-12-29T02:25:25.310+03:00  INFO 8568 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can see the technicians
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.434 s -- in edu.team13.helpdesk.ticket.web.WebInterfaceTest
+2026-12-29T02:25:25.323+03:00  INFO 8567 --- [helpdesk] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T02:25:25.323+03:00  INFO 8567 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T02:25:25.331+03:00  INFO 8567 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-29T02:25:25.341+03:00  INFO 8567 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 17 ms
+2026-12-29T02:25:25.390+03:00  INFO 8567 --- [helpdesk] [           main] e.t.helpdesk.acceptance.AcceptanceTest   : Started AcceptanceTest in 1.005 seconds (process running for 9.481)
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"101", Authorization:"Basic c3R1ZGVudEBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"title": "Ticket 1", "description": "Does not turn on", "category": "HARDWARE", "location": "B204"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@209c0be5, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_REQUESTER, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:25.157601870Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#create(HelpdeskUser, Create)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":15,"title":"Ticket 1","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"NEW","priority":null,"requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T23:25:25.158936285Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T23:25:25.158936285Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/tickets/15/priority
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"21", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"priority": "HIGH"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@41313f58, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:25.252193599Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#setPriority(HelpdeskUser, long, SetPriority)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":15,"title":"Ticket 1","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"NEW","priority":"HIGH","requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T23:25:25.158936285Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T03:25:25.158936285Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/15/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"20", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"technicianId": 4}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@727210eb, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:25.343609921Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#assign(HelpdeskUser, long, Assign)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":15,"title":"Ticket 1","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"ASSIGNED","priority":"HIGH","requesterId":1,"requesterName":"Sara Student","technicianId":4,"technicianName":"Tarik Technician","createdAt":"2026-12-28T23:25:25.158936285Z","assignedAt":"2026-12-28T23:25:25.349302102Z","resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T03:25:25.158936285Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"101", Authorization:"Basic c3R1ZGVudEBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"title": "Ticket 2", "description": "Does not turn on", "category": "HARDWARE", "location": "B204"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@68d93913, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_REQUESTER, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:25.437645984Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#create(HelpdeskUser, Create)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":16,"title":"Ticket 2","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"NEW","priority":null,"requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T23:25:25.438510686Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T23:25:25.438510686Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/tickets/16/priority
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"21", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"priority": "HIGH"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@39fc5c09, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:25.523265391Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#setPriority(HelpdeskUser, long, SetPriority)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":16,"title":"Ticket 2","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"NEW","priority":"HIGH","requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T23:25:25.438510686Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T03:25:25.438510686Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/16/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"20", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"technicianId": 4}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@5ecad860, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:25.609603446Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#assign(HelpdeskUser, long, Assign)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":16,"title":"Ticket 2","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"ASSIGNED","priority":"HIGH","requesterId":1,"requesterName":"Sara Student","technicianId":4,"technicianName":"Tarik Technician","createdAt":"2026-12-28T23:25:25.438510686Z","assignedAt":"2026-12-28T23:25:25.614993815Z","resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T03:25:25.438510686Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"101", Authorization:"Basic c3R1ZGVudEBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"title": "Ticket 3", "description": "Does not turn on", "category": "HARDWARE", "location": "B204"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@5e3d3bfd, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_REQUESTER, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:25.699904161Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#create(HelpdeskUser, Create)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":17,"title":"Ticket 3","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"NEW","priority":null,"requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T23:25:25.700954896Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T23:25:25.700954896Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/tickets/17/priority
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"21", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"priority": "HIGH"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@33df7a87, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:25.784959540Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#setPriority(HelpdeskUser, long, SetPriority)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":17,"title":"Ticket 3","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"NEW","priority":"HIGH","requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T23:25:25.700954896Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T03:25:25.700954896Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/17/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"20", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"technicianId": 4}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@84e1883, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:25.870311452Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#assign(HelpdeskUser, long, Assign)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":17,"title":"Ticket 3","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"ASSIGNED","priority":"HIGH","requesterId":1,"requesterName":"Sara Student","technicianId":4,"technicianName":"Tarik Technician","createdAt":"2026-12-28T23:25:25.700954896Z","assignedAt":"2026-12-28T23:25:25.875410755Z","resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T03:25:25.700954896Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"101", Authorization:"Basic c3R1ZGVudEBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"title": "Ticket 4", "description": "Does not turn on", "category": "HARDWARE", "location": "B204"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@70d259a5, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_REQUESTER, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:25.958332801Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#create(HelpdeskUser, Create)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":18,"title":"Ticket 4","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"NEW","priority":null,"requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T23:25:25.959358437Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T23:25:25.959358437Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/tickets/18/priority
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"21", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"priority": "HIGH"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@2174acc0, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:26.041614030Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#setPriority(HelpdeskUser, long, SetPriority)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":18,"title":"Ticket 4","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"NEW","priority":"HIGH","requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T23:25:25.959358437Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T03:25:25.959358437Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/18/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"20", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"technicianId": 4}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@60d14dca, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:26.126646478Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#assign(HelpdeskUser, long, Assign)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":18,"title":"Ticket 4","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"ASSIGNED","priority":"HIGH","requesterId":1,"requesterName":"Sara Student","technicianId":4,"technicianName":"Tarik Technician","createdAt":"2026-12-28T23:25:25.959358437Z","assignedAt":"2026-12-28T23:25:26.131645144Z","resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T03:25:25.959358437Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"101", Authorization:"Basic c3R1ZGVudEBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"title": "Ticket 5", "description": "Does not turn on", "category": "HARDWARE", "location": "B204"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@6198bac2, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_REQUESTER, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:26.214244343Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#create(HelpdeskUser, Create)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":19,"title":"Ticket 5","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"NEW","priority":null,"requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T23:25:26.215562942Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T23:25:26.215562942Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/tickets/19/priority
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"21", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"priority": "HIGH"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@4111c517, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:26.300018463Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#setPriority(HelpdeskUser, long, SetPriority)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":19,"title":"Ticket 5","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"NEW","priority":"HIGH","requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T23:25:26.215562942Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T03:25:26.215562942Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/19/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"20", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"technicianId": 4}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@240f4328, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:26.384437539Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#assign(HelpdeskUser, long, Assign)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":19,"title":"Ticket 5","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"ASSIGNED","priority":"HIGH","requesterId":1,"requesterName":"Sara Student","technicianId":4,"technicianName":"Tarik Technician","createdAt":"2026-12-28T23:25:26.215562942Z","assignedAt":"2026-12-28T23:25:26.388787126Z","resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T03:25:26.215562942Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"101", Authorization:"Basic c3R1ZGVudEBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"title": "Ticket 6", "description": "Does not turn on", "category": "HARDWARE", "location": "B204"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@10eddc8b, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_REQUESTER, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:26.470767533Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#create(HelpdeskUser, Create)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":20,"title":"Ticket 6","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"NEW","priority":null,"requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T23:25:26.471635712Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T23:25:26.471635712Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/tickets/20/priority
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"21", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"priority": "HIGH"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@20110864, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:26.555400575Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#setPriority(HelpdeskUser, long, SetPriority)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":20,"title":"Ticket 6","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"NEW","priority":"HIGH","requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T23:25:26.471635712Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T03:25:26.471635712Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/20/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"20", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"technicianId": 4}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@1f116973, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:26.640236871Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#assign(HelpdeskUser, long, Assign)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":20,"title":"Ticket 6","description":"Does not turn on","category":"HARDWARE","location":"B204","status":"ASSIGNED","priority":"HIGH","requesterId":1,"requesterName":"Sara Student","technicianId":4,"technicianName":"Tarik Technician","createdAt":"2026-12-28T23:25:26.471635712Z","assignedAt":"2026-12-28T23:25:26.644650853Z","resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T03:25:26.471635712Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-12-29T02:25:26.892+03:00  INFO 8567 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only the assigned technician can resolve
+2026-12-29T02:25:27.063+03:00  INFO 8567 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: resolution note is required
+2026-12-29T02:25:27.775+03:00  INFO 8567 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot assign a ticket in status CLOSED
+2026-12-29T02:25:27.872+03:00  INFO 8567 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot reassign a ticket in status CLOSED
+2026-12-29T02:25:27.955+03:00  INFO 8567 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot start work a ticket in status CLOSED
+2026-12-29T02:25:28.042+03:00  INFO 8567 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot resolve a ticket in status CLOSED
+2026-12-29T02:25:28.126+03:00  INFO 8567 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot reopen a ticket in status CLOSED
+2026-12-29T02:25:28.212+03:00  INFO 8567 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot close a ticket in status CLOSED
+2026-12-29T02:25:28.931+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: request body must be a JSON object
+2026-12-29T02:25:30.018+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: status must be one of: NEW, ASSIGNED, IN_PROGRESS, RESOLVED, CLOSED
+2026-12-29T02:25:30.276+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: technicianId is required
+2026-12-29T02:25:30.531+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: technicianId is required
+2026-12-29T02:25:30.787+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: technicianId has an invalid value
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"104", Authorization:"Basic c3R1ZGVudEBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"title": "Earlier ticket", "description": "Does not work", "category": "HARDWARE", "location": "B204"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@10370297, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_REQUESTER, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:29.267294795Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#create(HelpdeskUser, Create)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":28,"title":"Earlier ticket","description":"Does not work","category":"HARDWARE","location":"B204","status":"NEW","priority":null,"requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T09:00:00Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/tickets/28/priority
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"19", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"priority": "LOW"}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@58ca3439, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:29.351267228Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#setPriority(HelpdeskUser, long, SetPriority)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":28,"title":"Earlier ticket","description":"Does not work","category":"HARDWARE","location":"B204","status":"NEW","priority":"LOW","requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T09:00:00Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-31T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/28/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"19", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"technicianId": 4}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@711d66e0, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:29.433470397Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#assign(HelpdeskUser, long, Assign)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":28,"title":"Earlier ticket","description":"Does not work","category":"HARDWARE","location":"B204","status":"ASSIGNED","priority":"LOW","requesterId":1,"requesterName":"Sara Student","technicianId":4,"technicianName":"Tarik Technician","createdAt":"2026-12-28T09:00:00Z","assignedAt":"2026-12-28T09:00:00Z","resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-31T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"104", Authorization:"Basic c3R1ZGVudEBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"title": "Earlier ticket", "description": "Does not work", "category": "HARDWARE", "location": "B204"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@41f5e6ee, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_REQUESTER, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:29.520277293Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#create(HelpdeskUser, Create)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":29,"title":"Earlier ticket","description":"Does not work","category":"HARDWARE","location":"B204","status":"NEW","priority":null,"requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T09:00:00Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/tickets/29/priority
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"19", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"priority": "LOW"}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@1b15e7f6, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:29.612058813Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#setPriority(HelpdeskUser, long, SetPriority)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":29,"title":"Earlier ticket","description":"Does not work","category":"HARDWARE","location":"B204","status":"NEW","priority":"LOW","requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T09:00:00Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-31T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/29/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"19", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"technicianId": 4}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@60e17c7d, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:29.697071530Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#assign(HelpdeskUser, long, Assign)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":29,"title":"Earlier ticket","description":"Does not work","category":"HARDWARE","location":"B204","status":"ASSIGNED","priority":"LOW","requesterId":1,"requesterName":"Sara Student","technicianId":4,"technicianName":"Tarik Technician","createdAt":"2026-12-28T09:00:00Z","assignedAt":"2026-12-28T09:00:00Z","resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-31T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"104", Authorization:"Basic c3R1ZGVudEBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"title": "Earlier ticket", "description": "Does not work", "category": "HARDWARE", "location": "B204"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@381a4407, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_REQUESTER, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:29.783780253Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#create(HelpdeskUser, Create)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":30,"title":"Earlier ticket","description":"Does not work","category":"HARDWARE","location":"B204","status":"NEW","priority":null,"requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T09:00:00Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/tickets/30/priority
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"19", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"priority": "LOW"}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@75443609, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:29.867416029Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#setPriority(HelpdeskUser, long, SetPriority)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":30,"title":"Earlier ticket","description":"Does not work","category":"HARDWARE","location":"B204","status":"NEW","priority":"LOW","requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T09:00:00Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-31T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/30/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"19", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"technicianId": 4}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@24f878f7, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:29.949069598Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#assign(HelpdeskUser, long, Assign)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":30,"title":"Earlier ticket","description":"Does not work","category":"HARDWARE","location":"B204","status":"ASSIGNED","priority":"LOW","requesterId":1,"requesterName":"Sara Student","technicianId":4,"technicianName":"Tarik Technician","createdAt":"2026-12-28T09:00:00Z","assignedAt":"2026-12-28T09:00:00Z","resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-31T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"104", Authorization:"Basic c3R1ZGVudEBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"title": "Earlier ticket", "description": "Does not work", "category": "HARDWARE", "location": "B204"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@36e73413, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_REQUESTER, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:30.034337998Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#create(HelpdeskUser, Create)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":31,"title":"Earlier ticket","description":"Does not work","category":"HARDWARE","location":"B204","status":"NEW","priority":null,"requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T09:00:00Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/tickets/31/priority
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"19", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"priority": "LOW"}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@36823faf, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:30.118296161Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#setPriority(HelpdeskUser, long, SetPriority)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":31,"title":"Earlier ticket","description":"Does not work","category":"HARDWARE","location":"B204","status":"NEW","priority":"LOW","requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T09:00:00Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-31T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/31/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"19", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"technicianId": 4}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@18e26ed4, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:30.203900385Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#assign(HelpdeskUser, long, Assign)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":31,"title":"Earlier ticket","description":"Does not work","category":"HARDWARE","location":"B204","status":"ASSIGNED","priority":"LOW","requesterId":1,"requesterName":"Sara Student","technicianId":4,"technicianName":"Tarik Technician","createdAt":"2026-12-28T09:00:00Z","assignedAt":"2026-12-28T09:00:00Z","resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-31T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/technicians
+       Parameters = {}
+          Headers = [Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@281c1f99, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:30.291745894Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TechnicianController
+           Method = edu.team13.helpdesk.ticket.web.TechnicianController#technicians(HelpdeskUser)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = [{"id":5,"name":"Deniz Technician","openTickets":0},{"id":4,"name":"Tarik Technician","openTickets":4}]
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"101", Authorization:"Basic c3R1ZGVudEBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"title": "Printer jam", "description": "Does not work", "category": "HARDWARE", "location": "B204"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@2b4ce8f3, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_REQUESTER, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:30.377101071Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#create(HelpdeskUser, Create)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":32,"title":"Printer jam","description":"Does not work","category":"HARDWARE","location":"B204","status":"NEW","priority":null,"requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T09:00:00Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"100", Authorization:"Basic c3R1ZGVudEBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"title": "No network", "description": "Does not work", "category": "HARDWARE", "location": "B204"}
+
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@78dbb023, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_REQUESTER, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:30.461620164Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#create(HelpdeskUser, Create)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":33,"title":"No network","description":"Does not work","category":"HARDWARE","location":"B204","status":"NEW","priority":null,"requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T09:00:00Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/tickets/32/priority
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"22", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"priority": "MEDIUM"}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@cd64c60, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:30.544816371Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#setPriority(HelpdeskUser, long, SetPriority)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":32,"title":"Printer jam","description":"Does not work","category":"HARDWARE","location":"B204","status":"NEW","priority":"MEDIUM","requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T09:00:00Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = PUT
+      Request URI = /api/tickets/33/priority
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"22", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"priority": "MEDIUM"}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@2a7bc863, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:30.627261813Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#setPriority(HelpdeskUser, long, SetPriority)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":33,"title":"No network","description":"Does not work","category":"HARDWARE","location":"B204","status":"NEW","priority":"MEDIUM","requesterId":1,"requesterName":"Sara Student","technicianId":null,"technicianName":null,"createdAt":"2026-12-28T09:00:00Z","assignedAt":null,"resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/32/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"19", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"technicianId": 4}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@7aefe086, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:30.710174054Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#assign(HelpdeskUser, long, Assign)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":32,"title":"Printer jam","description":"Does not work","category":"HARDWARE","location":"B204","status":"ASSIGNED","priority":"MEDIUM","requesterId":1,"requesterName":"Sara Student","technicianId":4,"technicianName":"Tarik Technician","createdAt":"2026-12-28T09:00:00Z","assignedAt":"2026-12-28T09:00:00Z","resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/technicians
+       Parameters = {}
+          Headers = [Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@63d765cd, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:30.800378041Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TechnicianController
+           Method = edu.team13.helpdesk.ticket.web.TechnicianController#technicians(HelpdeskUser)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = [{"id":5,"name":"Deniz Technician","openTickets":0},{"id":4,"name":"Tarik Technician","openTickets":5}]
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/33/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", Content-Length:"19", Authorization:"Basic c3VwZXJ2aXNvckBoZWxwZGVzay50ZXN0OmRlbW8xMjM0"]
+             Body = {"technicianId": 4}
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=edu.team13.helpdesk.config.HelpdeskUser@48997b00, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=127.0.0.1, SessionId=null], Granted Authorities=[ROLE_SUPERVISOR, FactorGrantedAuthority [authority=FACTOR_PASSWORD, issuedAt=2026-12-28T23:25:30.884470807Z]]]]}
+
+Handler:
+             Type = edu.team13.helpdesk.ticket.web.TicketController
+           Method = edu.team13.helpdesk.ticket.web.TicketController#assign(HelpdeskUser, long, Assign)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"]
+     Content type = application/json
+             Body = {"id":33,"title":"No network","description":"Does not work","category":"HARDWARE","location":"B204","status":"ASSIGNED","priority":"MEDIUM","requesterId":1,"requesterName":"Sara Student","technicianId":4,"technicianName":"Tarik Technician","createdAt":"2026-12-28T09:00:00Z","assignedAt":"2026-12-28T09:00:00Z","resolutionNote":null,"resolvedAt":null,"reopenCount":0,"responseDeadline":"2026-12-29T09:00:00Z","overdue":false,"escalated":false}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 6.622 s <<< FAILURE! -- in edu.team13.helpdesk.acceptance.AcceptanceTest
+[ERROR] edu.team13.helpdesk.acceptance.AcceptanceTest.sc02SixthOpenTicketGoesToAnotherTechnician -- Time elapsed: 1.808 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<409> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at edu.team13.helpdesk.acceptance.AcceptanceTest.sc02SixthOpenTicketGoesToAnotherTechnician(AcceptanceTest.java:133)
+
+2026-12-29T02:25:31.384+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 409 Rule violation: cannot resolve a ticket in status ASSIGNED
+2026-12-29T02:25:31.543+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 60 not found
+2026-12-29T02:25:31.626+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: category must be one of: HARDWARE, SOFTWARE, NETWORK, ACCOUNT
+2026-12-29T02:25:31.951+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can see the dashboard
+2026-12-29T02:25:32.032+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can see the dashboard
+2026-12-29T02:25:32.190+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can set priority
+2026-12-29T02:25:32.271+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: id has an invalid value
+2026-12-29T02:25:32.353+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: page has an invalid value
+2026-12-29T02:25:33.337+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: page must be at least 0 and size must be between 1 and 100
+2026-12-29T02:25:33.419+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: page must be at least 0 and size must be between 1 and 100
+2026-12-29T02:25:33.500+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: page must be at least 0 and size must be between 1 and 100
+2026-12-29T02:25:34.053+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: priority must be one of: LOW, MEDIUM, HIGH
+2026-12-29T02:25:34.211+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can assign tickets
+2026-12-29T02:25:34.370+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can assign tickets
+2026-12-29T02:25:35.799+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: title is required
+2026-12-29T02:25:36.357+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 999999 not found
+2026-12-29T02:25:36.669+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 403 Not allowed: only SUPERVISOR can reassign tickets
+2026-12-29T02:25:36.744+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: technicianId is required
+2026-12-29T02:25:36.823+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: user 999999 not found
+2026-12-29T02:25:36.901+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 400 Invalid input: reason is required
+2026-12-29T02:25:36.976+03:00  INFO 8569 --- [helpdesk] [           main] e.t.h.common.web.ApiExceptionHandler     : 404 Not found: ticket 86 not found
+[ERROR] Tests run: 57, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 20.51 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.rejectsSixthOpenTicketForTechnicianWithConflict -- Time elapsed: 1.669 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<409> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$0(StatusResultMatchers.java:600)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:212)
+	at edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.rejectsSixthOpenTicketForTechnicianWithConflict(TicketApiIntegrationTest.java:307)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   AcceptanceTest.sc02SixthOpenTicketGoesToAnotherTechnician:133 Status expected:<409> but was:<200>
+[ERROR]   ParallelAssignmentTest.reassignmentIsRejectedWhileLastFreePlaceIsTaken:101 
+Expecting actual not to be null
+[ERROR]   ParallelAssignmentTest.secondAssignmentIsRejectedWhileFirstOneIsNotCommitted:73 
+Expecting actual not to be null
+[ERROR]   TicketAssignmentTest.rejectsAssignmentWhenTechnicianHasFiveOpenTickets:121 
+Expecting code to raise a throwable.
+[ERROR]   TicketReassignTest.newTechnicianWithFourOpenTicketsIsAcceptedAndWithFiveRejected:77 
+Expecting code to raise a throwable.
+[ERROR]   TicketApiIntegrationTest.rejectsSixthOpenTicketForTechnicianWithConflict:307 Status expected:<409> but was:<200>
+[INFO] 
+[ERROR] Tests run: 187, Failures: 6, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  24.182 s
+[INFO] Finished at: 2026-12-29T02:25:37+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project helpdesk: There are test failures.
+[ERROR] 
+[ERROR] See /home/berzan/Desktop/SWE-Project/helpdesk-fault/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

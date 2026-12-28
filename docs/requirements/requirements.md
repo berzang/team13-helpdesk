@@ -171,10 +171,14 @@ Every other combination is rejected (SR-08).
 
 ## Traceability: system requirements to tests
 
-State on 2026-12-28. API = `TicketApiIntegrationTest`.
+State on 2026-12-29. API = `TicketApiIntegrationTest`.
 
 | Requirement | Tests |
 | --- | --- |
+| UR-01, UR-02, UR-03, UR-04 | Acceptance: `AcceptanceTest.sc01TicketIsReopenedOnceAndClosed` |
+| UR-02 (workload) | Acceptance: `AcceptanceTest.sc02SixthOpenTicketGoesToAnotherTechnician` |
+| UR-05, UR-06 | Acceptance: `AcceptanceTest.sc03DashboardShowsOverdueAndEscalatedTickets` |
+| UR-07 | `TicketHistoryTest`, API `historyListsStatusChangesInOrder`, `ticketAndHistoryShowNamesOfPeople` |
 | SR-01 | `TicketTest` (incl. exactly 100, 2000 and 50 characters), `onlyRequesterCanCreateTicket`, API `rejectsInvalidTicketWithBadRequest`, `onlyRequesterAccountsCanCreateTickets` |
 | SR-02 | `TicketTest.rejectsMissingCategory`, API `rejectsUnknownCategoryWithClearMessage` |
 | SR-03 | `TicketTest.newTicketStartsAsNewWithoutPriorityOrTechnician`, API `requesterCreatesTicketThatIsStored` |

@@ -224,7 +224,7 @@ Every ticket page shows the details and the history with names. An action that i
   6. Sara closes T1 → CLOSED.
 - **Exceptions:** In step 3 technician Deniz tries to resolve T1 → 403, T1 stays IN_PROGRESS. In step 3 Tarik sends a blank note → 400, T1 stays IN_PROGRESS.
 - **Final state:** T1 CLOSED, reopen count 1, Tarik back to 2 open tickets; no further status change is accepted.
-- **Requirements:** SR-01, SR-03 … SR-05, SR-09 … SR-12, SR-14. Covered by `TicketApiIntegrationTest.ticketGoesThroughWholeLifecycle` (without reopen) and the domain tests.
+- **Requirements:** SR-01, SR-03 … SR-05, SR-09 … SR-12, SR-14. Acceptance test: `AcceptanceTest.sc01TicketIsReopenedOnceAndClosed`; also covered by `TicketApiIntegrationTest.ticketGoesThroughWholeLifecycle` (without reopen) and the domain tests.
 
 ### SC-02 Workload limit and concurrent assignment
 - **Initial state:** Technician Tarik has 4 open tickets. Tickets T5 and T6 are NEW with priority set.
@@ -232,14 +232,14 @@ Every ticket page shows the details and the history with names. An action that i
 - **Concurrent activity (alternative to the last step):** Two supervisors open T6 at the same time and both assign it, to Deniz or to different technicians. The first request succeeds. The second fails with 409: "cannot assign a ticket in status ASSIGNED" if it reads the ticket after the first one saved, or "the ticket was changed by someone else" if both read it before either saved (SR-07, `@Version`). T6 is assigned exactly once.
 - **Concurrent activity with different tickets:** Two supervisors assign **different** tickets to Tarik at the same moment while he has 4. The second request waits until the first one is finished, counts 5 and gets 409. Before the fix of defect [D-02](../defects/defect-log.md) both could succeed.
 - **Final state:** Tarik has at most 5 open tickets; every rejected ticket is unchanged.
-- **Requirements:** SR-05, SR-06, SR-07. Covered by `rejectsSixthOpenTicketForTechnicianWithConflict` and `ParallelAssignmentTest` (different tickets and the same ticket).
+- **Requirements:** SR-05, SR-06, SR-07. Acceptance test for the normal flow: `AcceptanceTest.sc02SixthOpenTicketGoesToAnotherTechnician`; the concurrent flows are covered by `ParallelAssignmentTest` (different tickets and the same ticket).
 
 ### SC-03 Overdue and escalated tickets on the dashboard
 - **Initial state:** It is 09:00. Ticket T7 (no priority, so MEDIUM deadline 24 h) was created yesterday at 08:00 and is still NEW. Ticket T8 HIGH was created today at 05:00 and is NEW.
 - **Normal flow:** Selin opens the dashboard → open 2, unassigned 2, overdue 1 (T7: deadline yesterday 08:00 + 24 h = today 08:00 < 09:00), escalated 0 (T7 counts as MEDIUM and is only 25 hours old). T8's deadline is exactly 09:00 → **not** overdue (SR-15 boundary) and not escalated (SR-19 boundary).
 - **Exception:** At 09:01 T8 is overdue and escalated and its id is in the list of escalated tickets; when Selin assigns T8 it is neither, because only NEW tickets can be overdue or escalated.
 - **Final state:** Dashboard counts match the ticket states; no ticket is changed by viewing the dashboard.
-- **Requirements:** SR-14, SR-15, SR-16, SR-19. Covered by `TicketDeadlineTest`, `TicketEscalationTest`, `DashboardSummaryTest` and `TicketApiIntegrationTest.dashboardShowsCountsToSupervisor`.
+- **Requirements:** SR-14, SR-15, SR-16, SR-19. Acceptance test: `AcceptanceTest.sc03DashboardShowsOverdueAndEscalatedTickets`; also covered by `TicketDeadlineTest`, `TicketEscalationTest`, `DashboardSummaryTest` and `TicketApiIntegrationTest.dashboardShowsCountsToSupervisor`.
 
 ---
 

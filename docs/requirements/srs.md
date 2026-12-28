@@ -74,7 +74,7 @@ See the [use case diagram](../design/uml.md#1-use-case-diagram). Each user has e
 | AS-04 | Users are created by the IT unit; no self-registration in this release | Team | New use case "Register" |
 | AS-05 | The system runs on one server with one database; at most 50 concurrent users | Interview 01, I1 | NFR-01 conditions change |
 | AS-06 | A ticket without a priority is escalated like a MEDIUM ticket | Team, **confirmed** in session 02 (Q11) | – |
-| AS-07 | A ticket that is given to another technician returns to ASSIGNED, the limit of 5 applies to the new technician, and the first assignment time stays | Team, details of session 02 (Q12) | SR-23 changes |
+| AS-07 | A ticket that is given to another technician returns to ASSIGNED, the limit of 5 applies to the new technician, and the first assignment time stays | Team; **confirmed** by the client in the review of PR #18, except the assignment time | SR-23 changes |
 
 ---
 

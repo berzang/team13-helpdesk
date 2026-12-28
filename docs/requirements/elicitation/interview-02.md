@@ -66,4 +66,4 @@ For question 12 the client then chose two of four additions that the team sugges
 ## Open points
 
 - The first part of OQ-01 (how problems are reported today) was not answered. The assumption from the role card stays: email, phone and walk-in.
-- Details of question 12 that the client was not asked: the ticket returns to ASSIGNED, the limit of 5 also applies to the new technician, and the history names both technicians (assumption AS-07). To be confirmed in the client acceptance session.
+- Details of question 12: the client confirmed in the review of [PR #18](https://github.com/berzang/team13-helpdesk/pull/18) that the new technician starts the work again, that the limit of 5 applies and that the history shows both names and the reason. That the first assignment time stays (part of assumption AS-07) is to be confirmed in the client acceptance session.

@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Version | 1.4 |
+| Version | 1.5 |
 | Date | 2026-12-28 |
 | Status | Open questions answered in session 02; some details still *Proposed* |
 | Sources | [Interview 01](elicitation/interview-01.md) (INT-01), [Session 02](elicitation/interview-02.md) (INT-02), [Document analysis 01](elicitation/document-analysis-01.md) (DA), [Simulated client profile](elicitation/simulated-client-profile.md) (RC), project proposal (PROP) |
@@ -48,6 +48,7 @@
 | SR-05 | Only a supervisor shall assign a NEW ticket to a technician, and only after its priority is set; on success the status shall become ASSIGNED and the assignment time shall be recorded. | F | INT-01 D1, F2 | Assignment is the "response" | M | SR-04 | Proposed | 1.0 | UT, IT |
 | SR-06 | The system shall reject an assignment that would give a technician more than 5 open tickets (status ASSIGNED or IN_PROGRESS); the ticket shall stay unchanged. A reopened ticket is not a new assignment: it returns to its technician even if this technician then has more than 5. | F | INT-01 D2; INT-02 Q4 (CR-05) | Fair, realistic workload | M | SR-05 | Changed | 1.2 | UT, IT |
 | SR-07 | When two assignment requests for the same ticket or the same technician arrive at the same time, the system shall apply at most one that keeps SR-05 and SR-06 true and reject the other. | F | PROP, course guide (concurrency) | Two supervisors working at once | S | SR-06 | Proposed | 1.0 | IT |
+| SR-23 | A supervisor shall be able to give a ticket in status ASSIGNED or IN_PROGRESS to another technician; the status shall become ASSIGNED, the limit of SR-06 shall apply to the new technician, the first assignment time shall stay, and the history shall name both technicians. The same technician and every other status shall be rejected. | F | INT-02 Q12 (CR-07); details: AS-07 | A ticket must not be stuck when a technician is ill | S | SR-05, SR-06 | Approved | 1.5 | UT, IT |
 
 ### Status workflow
 
@@ -112,6 +113,7 @@
 | From | To | Allowed actor | Extra condition | Requirement |
 | --- | --- | --- | --- | --- |
 | NEW | ASSIGNED | Supervisor | Priority set; technician has < 5 open tickets | SR-05, SR-06 |
+| ASSIGNED, IN_PROGRESS | ASSIGNED (reassign) | Supervisor | Another technician with < 5 open tickets | SR-23 |
 | ASSIGNED | IN_PROGRESS | Assigned technician | – | SR-09 |
 | IN_PROGRESS | RESOLVED | Assigned technician | Resolution note present | SR-09, SR-10 |
 | RESOLVED | ASSIGNED (reopen) | Requester of the ticket | Reopen count < 2 | SR-11 |
@@ -136,6 +138,8 @@ Every other combination is rejected (SR-08).
 | SR-06 | Technician Ali has 5 tickets in ASSIGNED or IN_PROGRESS | a supervisor assigns NEW ticket T6 to Ali | the request is rejected and T6 stays NEW |
 | SR-06 | Technician Ali has 4 open tickets | a supervisor assigns NEW ticket T5 to Ali | T5 becomes ASSIGNED to Ali and its assignment time is recorded |
 | SR-06, SR-11 | Technician Ali has 5 open tickets; T1 is RESOLVED and belongs to Ali | the requester reopens T1 | T1 becomes ASSIGNED to Ali, who now has 6 open tickets |
+| SR-23 | T1 is IN_PROGRESS with technician Ali; technician Mert has 4 open tickets | a supervisor gives T1 to Mert | T1 is ASSIGNED to Mert, the history names Ali and Mert, and Ali can no longer resolve T1 |
+| SR-23 | T1 is ASSIGNED to Ali; technician Mert has 5 open tickets | a supervisor gives T1 to Mert | the request is rejected and T1 stays with Ali |
 | SR-08 | Ticket T1 is NEW | anyone tries to set it to RESOLVED | the request is rejected and T1 stays NEW |
 | SR-09 | Ticket T1 is IN_PROGRESS assigned to Ali | technician Mert tries to resolve it | the request is rejected and T1 stays IN_PROGRESS |
 | SR-10 | Ticket T1 is IN_PROGRESS assigned to Ali | Ali resolves it with a blank note | the request is rejected and T1 stays IN_PROGRESS |
@@ -154,7 +158,7 @@ Every other combination is rejected (SR-08).
 | User requirement | System requirements |
 | --- | --- |
 | UR-01 | SR-01, SR-02, SR-03, SR-17, SR-18, SR-21 |
-| UR-02 | SR-04, SR-05, SR-06, SR-07 |
+| UR-02 | SR-04, SR-05, SR-06, SR-07, SR-23 |
 | UR-03 | SR-08, SR-09, SR-10, SR-20 |
 | UR-04 | SR-11, SR-12 |
 | UR-05 | SR-14, SR-15, SR-19 |
@@ -191,5 +195,6 @@ State on 2026-12-28. API = `TicketApiIntegrationTest`.
 | SR-20 | API `technicianListsOnlyTicketsAssignedToThem`, `listIsFilteredByStatus`, `statusFilterNeverShowsTicketsOfOtherRequesters`, `rejectsUnknownStatusFilterWithClearMessage` |
 | SR-21 | `WebInterfaceTest`; page checked by hand in a browser with all three roles |
 | SR-22 | `WebInterfaceTest.ticketAndHistoryShowNamesOfPeople` |
+| SR-23 | `TicketReassignTest`, API `supervisorReassignsTicketInProgressAndHistoryNamesBothTechnicians`, `reassignmentChecksRoleAndTechnicianLikeAssignment` |
 | NFR-02 | [Usability test](../testing/usability-test.md), not carried out yet |
 | NFR-04 | `StoredUserDataTest` |

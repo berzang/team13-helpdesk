@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Version | 0.6 |
+| Version | 0.7 |
 | Date | 2026-12-28 |
 | Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
 | Status | Draft; requirements marked *Proposed* await client validation |
-| Requirement source of truth | [requirements.md](requirements.md) v1.4 – this SRS refers to requirement IDs instead of copying them |
+| Requirement source of truth | [requirements.md](requirements.md) v1.5 – this SRS refers to requirement IDs instead of copying them |
 
 ---
 
@@ -74,6 +74,7 @@ See the [use case diagram](../design/uml.md#1-use-case-diagram). Each user has e
 | AS-04 | Users are created by the IT unit; no self-registration in this release | Team | New use case "Register" |
 | AS-05 | The system runs on one server with one database; at most 50 concurrent users | Interview 01, I1 | NFR-01 conditions change |
 | AS-06 | A ticket without a priority is escalated like a MEDIUM ticket | Team, **confirmed** in session 02 (Q11) | – |
+| AS-07 | A ticket that is given to another technician returns to ASSIGNED, the limit of 5 applies to the new technician, and the first assignment time stays | Team, details of session 02 (Q12) | SR-23 changes |
 
 ---
 
@@ -169,6 +170,7 @@ Error codes: 400 invalid input (`detail` names the wrong field) · 401 no valid 
 | `GET /api/tickets/{id}/history` | Same as above | – | 200 list of `{from, to, actorId, actorName, at, note}`, oldest first / 404 | UR-07, SR-13, SR-22 |
 | `PUT /api/tickets/{id}/priority` | Supervisor | `{priority}` | 200 ticket / 409 if the ticket is CLOSED | SR-04 |
 | `POST /api/tickets/{id}/assign` | Supervisor | `{technicianId}` | 200 ticket | SR-05 … SR-07 |
+| `POST /api/tickets/{id}/reassign` | Supervisor | `{technicianId}` | 200 ticket / 409 if the ticket is not ASSIGNED or IN_PROGRESS, belongs to this technician already or the technician has 5 open tickets | SR-23 |
 | `POST /api/tickets/{id}/start` | Assigned technician | – | 200 ticket | SR-09 |
 | `POST /api/tickets/{id}/resolve` | Assigned technician | `{note}` | 200 ticket | SR-09, SR-10 |
 | `POST /api/tickets/{id}/reopen` | Own requester | – | 200 ticket | SR-11 |
@@ -190,7 +192,7 @@ The web page at `/` uses the API of §5.1 and contains no rules of its own; the 
 | --- | --- | --- |
 | Requester | Form to report a problem, list of own tickets | Confirm that it is fixed, open it again |
 | Technician | List of the tickets assigned to them; all tickets on request | Start work, resolve with a note |
-| Supervisor | Dashboard with escalated tickets and workload, list of all tickets | Set priority, assign, close |
+| Supervisor | Dashboard with escalated tickets and workload, list of all tickets | Set priority, assign, give to another technician, close |
 
 Every ticket page shows the details and the history with names. An action that is not possible is not shown. The page works on a phone and on a computer. Text of users is shown as plain text, and the browser runs only scripts from the server (Content Security Policy). The usability is measured by NFR-02.
 
@@ -269,5 +271,6 @@ Given–When–Then criteria for the functional Must requirements and the change
 | 0.4 | 2026-12-28 | Client session 02: escalation (CR-02, SR-19), locked priority of closed tickets (CR-03), reopen above the workload limit (CR-05); AS-01, AS-02 and AS-06 confirmed |
 | 0.5 | 2026-12-28 | Only requesters create tickets (CR-04); the dashboard lists the escalated tickets (CR-02); order of the checks for an assignment (defects D-04 and D-05) |
 | 0.6 | 2026-12-28 | Web interface, filters for the ticket list and names of people (CR-06, SR-20 to SR-22); check for NFR-04 |
+| 0.7 | 2026-12-28 | A supervisor can give a ticket to another technician (CR-07, SR-23); AS-07 added |
 
 Requirement-level changes: [change-log.md](change-log.md).

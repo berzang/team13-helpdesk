@@ -23,6 +23,7 @@ classDiagram
         +create(Actor requester, String title, String description, Category, String location, Instant)$ Ticket
         +setPriority(Actor, Priority)
         +assign(Actor, Actor technician, int openTickets, Instant)
+        +reassign(Actor, Actor technician, int openTickets, Instant, String note)
         +start(Actor, Instant)
         +resolve(Actor, String note, Instant)
         +reopen(Actor, Instant)

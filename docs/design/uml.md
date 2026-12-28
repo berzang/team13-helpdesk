@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Version | 0.4 |
+| Version | 0.5 |
 | Date | 2026-12-28 |
-| Based on | [Requirements register v1.3](../requirements/requirements.md), code after TDD cycle 19 (branch `D-04-close-known-gaps`) |
+| Based on | [Requirements register v1.5](../requirements/requirements.md), code after TDD cycle 23 (branch `KAN-36-reassign-ticket`) |
 
-The diagrams are stored with the code in [diagrams](diagrams). The use case diagram is an SVG file; the others are written in Mermaid (`.mmd`) and exported as images, so every change is visible in the Git history. Everything shown in version 0.4 is implemented. How the models changed is listed in the [Model history](#model-history).
+The diagrams are stored with the code in [diagrams](diagrams). The use case diagram is an SVG file; the others are written in Mermaid (`.mmd`) and exported as images, so every change is visible in the Git history. Everything shown in version 0.5 is implemented. How the models changed is listed in the [Model history](#model-history).
 
 ---
 
@@ -21,7 +21,7 @@ Every use case includes *Log in* (SR-17); only three include arrows are drawn to
 | Report problem | Requester | UR-01, SR-01, SR-02, SR-03 |
 | View tickets | Requester (own tickets), Technician, Supervisor | UR-01, UR-05, SR-14, SR-15, SR-18, SR-19 |
 | Set priority | Supervisor | UR-02, SR-04 |
-| Assign ticket | Supervisor | UR-02, SR-05, SR-06, SR-07 |
+| Assign ticket (also give it to another technician) | Supervisor | UR-02, SR-05, SR-06, SR-07, SR-23 |
 | Start work, Resolve with note | Technician (assigned) | UR-03, SR-09, SR-10 |
 | Reopen ticket | Requester (own ticket) | UR-04, SR-11 |
 | Close ticket | Requester (own ticket), Supervisor | UR-04, SR-12 |
@@ -65,8 +65,9 @@ Source: [state.mmd](diagrams/state.mmd)
 - If the state fits but the **actor** is wrong, the request is rejected with 403 (for example another technician calls `start`). Another requester gets 404 for every action, because the ticket is hidden from them (SR-18). `start`, `resolve`, `reopen` and `close` check the state first; `assign` checks the role first.
 - A missing or too long resolution note is invalid input: 400, and the ticket stays IN_PROGRESS (SR-10).
 - `setPriority` is not a transition. It is accepted in every state except CLOSED, where it gives 409 (SR-04, change request [CR-03](../requirements/change-log.md)).
+- `reassign` is a separate action and not a second `assign`. A supervisor who assigns a ticket that was assigned a moment ago still gets 409, so nobody takes a ticket away by accident (SR-07, SR-23). The new technician must start the work again, so the target is ASSIGNED.
 - After reopen the ticket goes back to the **same technician** (SR-11), which is why the target is ASSIGNED and not NEW. The last resolution note stays visible until the next one replaces it; the history keeps all notes.
-- The diagram matches the [transition table](../requirements/requirements.md#status-transition-table) one to one, and each transition has unit tests in `TicketAssignmentTest`, `TicketWorkflowTest` and `TicketReopenCloseTest`.
+- The diagram matches the [transition table](../requirements/requirements.md#status-transition-table) one to one (the note at ASSIGNED is the reassign row), and each transition has unit tests in `TicketAssignmentTest`, `TicketReassignTest`, `TicketWorkflowTest` and `TicketReopenCloseTest`.
 
 ---
 
@@ -81,6 +82,8 @@ The other rejections (status not NEW, no priority, target not a technician) foll
 **The role is checked before the technician is loaded.** Otherwise a requester or technician could find out which user ids exist (defect [D-05](../defects/defect-log.md)). `Ticket.assign` checks the role again, so the rule also holds without the service.
 
 **Two assignments at the same time.** The count is only correct if no other assignment to this technician is still open. The second request therefore waits for the lock, counts again after the first one is committed and takes the "limit reached" path. Without the lock both requests were accepted (defect [D-02](../defects/defect-log.md)). `ParallelAssignmentTest` checks this path.
+
+**Another technician.** `reassign` follows the same path with the same lock and the same limit.
 
 **The same ticket twice at the same time.** If two supervisors give one ticket to two technicians, the lock does not help, because it is not the same technician. Here `version` protects the ticket: the second request gets 409 "the ticket was changed by someone else, reload and try again" (`concurrentChange` in `ApiExceptionHandler`), checked by `ParallelAssignmentTest.sameTicketIsAssignedOnlyOnce`.
 
@@ -101,8 +104,8 @@ No ticket is stored on any rejected path (checked by `onlyRequesterAccountsCanCr
 | Diagram | Requirements it explains |
 | --- | --- |
 | Use case | UR-01 … UR-07, SR-17 |
-| Class | SR-01 … SR-16, SR-18, SR-19, NFR-04 (no password in the domain), SR-07 (`version`) |
-| State | SR-01, SR-03 … SR-06, SR-08 … SR-12, SR-15, SR-19, transition table |
+| Class | SR-01 … SR-16, SR-18, SR-19, SR-23, NFR-04 (no password in the domain), SR-07 (`version`) |
+| State | SR-01, SR-03 … SR-06, SR-08 … SR-12, SR-15, SR-19, SR-23, transition table |
 | Sequence: assign | SR-05, SR-06, SR-07 (lock and `version`), SR-17, SR-18, defects D-02 and D-05 |
 | Sequence: report | UR-01, SR-01, SR-02, SR-03, SR-17, defect D-01 |
 
@@ -131,5 +134,6 @@ G-1 to G-4 were found while checking the models against the running application 
 | 0.2 | 2026-12-27 | All diagrams use classic black and white UML notation. Use case: history is open to everyone who may see the ticket. Class: `StatusChange`, `DashboardSummary`, deadline, overdue and visibility methods are real code. Class: relations of `StatusChange` added. Sequence "assign": the technician row is locked before counting. Sequence "report": broken JSON is rejected before `create` is called. Gap G-1 closed, G-5 and G-6 added | PR #3 (SR-13), PR #4 and #7 (SR-18), PR #5 (SR-14, SR-15), PR #6 (SR-16), PR #9 (D-02) and the read API |
 | 0.3 | 2026-12-28 | Class: `isEscalated`, `escalated` and `escalationTime` added. State: escalation at NEW and the locked priority at CLOSED added. Gaps G-2, G-4 and G-5 closed, G-3 deferred, G-6 accepted | Client session 02 (CR-02, CR-03, CR-05) |
 | 0.4 | 2026-12-28 | Sequence "assign": the role is checked before the technician is loaded. Sequence "report": a user who is not a requester gets 403. Class: `escalatedTicketIds` added. Gap G-3 closed | Defects D-04 and D-05, CR-04, CR-02 |
+| 0.5 | 2026-12-28 | Class: `reassign` added. State: reassign from ASSIGNED and IN_PROGRESS to ASSIGNED added | CR-07 |
 
 Later changes to the models are added here together with the pull request that caused them.

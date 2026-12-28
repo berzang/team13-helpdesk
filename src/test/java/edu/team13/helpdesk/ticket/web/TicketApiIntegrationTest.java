@@ -50,6 +50,7 @@ class TicketApiIntegrationTest {
     private static final String OTHER_REQUESTER = "staff@helpdesk.test";
     private static final String SUPERVISOR = "supervisor@helpdesk.test";
     private static final String TECHNICIAN = "tech1@helpdesk.test";
+    private static final String OTHER_TECHNICIAN = "tech2@helpdesk.test";
 
     @Autowired
     MockMvc mvc;
@@ -324,6 +325,43 @@ class TicketApiIntegrationTest {
                 .andExpect(jsonPath("$.technicianId").value(userId(TECHNICIAN)));
         mvc.perform(get("/api/dashboard").with(httpBasic(SUPERVISOR, PASSWORD)))
                 .andExpect(jsonPath("$.openPerTechnician['" + userId(TECHNICIAN) + "']").value(6));
+    }
+
+    @Test
+    void supervisorReassignsTicketInProgressAndHistoryNamesBothTechnicians() throws Exception {
+        long id = createTicket("Projector broken");
+        setPriority(id, SUPERVISOR).andExpect(status().isOk());
+        assign(id).andExpect(status().isOk());
+        mvc.perform(post("/api/tickets/" + id + "/start").with(httpBasic(TECHNICIAN, PASSWORD)))
+                .andExpect(status().isOk());
+
+        reassign(id, SUPERVISOR, "{\"technicianId\": " + userId(OTHER_TECHNICIAN) + "}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ASSIGNED"))
+                .andExpect(jsonPath("$.technicianName").value("Deniz Technician"));
+        mvc.perform(get("/api/tickets/" + id + "/history").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(jsonPath("$[2].from").value("IN_PROGRESS"))
+                .andExpect(jsonPath("$[2].to").value("ASSIGNED"))
+                .andExpect(jsonPath("$[2].note").value("Reassigned from Tarik Technician to Deniz Technician"));
+        mvc.perform(post("/api/tickets/" + id + "/resolve").with(httpBasic(TECHNICIAN, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"note\": \"done\"}"))
+                .andExpect(status().isConflict());
+    }
+
+    @Test
+    void reassignmentChecksRoleAndTechnicianLikeAssignment() throws Exception {
+        long id = createTicket("Projector broken");
+        setPriority(id, SUPERVISOR).andExpect(status().isOk());
+        assign(id).andExpect(status().isOk());
+
+        reassign(id, TECHNICIAN, "{\"technicianId\": 999999}")
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.detail").value("only SUPERVISOR can reassign tickets"));
+        reassign(id, SUPERVISOR, "{}")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("technicianId is required"));
+        reassign(id, SUPERVISOR, "{\"technicianId\": 999999}").andExpect(status().isNotFound());
+        reassign(id, OTHER_REQUESTER, "{\"technicianId\": 1}").andExpect(status().isNotFound());
     }
 
     @Test
@@ -625,6 +663,12 @@ class TicketApiIntegrationTest {
                 .content("""
                         {"technicianId": %d}
                         """.formatted(userId(TECHNICIAN))));
+    }
+
+    private ResultActions reassign(long id, String user, String body) throws Exception {
+        return mvc.perform(post("/api/tickets/" + id + "/reassign").with(httpBasic(user, PASSWORD))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body));
     }
 
     private long userId(String email) {

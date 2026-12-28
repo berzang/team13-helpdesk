@@ -83,7 +83,7 @@
 
 **Prevention:** Documentation is part of the product, so the pipeline has to check it too.
 
-## D-04 – Assignment without a technician gives a wrong message
+## D-04 – Wrong input gives a wrong or unclear message
 
 **Steps to reproduce**
 1. Log in as `supervisor@helpdesk.test`.
@@ -93,13 +93,15 @@
 
 **Actual:** 400 with `request body is not valid JSON`, although the JSON is valid.
 
+The check of the fix on the running application found two more cases: `GET /api/tickets/abc` answered `For input string: "abc"`, and a list (`[]`) instead of an object was also called invalid JSON.
+
 **Root cause:** `technicianId` was a `long`, which cannot be empty, so Jackson failed before our code ran. `ApiExceptionHandler` explained only unknown enum values and called every other problem invalid JSON.
 
 **Why tests missed it:** The integration tests only sent assignments with a valid id. This is the same kind of gap as in D-01.
 
-**Fix:** `technicianId` is a `Long`, and `TicketService.assign` answers `technicianId is required`. A field with a wrong type now gives `<field> has an invalid value`.
+**Fix:** `technicianId` is a `Long`, and `TicketService.assign` answers `technicianId is required`. A field or an address value with a wrong type now gives `<name> has an invalid value`, and a body that is not an object gives `request body must be a JSON object`.
 
-**Regression test:** `TicketApiIntegrationTest.rejectsAssignmentWithoutValidTechnicianIdWithClearMessage` (3 cases)
+**Regression test:** `TicketApiIntegrationTest`: `rejectsAssignmentWithoutValidTechnicianIdWithClearMessage` (3 cases), `rejectsTextInsteadOfNumberInAddressWithClearMessage` (2 cases), `rejectsListInsteadOfObjectWithClearMessage`
 
 **Prevention:** Tests for a new request body should include a missing field and a field with a wrong type.
 
@@ -127,3 +129,5 @@
 | --- | --- |
 | Failing tests before the fix (5 failures) | [D-04-red.txt](D-04-red.txt) |
 | Passing tests after the fix (138/138) | [D-04-green.txt](D-04-green.txt) |
+| The two more cases of D-04 before the fix (3 failures) | [D-04-more-red.txt](D-04-more-red.txt) |
+| All tests after the second fix (146/146) | [D-04-more-green.txt](D-04-more-green.txt) |

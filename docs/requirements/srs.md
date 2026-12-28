@@ -159,7 +159,7 @@ Conditions are checked in this order; the first rule that matches decides.
 
 All endpoints except `/actuator/health` and `/actuator/info` require a login. The first request uses HTTP Basic and starts a session of 30 minutes; later requests can send the session cookie instead of the password. Request and response bodies are JSON. Errors use `application/problem+json` with `title`, `status` and `detail`, except 401, which has no body.
 
-Error codes: 400 invalid input · 401 no valid login · 403 role or person not allowed · 404 ticket or user not found, or ticket not visible · 409 rule violated or ticket changed by someone else at the same time.
+Error codes: 400 invalid input (`detail` names the wrong field) · 401 no valid login · 403 role or person not allowed · 404 ticket or user not found, or ticket not visible · 409 rule violated or ticket changed by someone else at the same time.
 
 | Method and path | Role | Body | Success | Requirements |
 | --- | --- | --- | --- | --- |

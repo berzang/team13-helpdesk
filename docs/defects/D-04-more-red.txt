@@ -1,0 +1,10 @@
+Command: ./mvnw -B test -Dtest=TicketApiIntegrationTest
+Date: 2026-12-28T21:31:27+03:00
+Result: exit code 1
+
+[ERROR] Tests run: 49, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 21.08 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[ERROR]   TicketApiIntegrationTest.rejectsListInsteadOfObjectWithClearMessage:202 JSON path "$.detail" expected:<request body must be a JSON object> but was:<request body is not valid JSON>
+[ERROR]   TicketApiIntegrationTest.rejectsTextInsteadOfNumberInAddressWithClearMessage:193 JSON path "$.detail" expected:<id has an invalid value> but was:<For input string: "abc">
+[ERROR]   TicketApiIntegrationTest.rejectsTextInsteadOfNumberInAddressWithClearMessage:193 JSON path "$.detail" expected:<page has an invalid value> but was:<For input string: "abc">
+[ERROR] Tests run: 49, Failures: 3, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

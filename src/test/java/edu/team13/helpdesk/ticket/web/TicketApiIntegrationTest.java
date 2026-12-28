@@ -186,6 +186,23 @@ class TicketApiIntegrationTest {
     }
 
     @ParameterizedTest
+    @CsvSource({"/api/tickets/abc, id has an invalid value", "/api/tickets?page=abc, page has an invalid value"})
+    void rejectsTextInsteadOfNumberInAddressWithClearMessage(String address, String message) throws Exception {
+        mvc.perform(get(address).with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value(message));
+    }
+
+    @Test
+    void rejectsListInsteadOfObjectWithClearMessage() throws Exception {
+        mvc.perform(post("/api/tickets").with(httpBasic(STUDENT, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("[]"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("request body must be a JSON object"));
+    }
+
+    @ParameterizedTest
     @ValueSource(strings = {STUDENT, TECHNICIAN})
     void assignmentByOtherRolesDoesNotRevealWhichUsersExist(String user) throws Exception {
         long id = createTicket("Projector broken");

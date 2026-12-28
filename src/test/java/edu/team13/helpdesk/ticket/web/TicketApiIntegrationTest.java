@@ -581,6 +581,35 @@ class TicketApiIntegrationTest {
     }
 
     @Test
+    void supervisorListsActiveTicketsOfOneTechnician() throws Exception {
+        long assigned = createTicket("Projector broken");
+        setPriority(assigned, SUPERVISOR).andExpect(status().isOk());
+        assign(assigned).andExpect(status().isOk());
+        tickets.save(resolvedTicket());
+        createTicket("Printer jam");
+
+        mvc.perform(get("/api/tickets?technicianId=" + userId(TECHNICIAN)).with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "2"));
+        mvc.perform(get("/api/tickets?active=true&technicianId=" + userId(TECHNICIAN))
+                        .with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "1"))
+                .andExpect(jsonPath("$[0].id").value(assigned));
+        mvc.perform(get("/api/tickets?technicianId=" + userId(OTHER_TECHNICIAN))
+                        .with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "0"));
+    }
+
+    @Test
+    void technicianFilterNeverShowsTicketsOfOtherRequesters() throws Exception {
+        long id = createTicket("Projector broken");
+        setPriority(id, SUPERVISOR).andExpect(status().isOk());
+        assign(id).andExpect(status().isOk());
+
+        mvc.perform(get("/api/tickets?technicianId=" + userId(TECHNICIAN)).with(httpBasic(OTHER_REQUESTER, PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "0"));
+    }
+
+    @Test
     void statusFilterNeverShowsTicketsOfOtherRequesters() throws Exception {
         createTicket(OTHER_REQUESTER, "Printer jam");
 

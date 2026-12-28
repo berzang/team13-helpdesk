@@ -1,0 +1,256 @@
+# Software Requirements Specification – IT Help Desk
+
+| | |
+| --- | --- |
+| Version | 0.2 |
+| Date | 2026-12-27 |
+| Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
+| Status | Draft; requirements marked *Proposed* await client validation |
+| Requirement source of truth | [requirements.md](requirements.md) v1.1 – this SRS refers to requirement IDs instead of copying them |
+
+---
+
+## 1. Introduction
+
+### 1.1 Purpose
+This document describes what the IT Help Desk system shall do and under which constraints. It is written for the client (Head of the IT Support Unit, simulated), the team and the instructor.
+
+### 1.2 Scope
+The system lets students and staff report IT problems as tickets, lets a supervisor prioritise and assign them, lets technicians resolve them, and gives the supervisor an overview of open, unassigned and overdue work.
+
+**In scope:** ticket creation and classification, priority, assignment with a workload limit, status workflow with resolution note, reopen limit, closing, status history, response deadline and overdue detection, dashboard, role-based access.
+
+**Deferred (out of scope for this release):** email notifications, file attachments, integration with a university login (SSO), escalation (expected as a later change request), reporting exports.
+
+### 1.3 Definitions and glossary
+
+| Term | Meaning |
+| --- | --- |
+| Ticket | One reported IT problem and everything that happens to it |
+| Requester | Student or staff member who reports a problem |
+| Technician | IT staff member who works on assigned tickets |
+| Supervisor | IT staff member who sets priorities and assigns tickets |
+| Open ticket (per technician) | Ticket in status ASSIGNED or IN_PROGRESS for that technician (SR-06, SR-16) |
+| Open ticket (dashboard) | Any ticket that is not CLOSED (SR-16) |
+| Response | Assignment of the ticket to a technician (interview 01, F2) |
+| Response deadline | Creation time + 4 / 24 / 72 calendar hours for HIGH / MEDIUM / LOW (SR-14) |
+| Overdue | Still NEW after the response deadline (SR-15) |
+| Reopen | Requester sends a RESOLVED ticket back to the same technician (SR-11) |
+
+### 1.4 References
+Course guide (Software Engineering Semester Project 2026 Fall); Sommerville, *Software Engineering*, Chapter 4; [interview 01](elicitation/interview-01.md); [document analysis 01](elicitation/document-analysis-01.md).
+
+---
+
+## 2. Overall description
+
+### 2.1 Client and stakeholders
+
+The client is **simulated** ([role card](elicitation/simulated-client-profile.md)): the IT Support Unit of a fictional faculty with about 2,000 students, 200 staff, one supervisor and three to five technicians. Requests arrive today by email, phone and walk-in and get lost.
+
+| Stakeholder | Interest | Represented by |
+| --- | --- | --- |
+| Head of IT Support Unit (client) | Overview, fair workload, measurable response times | Moaaz Alhamoud (role-player) |
+| Supervisor | Dispatch work quickly, see overdue tickets | User role SUPERVISOR |
+| Technician | Clear list of own work, document fixes | User role TECHNICIAN |
+| Requester (student, staff) | Report quickly, see progress, reopen if not fixed | User role REQUESTER |
+| Faculty management | Simple workload numbers | Indirect, via the client |
+| Instructor | Independent review, assessment | Course instructor |
+
+### 2.2 Product perspective
+A new stand-alone web application with a REST API; no existing system is replaced except email and phone handling. Architecture: [architecture.md](../design/architecture.md).
+
+### 2.3 User classes
+See the [use case diagram](../design/uml.md#1-use-case-diagram). Each user has exactly one role (SR-17).
+
+### 2.4 Assumptions and dependencies
+
+| ID | Assumption | Source | Effect if wrong |
+| --- | --- | --- | --- |
+| AS-01 | Any student or staff member with a Requester account may create tickets | OQ-02 | SR-17, SR-18 change |
+| AS-02 | Title, description, category and location are required; contact details come from the account | OQ-03 | SR-01 changes |
+| AS-03 | Deadlines use calendar hours, not working hours | Interview 01, F3 | SR-14 logic changes |
+| AS-04 | Users are created by the IT unit; no self-registration in this release | Team | New use case "Register" |
+| AS-05 | The system runs on one server with one database; at most 50 concurrent users | Interview 01, I1 | NFR-01 conditions change |
+
+---
+
+## 3. User requirements
+
+UR-01 … UR-07 in [requirements.md – User requirements](requirements.md#user-requirements).
+
+---
+
+## 4. System requirements
+
+| Group | Requirements |
+| --- | --- |
+| Ticket creation and classification | SR-01 … SR-04 |
+| Assignment | SR-05 … SR-07 |
+| Status workflow | SR-08 … SR-13, [transition table](requirements.md#status-transition-table) |
+| Deadlines and dashboard | SR-14 … SR-16 |
+| Users and access | SR-17, SR-18 |
+
+Full statements, sources, priorities and verification methods: [requirements.md – System requirements](requirements.md#system-requirements). The rule-rich operations are specified below in form-based style.
+
+### 4.1 Form-based specification: Create ticket
+
+| Field | Content |
+| --- | --- |
+| Function | Create ticket |
+| Requirements | SR-01, SR-02, SR-03, SR-17 |
+| Description | A logged-in user reports a new IT problem. Intended for requesters; the role is not enforced yet (OQ-02, gap G-3 in [uml.md §7](../design/uml.md#7-known-gaps-and-limitations)) |
+| Inputs | `title`, `description`, `category`, `location` |
+| Source | Requester through UI or `POST /api/tickets` |
+| Outputs | The stored ticket with `id`, status NEW, creation time; HTTP 201 |
+| Action | Trim text fields; check category, title, description and location in this order; on the first violation reject and report only that field; otherwise store the ticket with status NEW, no priority, no technician, reopen count 0 and the current time |
+| Requires | Valid login (otherwise 401) |
+| Pre-condition | – |
+| Post-condition | Exactly one new ticket in status NEW; on rejection no ticket is stored |
+| Side effects | None. Creation is not a status change, so SR-13 stores no history entry for it |
+
+| Input | Rule | Error (400 `detail`) |
+| --- | --- | --- |
+| title | 1–100 characters after trimming | `title is required` / `title must be at most 100 characters` |
+| description | 1–2000 characters after trimming | `description is required` / `description must be at most 2000 characters` |
+| category | One of HARDWARE, SOFTWARE, NETWORK, ACCOUNT | `category is required` / `category must be one of: HARDWARE, SOFTWARE, NETWORK, ACCOUNT` |
+| location | 1–50 characters after trimming | `location is required` / `location must be at most 50 characters` |
+
+Tested in `TicketTest`: a 100-character title is accepted; 101, 2001 and 51 characters are rejected; null, empty and blank values are rejected. Exactly 2000 (description) and 50 (location) characters are accepted.
+
+### 4.2 Form-based specification: Assign ticket
+
+| Field | Content |
+| --- | --- |
+| Function | Assign ticket |
+| Requirements | SR-05, SR-06, SR-07 |
+| Description | The supervisor gives a NEW ticket to a technician |
+| Inputs | Ticket id (path), `technicianId` |
+| Source | Supervisor through UI or `POST /api/tickets/{id}/assign` |
+| Outputs | The ticket with status ASSIGNED, `technicianId` and `assignedAt`; HTTP 200 |
+| Action | Load the ticket; load and lock the technician, so that a parallel assignment to the same technician waits; count the technician's tickets in ASSIGNED or IN_PROGRESS; apply the decision table in §4.3; on success set technician, assignment time and status ASSIGNED |
+| Requires | Valid login; ticket exists and is visible to the user, technician exists (otherwise 404) |
+| Pre-condition | Ticket is NEW and has a priority |
+| Post-condition | Success: ticket ASSIGNED, technician's open count + 1. Rejection: ticket unchanged |
+| Side effects | Ticket no longer counts as unassigned or overdue on the dashboard |
+
+### 4.3 Decision table: Assign ticket
+
+Conditions are checked in this order; the first rule that matches decides.
+
+| Rule | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Actor is a supervisor | N | Y | Y | Y | Y | Y |
+| Ticket status is NEW | – | N | Y | Y | Y | Y |
+| Priority is set | – | – | N | Y | Y | Y |
+| Target user is a technician | – | – | – | N | Y | Y |
+| Technician has fewer than 5 open tickets | – | – | – | – | N | Y |
+| **Outcome** | 403 Not allowed | 409 `cannot assign a ticket in status …` | 409 `priority must be set before assignment` | 409 `tickets can only be assigned to technicians` | 409 `technician already has 5 open tickets` | **200, status ASSIGNED** |
+
+(– = not relevant.) Each column has at least one test in `TicketAssignmentTest`; columns 5 and 6 also in `TicketApiIntegrationTest`.
+
+---
+
+## 5. External interfaces
+
+### 5.1 REST API
+
+All endpoints except `/actuator/health` and `/actuator/info` require a login. The first request uses HTTP Basic and starts a session of 30 minutes; later requests can send the session cookie instead of the password. Request and response bodies are JSON. Errors use `application/problem+json` with `title`, `status` and `detail`, except 401, which has no body.
+
+Error codes: 400 invalid input · 401 no valid login · 403 role or person not allowed · 404 ticket or user not found, or ticket not visible · 409 rule violated or ticket changed by someone else at the same time.
+
+| Method and path | Role | Body | Success | Requirements |
+| --- | --- | --- | --- | --- |
+| `POST /api/tickets` | Requester (role not enforced yet, G-3) | `{title, description, category, location}` | 201 ticket | SR-01 … SR-03 |
+| `GET /api/tickets?page=0&size=20` | Any; a requester gets only own tickets | – | 200 list, newest first; total number in the header `X-Total-Count` / 400 if `page` < 0 or `size` is not 1–100 | UR-01, SR-18, NFR-01 |
+| `GET /api/tickets/{id}` | Any; a requester only own tickets | – | 200 ticket / 404 | UR-01, SR-14, SR-15, SR-18 |
+| `GET /api/tickets/{id}/history` | Same as above | – | 200 list of `{from, to, actorId, at, note}`, oldest first / 404 | UR-07, SR-13 |
+| `PUT /api/tickets/{id}/priority` | Supervisor | `{priority}` | 200 ticket | SR-04 |
+| `POST /api/tickets/{id}/assign` | Supervisor | `{technicianId}` | 200 ticket | SR-05 … SR-07 |
+| `POST /api/tickets/{id}/start` | Assigned technician | – | 200 ticket | SR-09 |
+| `POST /api/tickets/{id}/resolve` | Assigned technician | `{note}` | 200 ticket | SR-09, SR-10 |
+| `POST /api/tickets/{id}/reopen` | Own requester | – | 200 ticket | SR-11 |
+| `POST /api/tickets/{id}/close` | Own requester or supervisor | – | 200 ticket | SR-12 |
+| `GET /api/dashboard` | Supervisor | – | 200 `{open, unassigned, overdue, openPerTechnician}` | UR-06, SR-16 |
+| `GET /actuator/health` | Public | – | 200 `{"status":"UP"}` | NFR-03 |
+
+Ticket response fields: `id, title, description, category, location, status, priority, requesterId, technicianId, createdAt, assignedAt, resolutionNote, resolvedAt, reopenCount, responseDeadline, overdue`.
+
+A ticket of another requester gives 404 on every endpoint, also on the actions, so its existence is not revealed (SR-18).
+
+### 5.2 User interface
+A simple browser UI is planned on top of the same API (requester form, technician list, supervisor dashboard). Its usability is measured by NFR-02.
+
+---
+
+## 6. System models
+
+| Model | Location |
+| --- | --- |
+| Use case diagram | [uml.md §1](../design/uml.md#1-use-case-diagram) |
+| Class diagram | [uml.md §2](../design/uml.md#2-class-diagram-core-domain) |
+| State diagram (Ticket) | [uml.md §3](../design/uml.md#3-state-diagram-ticket) |
+| Sequence: assign (with limit-reached path) | [uml.md §4](../design/uml.md#4-sequence-diagram-assign-a-ticket-normal-and-limit-reached-paths) |
+| Sequence: report (with invalid-input paths) | [uml.md §5](../design/uml.md#5-sequence-diagram-report-a-problem-normal-and-invalid-input-paths) |
+| Architecture | [architecture.md](../design/architecture.md) |
+
+---
+
+## 7. Scenarios
+
+### SC-01 Normal lifecycle with one reopen
+- **Initial state:** Requester Sara, supervisor Selin and technician Tarik exist; Tarik has 2 open tickets.
+- **Normal flow:**
+  1. Sara reports "Projector in B204 does not turn on", category HARDWARE, location B204 → ticket T1, NEW.
+  2. Selin sets priority HIGH (deadline = creation + 4 h) and assigns T1 to Tarik → ASSIGNED, Tarik has 3 open tickets.
+  3. Tarik starts work → IN_PROGRESS, then resolves with note "Lamp replaced" → RESOLVED.
+  4. The projector fails again; Sara reopens T1 → ASSIGNED to Tarik, reopen count 1.
+  5. Tarik starts and resolves with note "Power board replaced" → RESOLVED.
+  6. Sara closes T1 → CLOSED.
+- **Exceptions:** In step 3 technician Deniz tries to resolve T1 → 403, T1 stays IN_PROGRESS. In step 3 Tarik sends a blank note → 400, T1 stays IN_PROGRESS.
+- **Final state:** T1 CLOSED, reopen count 1, Tarik back to 2 open tickets; no further status change is accepted.
+- **Requirements:** SR-01, SR-03 … SR-05, SR-09 … SR-12, SR-14. Covered by `TicketApiIntegrationTest.ticketGoesThroughWholeLifecycle` (without reopen) and the domain tests.
+
+### SC-02 Workload limit and concurrent assignment
+- **Initial state:** Technician Tarik has 4 open tickets. Tickets T5 and T6 are NEW with priority set.
+- **Normal flow:** Selin assigns T5 to Tarik → ASSIGNED, Tarik has 5. Selin tries to assign T6 to Tarik → 409 "technician already has 5 open tickets", T6 stays NEW and is assigned to Deniz instead.
+- **Concurrent activity (alternative to the last step):** Two supervisors open T6 at the same time and both assign it, to Deniz or to different technicians. The first request succeeds. The second fails with 409: "cannot assign a ticket in status ASSIGNED" if it reads the ticket after the first one saved, or "the ticket was changed by someone else" if both read it before either saved (SR-07, `@Version`). T6 is assigned exactly once.
+- **Concurrent activity with different tickets:** Two supervisors assign **different** tickets to Tarik at the same moment while he has 4. The second request waits until the first one is finished, counts 5 and gets 409. Before the fix of defect [D-02](../defects/defect-log.md) both could succeed.
+- **Final state:** Tarik has at most 5 open tickets; every rejected ticket is unchanged.
+- **Requirements:** SR-05, SR-06, SR-07. Covered by `rejectsSixthOpenTicketForTechnicianWithConflict` and `ParallelAssignmentTest` (different tickets and the same ticket).
+
+### SC-03 Overdue ticket on the dashboard
+- **Initial state:** It is 09:00. Ticket T7 (no priority, so MEDIUM deadline 24 h) was created yesterday at 08:00 and is still NEW. Ticket T8 HIGH was created today at 05:00 and is NEW.
+- **Normal flow:** Selin opens the dashboard → open 2, unassigned 2, overdue 1 (T7: deadline yesterday 08:00 + 24 h = today 08:00 < 09:00). T8's deadline is exactly 09:00 → **not** overdue (SR-15 boundary).
+- **Exception:** At 09:01 T8 becomes overdue; when Selin assigns T8 it is no longer overdue, because only NEW tickets can be overdue.
+- **Final state:** Dashboard counts match the ticket states; no ticket is changed by viewing the dashboard.
+- **Requirements:** SR-14, SR-15, SR-16. Covered by `TicketDeadlineTest`, `DashboardSummaryTest` and `TicketApiIntegrationTest.dashboardShowsCountsToSupervisor`.
+
+---
+
+## 8. Non-functional requirements
+
+NFR-01 … NFR-04 with measure, threshold and conditions: [requirements.md – Non-functional requirements](requirements.md#non-functional-requirements). Measurement results will be added here when available.
+
+| NFR | Measure | Status |
+| --- | --- | --- |
+| NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | Not measured officially yet (needs Docker environment). Trial on a laptop with 1,000 tickets and 50 users for 15 s: p95 56 ms |
+| NFR-02 usability | 4 of 5 participants within 2 min | Not measured yet (needs UI) |
+| NFR-03 health | `UP` within 60 s of `docker compose up` | Endpoint exists and is tested (`healthCheckIsPublic`); Docker check planned |
+| NFR-04 privacy | 0 plaintext passwords | BCrypt implemented; inspection test planned |
+
+---
+
+## 9. Acceptance criteria
+Given–When–Then criteria for the functional Must requirements: [requirements.md – Acceptance criteria](requirements.md#acceptance-criteria-for-must-requirements). Requirement-to-test mapping: [requirements.md – Traceability to tests](requirements.md#traceability-system-requirements-to-tests).
+
+---
+
+## 10. Change history
+
+| SRS version | Date | Change |
+| --- | --- | --- |
+| 0.1 | 2026-12-22 | First SRS, based on requirements register v1.1 (CR-00, CR-01) |
+| 0.2 | 2026-12-27 | Updated to the implemented system: visibility, history, deadline, dashboard, paging, session login, lock for parallel assignments. No requirement changed |
+
+Requirement-level changes: [change-log.md](change-log.md).

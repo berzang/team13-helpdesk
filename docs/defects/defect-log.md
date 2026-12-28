@@ -2,7 +2,7 @@
 
 | ID | Date found | Found by | How found | Requirement | Severity | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| D-01 | 2026-12-22 | Berzan Geçit | Manual API testing | SR-01, SR-02 | Low | Fixed |
+| D-01 | 2026-12-22 | Claude (AI assistant), working for Berzan Geçit | 28 scripted API calls against the running application | SR-01, SR-02 | Low | Fixed |
 | D-02 | 2026-12-22 | Claude (AI assistant), working for Berzan Geçit | Script that sent 20 assignment requests at the same time | SR-06, SR-07 | High | Fixed |
 | D-03 | 2026-12-25 | Claude (AI assistant), working for Berzan Geçit | Check of the CI runs of PR #4 | ORG-01 | Medium | Fixed |
 
@@ -23,6 +23,8 @@
 **Fix:** `ApiExceptionHandler` now handles `HttpMessageNotReadableException`. For an unknown enum value it returns `"<field> must be one of: <values>"`. Any other unreadable body returns `"request body is not valid JSON"`. The same rule therefore also covers `priority`.
 
 **Regression test:** `TicketApiIntegrationTest.rejectsUnknownCategoryWithClearMessage`
+
+**Added after review:** Abdulatif Favaz noticed in the review of PR #2 that the other two cases of the fix had no test. `rejectsUnknownPriorityWithClearMessage` and `rejectsMalformedJsonWithClearMessage` now cover them.
 
 | Evidence | File |
 | --- | --- |

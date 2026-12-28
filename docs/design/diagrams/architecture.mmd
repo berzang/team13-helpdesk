@@ -1,0 +1,19 @@
+%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial", "primaryColor": "#ffffff", "primaryTextColor": "#000000", "primaryBorderColor": "#222222", "secondaryColor": "#ffffff", "tertiaryColor": "#ffffff", "lineColor": "#222222", "textColor": "#000000", "mainBkg": "#ffffff", "nodeBorder": "#222222", "clusterBkg": "#fafafa", "clusterBorder": "#222222", "edgeLabelBackground": "#ffffff", "classText": "#000000", "actorBkg": "#ffffff", "actorBorder": "#222222", "actorLineColor": "#777777", "signalColor": "#222222", "labelBoxBkgColor": "#ffffff", "labelBoxBorderColor": "#222222", "loopTextColor": "#000000", "noteBkgColor": "#fffbe6", "noteBorderColor": "#222222", "noteTextColor": "#000000"}}}%%
+flowchart TB
+    Client[Browser UI - planned / API client / tests]
+    subgraph App[Spring Boot application]
+        Sec[Spring Security: HTTP Basic login, then session]
+        Web[ticket/web: TicketController, DashboardController, request and response records]
+        Err[common/web: ApiExceptionHandler]
+        App1[ticket/application: TicketService, transactions, clock]
+        Dom[ticket/domain + user/domain: Ticket rules, DashboardSummary, Actor, enums]
+        Per[ticket/persistence + user/persistence: Spring Data repositories]
+        Health["Actuator: GET /actuator/health, public"]
+    end
+    DB[(H2 in memory now, PostgreSQL planned)]
+
+    Client -->|HTTP + JSON| Sec --> Web --> App1 --> Dom
+    App1 --> Per --> DB
+    Per --> Dom
+    Web -. exceptions .-> Err
+    Client --> Health

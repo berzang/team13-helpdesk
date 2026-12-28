@@ -1,0 +1,20 @@
+Manual check in a browser (Chromium, page width 1009), demo users, synthetic data.
+Values are title, description, category, location of the report form.
+
+BEFORE the fix, commit 55c5cf7, 2026-12-28 22:46
+1. Log in as student, type "Half written title" and "A long text I typed".
+2. Change the status filter of the list to New.
+Result: title is empty, the typed text is lost.
+List of the supervisor: columns No., Problem, Status, Priority, Location, Reported.
+Ticket without a priority: the priority box shows "Medium".
+
+AFTER the fix, 2026-12-28 22:48
+Same steps, category Network added:
+after changing the filter:        "Half written title", "A long text I typed", NETWORK, ""
+after opening a ticket and back:  "Half written title", "A long text I typed", NETWORK, ""
+session ended, sent, new login:   "Half written title", "A long text I typed", NETWORK, "B204"
+after sending the report:         all fields empty, "Your problem was reported as ticket #3."
+login of another user:            all fields empty
+solution text of a technician:    "I changed the lamp" is still there after leaving the ticket
+List of the supervisor: new column Technician ("Tarik Technician", "Nobody yet").
+Ticket without a priority: the box shows "Please choose"; saving without a choice is not possible.

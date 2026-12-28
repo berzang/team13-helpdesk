@@ -12,17 +12,23 @@ import java.util.List;
 public class HelpdeskUser implements UserDetails {
 
     private final Actor actor;
+    private final String name;
     private final String email;
     private final String passwordHash;
 
     public HelpdeskUser(UserAccount account) {
         this.actor = account.toActor();
+        this.name = account.getName();
         this.email = account.getEmail();
         this.passwordHash = account.getPasswordHash();
     }
 
     public Actor actor() {
         return actor;
+    }
+
+    public String name() {
+        return name;
     }
 
     @Override

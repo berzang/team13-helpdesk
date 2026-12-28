@@ -34,7 +34,7 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ProblemDetail wrongParameterType(MethodArgumentTypeMismatchException e) {
-        return problem(HttpStatus.BAD_REQUEST, "Invalid input", e.getName() + " has an invalid value");
+        return problem(HttpStatus.BAD_REQUEST, "Invalid input", wrongValueDetail(e.getName(), e.getRequiredType()));
     }
 
     @ExceptionHandler(NotAllowedException.class)
@@ -63,15 +63,19 @@ public class ApiExceptionHandler {
                 return "request body must be a JSON object";
             }
             String field = invalid.getPath().getLast().getPropertyName();
-            if (invalid.getTargetType() == null || !invalid.getTargetType().isEnum()) {
-                return field + " has an invalid value";
-            }
-            String allowed = Arrays.stream(invalid.getTargetType().getEnumConstants())
-                    .map(Object::toString)
-                    .collect(Collectors.joining(", "));
-            return field + " must be one of: " + allowed;
+            return wrongValueDetail(field, invalid.getTargetType());
         }
         return "request body is not valid JSON";
+    }
+
+    private static String wrongValueDetail(String name, Class<?> type) {
+        if (type == null || !type.isEnum()) {
+            return name + " has an invalid value";
+        }
+        String allowed = Arrays.stream(type.getEnumConstants())
+                .map(Object::toString)
+                .collect(Collectors.joining(", "));
+        return name + " must be one of: " + allowed;
     }
 
     private ProblemDetail problem(HttpStatus status, String title, String detail) {

@@ -7,6 +7,7 @@
 | D-03 | 2026-12-25 | Claude (AI assistant), working for Berzan Geçit | Check of the CI runs of PR #4 | ORG-01 | Medium | Fixed |
 | D-04 | 2026-12-28 | Claude (AI assistant), working for Berzan Geçit | Check of the running application | SR-05 | Low | Fixed |
 | D-05 | 2026-12-28 | Claude (AI assistant), working for Berzan Geçit | Reading `TicketService` while fixing D-04 | SR-05, SRS §4.3 | Medium | Fixed |
+| D-06 | 2026-12-28 | Claude (AI assistant); confirmed by Abdulatif Favaz in the review of PR #17 | Use of the page in a browser | SR-21, NFR-02 | Medium | Fixed |
 
 ## D-01 – Unknown category returns 400 without an explanation
 
@@ -131,3 +132,28 @@ The check of the fix on the running application found two more cases: `GET /api/
 | Passing tests after the fix (138/138) | [D-04-green.txt](D-04-green.txt) |
 | The two more cases of D-04 before the fix (3 failures) | [D-04-more-red.txt](D-04-more-red.txt) |
 | All tests after the second fix (146/146) | [D-04-more-green.txt](D-04-more-green.txt) |
+
+## D-06 – Typed text is lost when the list changes
+
+**Steps to reproduce**
+1. Log in as `student@helpdesk.test` and type a title and details into the report form.
+2. Change the status filter of the ticket list next to the form.
+
+**Expected:** The list changes and the typed text stays.
+
+**Actual:** The whole page is drawn again and the form is empty.
+
+**Root cause:** `draw` in `app.js` creates the form and the list together. The text existed only in the old form, which was replaced.
+
+**Why the checks missed it:** The page was checked action by action. Nobody used the list while a form was half filled.
+
+**Fix:** `keepDraft` stores what the user types and fills it in when the form is drawn again. This also helps when the user opens a ticket in between or when the session ends. The same is done for the solution text of the technician. The text is deleted after sending, after logout and when another user logs in.
+
+**Also changed after the review:** The list of supervisors and technicians shows the technician. A ticket without a priority no longer shows "Medium" in the box, because this looked like a saved value.
+
+| Evidence | File |
+| --- | --- |
+| Check in the browser before and after the fix | [D-06-check.txt](D-06-check.txt) |
+| Review that requested the change | [PR #17](https://github.com/berzang/team13-helpdesk/pull/17) |
+
+**Prevention:** A check of the page includes leaving a half-filled form. There is no automated browser test yet (decision AD-09).

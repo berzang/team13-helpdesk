@@ -4,6 +4,7 @@ import edu.team13.helpdesk.config.HelpdeskUser;
 import edu.team13.helpdesk.ticket.application.TicketService;
 import edu.team13.helpdesk.ticket.domain.StatusChange;
 import edu.team13.helpdesk.ticket.domain.Ticket;
+import edu.team13.helpdesk.ticket.domain.TicketStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +20,10 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Clock;
+import java.time.Instant;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
 
 @RestController
 @RequestMapping("/api/tickets")
@@ -42,12 +46,14 @@ public class TicketController {
 
     @GetMapping
     public ResponseEntity<List<TicketResponse>> list(@AuthenticationPrincipal HelpdeskUser user,
+                                                     @RequestParam(required = false) TicketStatus status,
+                                                     @RequestParam(defaultValue = "false") boolean mine,
                                                      @RequestParam(defaultValue = "0") int page,
                                                      @RequestParam(defaultValue = "20") int size) {
-        Page<Ticket> tickets = service.findVisible(user.actor(), page, size);
+        Page<Ticket> tickets = service.findVisible(user.actor(), status, mine, page, size);
         return ResponseEntity.ok()
                 .header("X-Total-Count", String.valueOf(tickets.getTotalElements()))
-                .body(tickets.map(this::response).getContent());
+                .body(responses(tickets.getContent()));
     }
 
     @GetMapping("/{id}")
@@ -56,8 +62,10 @@ public class TicketController {
     }
 
     @GetMapping("/{id}/history")
-    public List<StatusChange> history(@AuthenticationPrincipal HelpdeskUser user, @PathVariable long id) {
-        return service.history(id, user.actor());
+    public List<HistoryEntry> history(@AuthenticationPrincipal HelpdeskUser user, @PathVariable long id) {
+        List<StatusChange> changes = service.history(id, user.actor());
+        Map<Long, String> names = service.userNames(changes.stream().map(StatusChange::actorId).toList());
+        return changes.stream().map(change -> HistoryEntry.from(change, names)).toList();
     }
 
     @PutMapping("/{id}/priority")
@@ -94,6 +102,14 @@ public class TicketController {
     }
 
     private TicketResponse response(Ticket ticket) {
-        return TicketResponse.from(ticket, clock.instant());
+        return responses(List.of(ticket)).getFirst();
+    }
+
+    private List<TicketResponse> responses(List<Ticket> tickets) {
+        Map<Long, String> names = service.userNames(tickets.stream()
+                .flatMap(ticket -> Stream.concat(Stream.of(ticket.getRequesterId()), ticket.getTechnicianId().stream()))
+                .toList());
+        Instant now = clock.instant();
+        return tickets.stream().map(ticket -> TicketResponse.from(ticket, names, now)).toList();
     }
 }

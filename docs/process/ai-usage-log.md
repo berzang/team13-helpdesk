@@ -43,3 +43,5 @@ The course allows generative AI if its purpose and adopted outputs are recorded,
 | 2026-12-28 | Berzan Geçit | PR #16: D-04, D-05, CR-04 | Code, tests and documents | Tests failed before the code |
 | 2026-12-28 | Berzan Geçit | PR #17: web interface | Page, endpoints, tests, usability test plan, fix of D-06 | Checked in a browser with all roles |
 | 2026-12-28 | Berzan Geçit, Moaaz Alhamoud | PR #18: give a ticket to another technician | Code, tests, suggestions for the client | The client decided the rules; checked in a browser |
+| 2026-12-29 | Ali Berkay Eren | PR #19: acceptance tests | Test code for the scenarios SC-01 to SC-03 | All tests passed; Berzan compared them with the scenarios |
+| 2026-12-29 | Moaaz Alhamoud | PR #20: risk register | Questions for the team, text of the register | The team chose the values and owners |

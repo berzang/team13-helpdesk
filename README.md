@@ -116,4 +116,5 @@ You need Java 21. The application then uses a database in memory, so all data is
 | Changes and client sessions | [change log](docs/requirements/change-log.md), [session 01](docs/requirements/elicitation/interview-01.md), [session 02](docs/requirements/elicitation/interview-02.md) |
 | Usability | [usability test](docs/testing/usability-test.md) |
 | Defects | [defect log](docs/defects/defect-log.md) |
+| Process | [risk register](docs/process/risk-register.md) |
 | AI use | [AI usage log](docs/process/ai-usage-log.md) |

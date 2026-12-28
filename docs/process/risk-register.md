@@ -15,7 +15,7 @@ This list shows what can go wrong before the delivery on 1 January 2027 and what
 | R-03 | The release or the way back to an earlier version fails, because we never tried a release and a rollback | Medium | Medium | Make the first release before the delivery and try the rollback once | Moaaz Alhamoud | Open |
 | R-04 | A pull request waits too long for a review. This already happened: [PR #1](https://github.com/berzang/team13-helpdesk/pull/1) and [PR #7](https://github.com/berzang/team13-helpdesk/pull/7) waited about one day | Medium | Medium | Name a reviewer when the pull request is opened | Abdulatif Favaz | Open |
 | R-05 | The web page has a defect that nobody noticed, because there is no automated browser test | Medium | Medium | Go through the first steps in the README by hand before the delivery | Berzan Geçit | Open |
-| R-06 | Docker is not installed or not running on the teacher's computer | Medium | Medium | Point to the start with Java 21 in the README and have a prepared computer at the presentation | Berzan Geçit | Open |
+| R-06 | Docker is not installed or not running on the teacher's computer | Medium | Medium | Point to the start with Java 21 in the README and have a prepared computer at the presentation, if there is one | Berzan Geçit | Open |
 | R-07 | The teacher cannot open the repository, because it is private | Medium | High | Make the repository public before the delivery | Berzan Geçit | Open |
 | R-08 | The start fails because port 8080 is in use or `.env` is missing | Low | Low | Test the quick start in the README on a computer that never ran the project | Abdulatif Favaz | Open |
 

@@ -11,6 +11,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import tools.jackson.databind.exc.MismatchedInputException;
 
 import java.util.Arrays;
@@ -29,6 +30,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ProblemDetail unreadableBody(HttpMessageNotReadableException e) {
         return problem(HttpStatus.BAD_REQUEST, "Invalid input", unreadableBodyDetail(e));
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ProblemDetail wrongParameterType(MethodArgumentTypeMismatchException e) {
+        return problem(HttpStatus.BAD_REQUEST, "Invalid input", e.getName() + " has an invalid value");
     }
 
     @ExceptionHandler(NotAllowedException.class)
@@ -52,7 +58,10 @@ public class ApiExceptionHandler {
     }
 
     private static String unreadableBodyDetail(HttpMessageNotReadableException e) {
-        if (e.getMostSpecificCause() instanceof MismatchedInputException invalid && !invalid.getPath().isEmpty()) {
+        if (e.getMostSpecificCause() instanceof MismatchedInputException invalid) {
+            if (invalid.getPath().isEmpty()) {
+                return "request body must be a JSON object";
+            }
             String field = invalid.getPath().getLast().getPropertyName();
             if (invalid.getTargetType() == null || !invalid.getTargetType().isEnum()) {
                 return field + " has an invalid value";

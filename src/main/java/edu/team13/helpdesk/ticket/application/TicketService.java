@@ -53,7 +53,7 @@ public class TicketService {
     }
 
     @Transactional(readOnly = true)
-    public Page<Ticket> findVisible(Actor actor, TicketStatus status, boolean mine, int page, int size) {
+    public Page<Ticket> findVisible(Actor actor, TicketFilter filter, int page, int size) {
         if (page < 0 || size < 1 || size > MAX_PAGE_SIZE) {
             throw new IllegalArgumentException(
                     "page must be at least 0 and size must be between 1 and " + MAX_PAGE_SIZE);
@@ -62,11 +62,17 @@ public class TicketService {
         List<Specification<Ticket>> filters = new ArrayList<>();
         if (actor.role() == Role.REQUESTER) {
             filters.add(hasValue("requesterId", actor.id()));
-        } else if (mine) {
+        } else if (filter.mine()) {
             filters.add(hasValue("technicianId", actor.id()));
         }
-        if (status != null) {
-            filters.add(hasValue("status", status));
+        if (filter.technicianId() != null) {
+            filters.add(hasValue("technicianId", filter.technicianId()));
+        }
+        if (filter.status() != null) {
+            filters.add(hasValue("status", filter.status()));
+        }
+        if (filter.active()) {
+            filters.add((ticket, query, criteria) -> ticket.get("status").in(WORKLOAD_STATUSES));
         }
         return tickets.findAll(Specification.allOf(filters), newestFirst);
     }

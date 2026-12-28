@@ -1,6 +1,7 @@
 package edu.team13.helpdesk.ticket.web;
 
 import edu.team13.helpdesk.config.HelpdeskUser;
+import edu.team13.helpdesk.ticket.application.TicketFilter;
 import edu.team13.helpdesk.ticket.application.TicketService;
 import edu.team13.helpdesk.ticket.domain.StatusChange;
 import edu.team13.helpdesk.ticket.domain.Ticket;
@@ -47,10 +48,13 @@ public class TicketController {
     @GetMapping
     public ResponseEntity<List<TicketResponse>> list(@AuthenticationPrincipal HelpdeskUser user,
                                                      @RequestParam(required = false) TicketStatus status,
+                                                     @RequestParam(defaultValue = "false") boolean active,
+                                                     @RequestParam(required = false) Long technicianId,
                                                      @RequestParam(defaultValue = "false") boolean mine,
                                                      @RequestParam(defaultValue = "0") int page,
                                                      @RequestParam(defaultValue = "20") int size) {
-        Page<Ticket> tickets = service.findVisible(user.actor(), status, mine, page, size);
+        Page<Ticket> tickets = service.findVisible(user.actor(),
+                new TicketFilter(status, active, technicianId, mine), page, size);
         return ResponseEntity.ok()
                 .header("X-Total-Count", String.valueOf(tickets.getTotalElements()))
                 .body(responses(tickets.getContent()));

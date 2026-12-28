@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Version | 0.3 |
+| Version | 0.4 |
 | Date | 2026-12-28 |
-| Based on | [Requirements register v1.2](../requirements/requirements.md), code after TDD cycle 17 (branch `KAN-16-escalation`) |
+| Based on | [Requirements register v1.3](../requirements/requirements.md), code after TDD cycle 19 (branch `D-04-close-known-gaps`) |
 
-The diagrams are stored with the code in [diagrams](diagrams). The use case diagram is an SVG file; the others are written in Mermaid (`.mmd`) and exported as images, so every change is visible in the Git history. Everything shown in version 0.3 is implemented. How the models changed is listed in the [Model history](#model-history).
+The diagrams are stored with the code in [diagrams](diagrams). The use case diagram is an SVG file; the others are written in Mermaid (`.mmd`) and exported as images, so every change is visible in the Git history. Everything shown in version 0.4 is implemented. How the models changed is listed in the [Model history](#model-history).
 
 ---
 
@@ -18,7 +18,7 @@ Every use case includes *Log in* (SR-17); only three include arrows are drawn to
 
 | Use case | Actor | Requirements |
 | --- | --- | --- |
-| Report problem | Requester (the other roles are not blocked in this release, gap [G-3](#7-known-gaps-and-limitations)) | UR-01, SR-01, SR-02, SR-03 |
+| Report problem | Requester | UR-01, SR-01, SR-02, SR-03 |
 | View tickets | Requester (own tickets), Technician, Supervisor | UR-01, UR-05, SR-14, SR-15, SR-18, SR-19 |
 | Set priority | Supervisor | UR-02, SR-04 |
 | Assign ticket | Supervisor | UR-02, SR-05, SR-06, SR-07 |
@@ -76,7 +76,9 @@ Source: [state.mmd](diagrams/state.mmd)
 
 Source: [sequence-assign.mmd](diagrams/sequence-assign.mmd)
 
-The other rejections (status not NEW, no priority, target not a technician) follow the same 409 path; see the [decision table](../requirements/srs.md#43-decision-table-assign-ticket). The rejected paths leave the ticket unchanged because `Ticket` throws before changing any field and the service transaction rolls back. This is checked by `TicketAssignmentTest` and `TicketApiIntegrationTest.rejectsSixthOpenTicketForTechnicianWithConflict`.
+The other rejections (status not NEW, no priority, target not a technician) follow the same 409 path, and a missing `technicianId` gives 400; see the [decision table](../requirements/srs.md#43-decision-table-assign-ticket). The rejected paths leave the ticket unchanged because `Ticket` throws before changing any field and the service transaction rolls back. This is checked by `TicketAssignmentTest` and `TicketApiIntegrationTest.rejectsSixthOpenTicketForTechnicianWithConflict`.
+
+**The role is checked before the technician is loaded.** Otherwise a requester or technician could find out which user ids exist (defect [D-05](../defects/defect-log.md)). `Ticket.assign` checks the role again, so the rule also holds without the service.
 
 **Two assignments at the same time.** The count is only correct if no other assignment to this technician is still open. The second request therefore waits for the lock, counts again after the first one is committed and takes the "limit reached" path. Without the lock both requests were accepted (defect [D-02](../defects/defect-log.md)). `ParallelAssignmentTest` checks this path.
 
@@ -90,7 +92,7 @@ The other rejections (status not NEW, no priority, target not a technician) foll
 
 Source: [sequence-report.mmd](diagrams/sequence-report.mmd)
 
-No ticket is stored on any rejected path (checked by `rejectsInvalidTicketWithBadRequest`, `rejectsUnknownCategoryWithClearMessage` and `rejectsMalformedJsonWithClearMessage`).
+No ticket is stored on any rejected path (checked by `onlyRequesterAccountsCanCreateTickets`, `rejectsInvalidTicketWithBadRequest`, `rejectsUnknownCategoryWithClearMessage` and `rejectsMalformedJsonWithClearMessage`).
 
 ---
 
@@ -101,8 +103,8 @@ No ticket is stored on any rejected path (checked by `rejectsInvalidTicketWithBa
 | Use case | UR-01 … UR-07, SR-17 |
 | Class | SR-01 … SR-16, SR-18, SR-19, NFR-04 (no password in the domain), SR-07 (`version`) |
 | State | SR-01, SR-03 … SR-06, SR-08 … SR-12, SR-15, SR-19, transition table |
-| Sequence: assign | SR-05, SR-06, SR-07 (lock and `version`), SR-17, SR-18, defect D-02 |
-| Sequence: report | SR-01, SR-02, SR-03, SR-17, defect D-01 |
+| Sequence: assign | SR-05, SR-06, SR-07 (lock and `version`), SR-17, SR-18, defects D-02 and D-05 |
+| Sequence: report | UR-01, SR-01, SR-02, SR-03, SR-17, defect D-01 |
 
 ---
 
@@ -114,7 +116,7 @@ G-1 to G-4 were found while checking the models against the running application 
 | --- | --- | --- | --- |
 | G-1 | 20 parallel assignments of different tickets to one technician: 6 were accepted instead of 5. `@Version` protects one ticket, not the technician's count; both transactions read the count before either commits. | SR-07, SR-06 | **Closed** on 2026-12-27: defect D-02, the technician row is locked while counting |
 | G-2 | A technician with 5 open tickets gets a 6th when a requester reopens a RESOLVED ticket, because `reopen` does not check the limit. | SR-06 and SR-11 do not say what should happen | **Closed** on 2026-12-28: this is what the client wants (CR-05), now stated in SR-06 and tested |
-| G-3 | Technicians and supervisors can also create tickets; `Ticket.create` does not check the role. | UR-01, OQ-02 | **Open, deferred.** The client wants only requester accounts to create tickets (CR-04), but not as a priority for this release |
+| G-3 | Technicians and supervisors could also create tickets; `Ticket.create` did not check the role. | UR-01, OQ-02 | **Closed** on 2026-12-28: only requester accounts create tickets (CR-04) |
 | G-4 | A supervisor could change the priority of a CLOSED ticket. | SR-04 set no limit; SR-12 only forbids status changes | **Closed** on 2026-12-28: the priority is locked (CR-03) |
 | G-5 | A ticket that is set to HIGH more than 4 hours after its creation is overdue at once. | SR-14 counts from the creation time | **Closed** on 2026-12-28: this is what the client wants, no change |
 | G-6 | A ticket that is assigned after its deadline is no longer overdue, so late answers are not visible. | SR-15 counts only NEW tickets | **Accepted limitation**: the client does not need it in this release |
@@ -128,5 +130,6 @@ G-1 to G-4 were found while checking the models against the running application 
 | 0.1 | 2026-12-22 | First version of all five diagrams | Drawn after TDD cycles 1–5 and the REST API (PR #1, PR #2), so they describe the existing code plus the planned SR-13 and SR-16 classes |
 | 0.2 | 2026-12-27 | All diagrams use classic black and white UML notation. Use case: history is open to everyone who may see the ticket. Class: `StatusChange`, `DashboardSummary`, deadline, overdue and visibility methods are real code. Class: relations of `StatusChange` added. Sequence "assign": the technician row is locked before counting. Sequence "report": broken JSON is rejected before `create` is called. Gap G-1 closed, G-5 and G-6 added | PR #3 (SR-13), PR #4 and #7 (SR-18), PR #5 (SR-14, SR-15), PR #6 (SR-16), PR #9 (D-02) and the read API |
 | 0.3 | 2026-12-28 | Class: `isEscalated`, `escalated` and `escalationTime` added. State: escalation at NEW and the locked priority at CLOSED added. Gaps G-2, G-4 and G-5 closed, G-3 deferred, G-6 accepted | Client session 02 (CR-02, CR-03, CR-05) |
+| 0.4 | 2026-12-28 | Sequence "assign": the role is checked before the technician is loaded. Sequence "report": a user who is not a requester gets 403. Class: `escalatedTicketIds` added. Gap G-3 closed | Defects D-04 and D-05, CR-04, CR-02 |
 
 Later changes to the models are added here together with the pull request that caused them.

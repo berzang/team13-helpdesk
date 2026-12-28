@@ -4,6 +4,7 @@ import edu.team13.helpdesk.user.domain.Actor;
 import edu.team13.helpdesk.user.domain.Role;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -105,6 +106,17 @@ class TicketTest {
         assertThatThrownBy(() -> create("Projector broken", "desc", Category.HARDWARE, "a".repeat(51)))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("location");
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = Role.class, names = {"TECHNICIAN", "SUPERVISOR"})
+    void onlyRequesterCanCreateTicket(Role role) {
+        Actor staff = new Actor(9L, role);
+
+        assertThatThrownBy(() -> Ticket.create(staff, "Projector broken", "Does not turn on",
+                Category.HARDWARE, "B204", NOW))
+                .isInstanceOf(NotAllowedException.class)
+                .hasMessage("only REQUESTER can create tickets");
     }
 
     private Ticket create(String title, String description, Category category, String location) {

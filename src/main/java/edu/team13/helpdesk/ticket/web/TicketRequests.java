@@ -14,7 +14,7 @@ public final class TicketRequests {
     public record SetPriority(Priority priority) {
     }
 
-    public record Assign(long technicianId) {
+    public record Assign(Long technicianId) {
     }
 
     public record Resolve(String note) {

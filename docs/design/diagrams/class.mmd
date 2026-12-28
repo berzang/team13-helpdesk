@@ -49,6 +49,7 @@ classDiagram
         long unassigned
         long overdue
         long escalated
+        List~Long~ escalatedTicketIds
         Map~Long,Long~ openPerTechnician
         +of(List~Ticket~, Instant)$ DashboardSummary
     }

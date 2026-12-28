@@ -98,6 +98,21 @@ class TicketApiIntegrationTest {
         assertThat(tickets.findById(id)).isPresent();
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {TECHNICIAN, SUPERVISOR})
+    void onlyRequesterAccountsCanCreateTickets(String user) throws Exception {
+        long before = tickets.count();
+
+        mvc.perform(post("/api/tickets").with(httpBasic(user, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"title": "Printer jam", "description": "desc", "category": "HARDWARE", "location": "B204"}
+                                """))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.detail").value("only REQUESTER can create tickets"));
+        assertThat(tickets.count()).isEqualTo(before);
+    }
+
     @Test
     void rejectsInvalidTicketWithBadRequest() throws Exception {
         long before = tickets.count();
@@ -150,6 +165,53 @@ class TicketApiIntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("request body is not valid JSON"));
         assertThat(tickets.count()).isEqualTo(before);
+    }
+
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', textBlock = """
+            {}                        | technicianId is required
+            {"technicianId": null}    | technicianId is required
+            {"technicianId": "abc"}   | technicianId has an invalid value
+            """)
+    void rejectsAssignmentWithoutValidTechnicianIdWithClearMessage(String body, String message) throws Exception {
+        long id = createTicket("Projector broken");
+        setPriority(id, SUPERVISOR).andExpect(status().isOk());
+
+        mvc.perform(post("/api/tickets/" + id + "/assign").with(httpBasic(SUPERVISOR, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value(message));
+        assertThat(tickets.findById(id).orElseThrow().getStatus()).isEqualTo(TicketStatus.NEW);
+    }
+
+    @ParameterizedTest
+    @CsvSource({"/api/tickets/abc, id has an invalid value", "/api/tickets?page=abc, page has an invalid value"})
+    void rejectsTextInsteadOfNumberInAddressWithClearMessage(String address, String message) throws Exception {
+        mvc.perform(get(address).with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value(message));
+    }
+
+    @Test
+    void rejectsListInsteadOfObjectWithClearMessage() throws Exception {
+        mvc.perform(post("/api/tickets").with(httpBasic(STUDENT, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("[]"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("request body must be a JSON object"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {STUDENT, TECHNICIAN})
+    void assignmentByOtherRolesDoesNotRevealWhichUsersExist(String user) throws Exception {
+        long id = createTicket("Projector broken");
+
+        mvc.perform(post("/api/tickets/" + id + "/assign").with(httpBasic(user, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"technicianId\": 999999}"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.detail").value("only SUPERVISOR can assign tickets"));
     }
 
     @Test
@@ -388,6 +450,20 @@ class TicketApiIntegrationTest {
         assign(urgent).andExpect(jsonPath("$.escalated").value(false));
         mvc.perform(get("/api/dashboard").with(httpBasic(SUPERVISOR, PASSWORD)))
                 .andExpect(jsonPath("$.escalated").value(0));
+    }
+
+    @Test
+    void dashboardListsEscalatedTicketsOldestFirst() throws Exception {
+        long fiveHoursOld = storeTicket("Projector broken", Instant.now().minus(Duration.ofHours(5)));
+        setPriority(fiveHoursOld, SUPERVISOR).andExpect(status().isOk());
+        long threeDaysOld = storeTicket("Printer jam", Instant.now().minus(Duration.ofDays(3)));
+        storeTicket("No network", Instant.now().minus(Duration.ofHours(25)));
+
+        mvc.perform(get("/api/dashboard").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(jsonPath("$.escalated").value(2))
+                .andExpect(jsonPath("$.escalatedTicketIds.length()").value(2))
+                .andExpect(jsonPath("$.escalatedTicketIds[0]").value(threeDaysOld))
+                .andExpect(jsonPath("$.escalatedTicketIds[1]").value(fiveHoursOld));
     }
 
     @ParameterizedTest

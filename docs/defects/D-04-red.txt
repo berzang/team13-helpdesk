@@ -1,0 +1,12 @@
+Command: ./mvnw -B test -Dtest=TicketApiIntegrationTest
+Date: 2026-12-28T21:24:51+03:00
+Result: exit code 1
+
+[ERROR] Tests run: 43, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 19.34 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[ERROR]   TicketApiIntegrationTest.assignmentByOtherRolesDoesNotRevealWhichUsersExist:181 Status expected:<403> but was:<404>
+[ERROR]   TicketApiIntegrationTest.assignmentByOtherRolesDoesNotRevealWhichUsersExist:181 Status expected:<403> but was:<404>
+[ERROR]   TicketApiIntegrationTest.rejectsAssignmentWithoutValidTechnicianIdWithClearMessage:169 JSON path "$.detail" expected:<technicianId is required> but was:<request body is not valid JSON>
+[ERROR]   TicketApiIntegrationTest.rejectsAssignmentWithoutValidTechnicianIdWithClearMessage:169 JSON path "$.detail" expected:<technicianId is required> but was:<request body is not valid JSON>
+[ERROR]   TicketApiIntegrationTest.rejectsAssignmentWithoutValidTechnicianIdWithClearMessage:169 JSON path "$.detail" expected:<technicianId has an invalid value> but was:<request body is not valid JSON>
+[ERROR] Tests run: 43, Failures: 5, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

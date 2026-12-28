@@ -55,7 +55,7 @@ The sheet did not say what applies while a ticket has no priority. Berzan passed
 | --- | --- | --- |
 | Escalate unanswered HIGH and MEDIUM tickets | CR-02 | This release |
 | Lock the priority of closed tickets | CR-03 | This release |
-| Only requester accounts create tickets | CR-04 | Deferred, because the client chose two other changes |
+| Only requester accounts create tickets | CR-04 | After the two changes that the client chose; for the current status see the [change log](../change-log.md) |
 | A reopened ticket may exceed the limit of 5 | CR-05 | This release (clarification and test, the code already works this way) |
 | Show late assignments afterwards | – | Deferred |
 

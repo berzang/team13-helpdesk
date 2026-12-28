@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Version | 1.2 |
+| Version | 1.3 |
 | Date | 2026-12-28 |
 | Status | Open questions answered in session 02; some details still *Proposed* |
 | Sources | [Interview 01](elicitation/interview-01.md) (INT-01), [Session 02](elicitation/interview-02.md) (INT-02), [Document analysis 01](elicitation/document-analysis-01.md) (DA), [Simulated client profile](elicitation/simulated-client-profile.md) (RC), project proposal (PROP) |
@@ -36,7 +36,7 @@
 
 | ID | Statement | Type | Source | Rationale | Priority | Depends on | Status | Ver. | Verification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SR-01 | The system shall create a ticket only when title (1–100 characters after trimming), description (1–2000 characters), category and location (1–50 characters) are present and valid; otherwise it shall reject the request with a field error and create no ticket. | F | INT-02 Q3, INT-01 B3 | Complete, usable tickets | M | UR-01 | Approved | 1.0 | UT, IT |
+| SR-01 | Only a requester shall create a ticket. The system shall create it only when title (1–100 characters after trimming), description (1–2000 characters), category and location (1–50 characters) are present and valid; otherwise it shall reject the request with a field error and create no ticket. | F | INT-02 Q2 (CR-04), Q3, INT-01 B3 | Complete, usable tickets; the requester can confirm or reopen every ticket | M | UR-01 | Changed | 1.3 | UT, IT |
 | SR-02 | The category shall be one of HARDWARE, SOFTWARE, NETWORK or ACCOUNT. | F | INT-01 C1 | Fixed list keeps reporting simple | M | SR-01 | Approved | 1.0 | UT |
 | SR-03 | A newly created ticket shall have status NEW, no priority, no assigned technician, a reopen count of 0 and the creation time recorded. | F | INT-01 E1 | Defined initial state | M | SR-01 | Approved | 1.0 | UT |
 | SR-04 | Only a supervisor shall set or change a ticket's priority, which shall be LOW, MEDIUM or HIGH; a request from any other role shall be rejected and leave the ticket unchanged. The priority of a CLOSED ticket shall not be changed. | F | INT-01 C2, C3; INT-02 Q5 (CR-03) | Resolves the urgency conflict; a closed ticket is a record | M | SR-03 | Changed | 1.2 | UT, IT |
@@ -66,7 +66,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | SR-14 | The response deadline shall be the creation time plus 4 hours (HIGH), 24 hours (MEDIUM) or 72 hours (LOW) in calendar hours; until a priority is set, the MEDIUM target shall apply. | F | INT-01 F1, F3; INT-02 Q6 | Agreed service level | S | SR-04 | Approved | 1.0 | UT |
 | SR-15 | A ticket shall be overdue when it is still NEW after its response deadline; a ticket checked exactly at the deadline shall not be overdue. | F | INT-01 F2, F4 | Defined boundary | S | SR-14 | Approved | 1.0 | UT |
-| SR-16 | The dashboard shall show the number of open tickets (not CLOSED), unassigned tickets (NEW), overdue tickets, escalated tickets, and open tickets per technician (ASSIGNED or IN_PROGRESS, as in SR-06). | F | INT-01 G1; INT-02 Q7 (CR-02) | Daily overview | S | SR-15, SR-19 | Changed | 1.2 | UT, IT, AT |
+| SR-16 | The dashboard shall show the number of open tickets (not CLOSED), unassigned tickets (NEW), overdue tickets, escalated tickets, and open tickets per technician (ASSIGNED or IN_PROGRESS, as in SR-06). It shall also list the ids of the escalated tickets, oldest first. | F | INT-01 G1; INT-02 Q7 (CR-02) | Daily overview | S | SR-15, SR-19 | Changed | 1.3 | UT, IT, AT |
 | SR-19 | A ticket shall be escalated when it is still NEW more than 4 hours (HIGH) or more than 48 hours (MEDIUM) after its creation; a LOW ticket shall never be escalated. Exactly at the limit a ticket shall not be escalated. Until a priority is set, the MEDIUM rule shall apply. Escalation shall not change the priority. | F | INT-02 Q7, Q11 (CR-02) | Urgent work must stand out from other late work | S | SR-14 | Approved | 1.2 | UT, IT |
 
 ### Users and access
@@ -119,6 +119,7 @@ Every other combination is rejected (SR-08).
 | --- | --- | --- | --- |
 | SR-01 | A requester is logged in | they submit a ticket with an empty title | the request is rejected with an error on `title` and no ticket is created |
 | SR-01 | A requester is logged in | they submit a ticket with a 100-character title and all other fields valid | a ticket with status NEW is created |
+| SR-01 | A technician or a supervisor is logged in | they submit a valid ticket | the request is rejected as not allowed and no ticket is created |
 | SR-02 | A requester is logged in | they submit a ticket with category PRINTER | the request is rejected with an error that lists the four allowed categories and no ticket is created |
 | SR-03 | A requester is logged in | they submit a valid ticket | the ticket has status NEW, no priority, no technician, reopen count 0 and the current time as creation time |
 | SR-04 | Ticket T1 is NEW | the requester tries to set priority HIGH | the request is rejected and T1 has no priority |
@@ -135,6 +136,7 @@ Every other combination is rejected (SR-08).
 | SR-12 | Ticket T1 is CLOSED | its requester tries to reopen it | the request is rejected and T1 stays CLOSED |
 | SR-16, SR-19 | HIGH ticket T1 is NEW and was created exactly 4 hours ago | the supervisor opens the dashboard | T1 is not counted as escalated; one second later it is |
 | SR-16, SR-19 | MEDIUM ticket T2 is NEW and was created 25 hours ago | the supervisor opens the dashboard | T2 is counted as overdue but not as escalated |
+| SR-16, SR-19 | T3 (no priority, 3 days old) and T1 (HIGH, 5 hours old) are escalated, T2 is not | the supervisor opens the dashboard | the list of escalated tickets is T3, T1 |
 | SR-17 | No user is logged in | a request to list tickets is sent | the request is rejected as unauthenticated |
 
 ---
@@ -159,11 +161,11 @@ State on 2026-12-28. API = `TicketApiIntegrationTest`.
 
 | Requirement | Tests |
 | --- | --- |
-| SR-01 | `TicketTest` (incl. exactly 100, 2000 and 50 characters), API `rejectsInvalidTicketWithBadRequest` |
+| SR-01 | `TicketTest` (incl. exactly 100, 2000 and 50 characters), `onlyRequesterCanCreateTicket`, API `rejectsInvalidTicketWithBadRequest`, `onlyRequesterAccountsCanCreateTickets` |
 | SR-02 | `TicketTest.rejectsMissingCategory`, API `rejectsUnknownCategoryWithClearMessage` |
 | SR-03 | `TicketTest.newTicketStartsAsNewWithoutPriorityOrTechnician`, API `requesterCreatesTicketThatIsStored` |
 | SR-04 | `TicketAssignmentTest` (priority tests), `TicketReopenCloseTest.priorityOfClosedTicketCannotBeChanged`, API `priorityOfClosedTicketReturnsConflict`, `requesterCannotSetPriority`, `rejectsUnknownPriorityWithClearMessage` |
-| SR-05 | `TicketAssignmentTest`, API `ticketGoesThroughWholeLifecycle` |
+| SR-05 | `TicketAssignmentTest`, API `ticketGoesThroughWholeLifecycle`, `rejectsAssignmentWithoutValidTechnicianIdWithClearMessage`, `assignmentByOtherRolesDoesNotRevealWhichUsersExist` |
 | SR-06 | `TicketAssignmentTest` (4 and 5 open tickets), API `rejectsSixthOpenTicketForTechnicianWithConflict`, `reopenedTicketReturnsToTechnicianWhoAlreadyHasFiveOpenTickets` |
 | SR-07 | `ParallelAssignmentTest.secondAssignmentIsRejectedWhileFirstOneIsNotCommitted` (same technician), `sameTicketIsAssignedOnlyOnce` (same ticket) |
 | SR-08 | `TicketAssignmentTest`, `TicketWorkflowTest`, `TicketReopenCloseTest` (wrong-status tests, incl. `cannotResolveNewTicket`) |
@@ -172,7 +174,7 @@ State on 2026-12-28. API = `TicketApiIntegrationTest`.
 | SR-12 | `TicketReopenCloseTest`, API `ticketGoesThroughWholeLifecycle` |
 | SR-13 | `TicketHistoryTest`, API `statusHistoryIsStoredInDatabase`, `historyListsStatusChangesInOrder` |
 | SR-14, SR-15 | `TicketDeadlineTest`, API `ticketShowsResponseDeadlineOfItsPriority`, `onlyUnansweredTicketAfterItsDeadlineIsOverdue` |
-| SR-16 | `DashboardSummaryTest`, API `dashboardShowsCountsToSupervisor`, `dashboardIsForbiddenForOtherRoles` |
+| SR-16 | `DashboardSummaryTest`, API `dashboardShowsCountsToSupervisor`, `dashboardListsEscalatedTicketsOldestFirst`, `dashboardIsForbiddenForOtherRoles` |
 | SR-19 | `TicketEscalationTest`, `DashboardSummaryTest.escalatedTicketsAreCountedSeparatelyFromOverdueTickets`, API `escalatedTicketIsShownInTicketAndOnDashboard` |
 | SR-17 | API `rejectsRequestWithoutLogin`, `LoginSessionTest` |
 | SR-18 | `TicketVisibilityTest`, API `requesterCannotOpenTicketOfAnotherRequester`, `actionOnTicketOfAnotherRequesterReturnsNotFound`, `historyOfAnotherRequesterReturnsNotFound`, `requesterListContainsOnlyOwnTickets`, `technicianAndSupervisorSeeTicketsOfAllRequesters` |

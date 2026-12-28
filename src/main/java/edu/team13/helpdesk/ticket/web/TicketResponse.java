@@ -23,7 +23,8 @@ public record TicketResponse(
         Instant resolvedAt,
         int reopenCount,
         Instant responseDeadline,
-        boolean overdue) {
+        boolean overdue,
+        boolean escalated) {
 
     public static TicketResponse from(Ticket ticket, Instant now) {
         return new TicketResponse(
@@ -42,6 +43,7 @@ public record TicketResponse(
                 ticket.getResolvedAt().orElse(null),
                 ticket.getReopenCount(),
                 ticket.getResponseDeadline(),
-                ticket.isOverdue(now));
+                ticket.isOverdue(now),
+                ticket.isEscalated(now));
     }
 }

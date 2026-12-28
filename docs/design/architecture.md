@@ -18,7 +18,7 @@ Source: [architecture.mmd](diagrams/architecture.mmd)
 
 | Part | Responsibility | Interface it offers | Depends on |
 | --- | --- | --- | --- |
-| `ticket/domain` | All business rules: validation, permissions, state transitions, limits, history, deadline, visibility, dashboard counts | Public methods of `Ticket` (`create`, `setPriority`, `assign`, `start`, `resolve`, `reopen`, `close`, `isOverdue`, `isVisibleTo`), `DashboardSummary.of` | `user/domain`; no Spring, only JPA annotations |
+| `ticket/domain` | All business rules: validation, permissions, state transitions, limits, history, deadline, escalation, visibility, dashboard counts | Public methods of `Ticket` (`create`, `setPriority`, `assign`, `start`, `resolve`, `reopen`, `close`, `isOverdue`, `isEscalated`, `isVisibleTo`), `DashboardSummary.of` | `user/domain`; no Spring, only JPA annotations |
 | `user/domain` | Who is acting | `Actor(id, role)`, `Role` | – |
 | `ticket/application` | One use case per method: load, call the rule, save, inside one transaction; supplies the current time and the technician's workload; hides tickets the user may not see; locks the technician during an assignment | `TicketService` | domain, persistence, `Clock` |
 | `ticket/persistence`, `user/persistence` | Store and query tickets and users | `TicketRepository`, `UserAccountRepository` | domain, Spring Data JPA |
@@ -57,4 +57,4 @@ Error mapping: invalid input 400 · not logged in 401 · not allowed 403 · not 
 | --- | --- | --- |
 | 0.1 | 2026-12-22 | First description after the REST API |
 | 0.2 | 2026-12-27 | AD-03 (session after login) and AD-04 (lock on the technician) changed after measurement and defect D-02; AD-07, AD-08 and the dashboard added |
-| 0.3 | 2026-12-28 | PostgreSQL and the test deployment with Docker Compose added (AD-05, section 5) |
+| 0.3 | 2026-12-28 | PostgreSQL and the test deployment with Docker Compose added (AD-05, section 5); escalation added to the domain rules (CR-02) |

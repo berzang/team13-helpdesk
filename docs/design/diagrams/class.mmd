@@ -29,6 +29,7 @@ classDiagram
         +close(Actor, Instant)
         +getResponseDeadline() Instant
         +isOverdue(Instant now) boolean
+        +isEscalated(Instant now) boolean
         +isVisibleTo(Actor) boolean
         +getHistory() List~StatusChange~
     }
@@ -47,6 +48,7 @@ classDiagram
         long open
         long unassigned
         long overdue
+        long escalated
         Map~Long,Long~ openPerTechnician
         +of(List~Ticket~, Instant)$ DashboardSummary
     }
@@ -80,6 +82,7 @@ classDiagram
         MEDIUM
         HIGH
         -Duration responseTime
+        -Duration escalationTime
     }
     class Category {
         <<enumeration>>

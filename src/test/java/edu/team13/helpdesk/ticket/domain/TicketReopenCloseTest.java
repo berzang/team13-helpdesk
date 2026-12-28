@@ -150,6 +150,26 @@ class TicketReopenCloseTest {
         assertThat(ticket.getStatus()).isEqualTo(TicketStatus.CLOSED);
     }
 
+    @Test
+    void priorityOfClosedTicketCannotBeChanged() {
+        Ticket ticket = resolvedTicket();
+        ticket.close(requester, RESOLVED);
+
+        assertThatThrownBy(() -> ticket.setPriority(supervisor, Priority.HIGH))
+                .isInstanceOf(TicketRuleException.class)
+                .hasMessageContaining("CLOSED");
+        assertThat(ticket.getPriority()).contains(Priority.MEDIUM);
+    }
+
+    @Test
+    void priorityOfResolvedTicketCanStillBeChanged() {
+        Ticket ticket = resolvedTicket();
+
+        ticket.setPriority(supervisor, Priority.HIGH);
+
+        assertThat(ticket.getPriority()).contains(Priority.HIGH);
+    }
+
     private Ticket assignedTicket() {
         Ticket ticket = Ticket.create(requester, "Projector broken", "Projector in B204 does not turn on",
                 Category.HARDWARE, "B204", CREATED);

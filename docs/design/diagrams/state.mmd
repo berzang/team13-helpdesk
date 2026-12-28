@@ -8,7 +8,13 @@ stateDiagram-v2
     RESOLVED --> CLOSED : close [own requester or supervisor]<br/>(SR-12)
     CLOSED --> [*]
 
+    note right of CLOSED
+        Final state: no status change (SR-12)
+        and no new priority (SR-04).
+    end note
+
     note right of NEW
         setPriority [supervisor] never changes the state (SR-04).
         Overdue if still NEW after the deadline (SR-15).
+        Escalated if still NEW after 4 h (HIGH) or 48 h (MEDIUM) (SR-19).
     end note

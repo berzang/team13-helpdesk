@@ -3,6 +3,7 @@ package edu.team13.helpdesk.ticket.web;
 import com.jayway.jsonpath.JsonPath;
 import edu.team13.helpdesk.ticket.domain.Category;
 import edu.team13.helpdesk.ticket.domain.StatusChange;
+import edu.team13.helpdesk.ticket.domain.Priority;
 import edu.team13.helpdesk.ticket.domain.Ticket;
 import edu.team13.helpdesk.ticket.domain.TicketStatus;
 import edu.team13.helpdesk.ticket.persistence.TicketRepository;
@@ -159,6 +160,19 @@ class TicketApiIntegrationTest {
     }
 
     @Test
+    void priorityOfClosedTicketReturnsConflict() throws Exception {
+        Ticket ticket = resolvedTicket();
+        ticket.close(actor(STUDENT, Role.REQUESTER), Instant.now());
+        long id = tickets.save(ticket).getId();
+
+        setPriority(id, SUPERVISOR)
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value("cannot change the priority of a ticket in status CLOSED"));
+        mvc.perform(get("/api/tickets/" + id).with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(jsonPath("$.priority").value("LOW"));
+    }
+
+    @Test
     void unknownTicketReturnsNotFound() throws Exception {
         mvc.perform(get("/api/tickets/999999").with(httpBasic(STUDENT, PASSWORD)))
                 .andExpect(status().isNotFound());
@@ -231,6 +245,23 @@ class TicketApiIntegrationTest {
                 .andExpect(jsonPath("$.detail").value("technician already has 5 open tickets"));
         mvc.perform(get("/api/tickets/" + sixth).with(httpBasic(SUPERVISOR, PASSWORD)))
                 .andExpect(jsonPath("$.status").value("NEW"));
+    }
+
+    @Test
+    void reopenedTicketReturnsToTechnicianWhoAlreadyHasFiveOpenTickets() throws Exception {
+        long resolved = tickets.save(resolvedTicket()).getId();
+        for (int i = 0; i < 5; i++) {
+            long id = createTicket("Ticket " + i);
+            setPriority(id, SUPERVISOR).andExpect(status().isOk());
+            assign(id).andExpect(status().isOk());
+        }
+
+        mvc.perform(post("/api/tickets/" + resolved + "/reopen").with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ASSIGNED"))
+                .andExpect(jsonPath("$.technicianId").value(userId(TECHNICIAN)));
+        mvc.perform(get("/api/dashboard").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(jsonPath("$.openPerTechnician['" + userId(TECHNICIAN) + "']").value(6));
     }
 
     @Test
@@ -341,6 +372,24 @@ class TicketApiIntegrationTest {
                 .andExpect(jsonPath("$.openPerTechnician['" + userId(TECHNICIAN) + "']").value(1));
     }
 
+    @Test
+    void escalatedTicketIsShownInTicketAndOnDashboard() throws Exception {
+        long urgent = storeTicket("Projector broken", Instant.now().minus(Duration.ofHours(5)));
+        setPriority(urgent, SUPERVISOR).andExpect(jsonPath("$.escalated").value(true));
+        long late = storeTicket("Printer jam", Instant.now().minus(Duration.ofHours(25)));
+
+        mvc.perform(get("/api/tickets/" + late).with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(jsonPath("$.overdue").value(true))
+                .andExpect(jsonPath("$.escalated").value(false));
+        mvc.perform(get("/api/dashboard").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(jsonPath("$.overdue").value(2))
+                .andExpect(jsonPath("$.escalated").value(1));
+
+        assign(urgent).andExpect(jsonPath("$.escalated").value(false));
+        mvc.perform(get("/api/dashboard").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(jsonPath("$.escalated").value(0));
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {STUDENT, TECHNICIAN})
     void dashboardIsForbiddenForOtherRoles(String user) throws Exception {
@@ -405,6 +454,23 @@ class TicketApiIntegrationTest {
         Actor requester = new Actor(userId(STUDENT), Role.REQUESTER);
         return tickets.save(Ticket.create(requester, title, "Does not turn on", Category.HARDWARE, "B204", createdAt))
                 .getId();
+    }
+
+    private Ticket resolvedTicket() {
+        Instant now = Instant.now();
+        Actor supervisor = actor(SUPERVISOR, Role.SUPERVISOR);
+        Actor technician = actor(TECHNICIAN, Role.TECHNICIAN);
+        Ticket ticket = Ticket.create(actor(STUDENT, Role.REQUESTER), "Projector broken", "Does not turn on",
+                Category.HARDWARE, "B204", now);
+        ticket.setPriority(supervisor, Priority.LOW);
+        ticket.assign(supervisor, technician, 0, now);
+        ticket.start(technician, now);
+        ticket.resolve(technician, "Lamp replaced", now);
+        return ticket;
+    }
+
+    private Actor actor(String email, Role role) {
+        return new Actor(userId(email), role);
     }
 
     private long createTicket(String title) throws Exception {

@@ -1,0 +1,10 @@
+Command: ./mvnw -B test -Dtest=TicketApiIntegrationTest
+Date: 2026-12-28T21:39:10+03:00
+Result: exit code 1
+
+[ERROR] Tests run: 53, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 24.24 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[ERROR]   TicketApiIntegrationTest.listIsFilteredByStatus:538 Response header 'X-Total-Count' expected:<1> but was:<2>
+[ERROR]   TicketApiIntegrationTest.rejectsUnknownStatusFilterWithClearMessage:556 Status expected:<400> but was:<200>
+[ERROR]   TicketApiIntegrationTest.technicianListsOnlyTicketsAssignedToThem:523 Response header 'X-Total-Count' expected:<1> but was:<2>
+[ERROR] Tests run: 53, Failures: 3, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

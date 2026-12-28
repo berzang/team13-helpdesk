@@ -511,6 +511,53 @@ class TicketApiIntegrationTest {
                 .andExpect(jsonPath("$.detail").value("page must be at least 0 and size must be between 1 and 100"));
     }
 
+    @Test
+    void technicianListsOnlyTicketsAssignedToThem() throws Exception {
+        long mine = createTicket("Projector broken");
+        setPriority(mine, SUPERVISOR).andExpect(status().isOk());
+        assign(mine).andExpect(status().isOk());
+        createTicket("Printer jam");
+
+        mvc.perform(get("/api/tickets?mine=true").with(httpBasic(TECHNICIAN, PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(header().string("X-Total-Count", "1"))
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(mine));
+        mvc.perform(get("/api/tickets?mine=true").with(httpBasic("tech2@helpdesk.test", PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "0"));
+    }
+
+    @Test
+    void listIsFilteredByStatus() throws Exception {
+        long assigned = createTicket("Projector broken");
+        setPriority(assigned, SUPERVISOR).andExpect(status().isOk());
+        assign(assigned).andExpect(status().isOk());
+        long waiting = createTicket("Printer jam");
+
+        mvc.perform(get("/api/tickets?status=NEW").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "1"))
+                .andExpect(jsonPath("$[0].id").value(waiting));
+        mvc.perform(get("/api/tickets?status=ASSIGNED").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "1"))
+                .andExpect(jsonPath("$[0].id").value(assigned));
+    }
+
+    @Test
+    void statusFilterNeverShowsTicketsOfOtherRequesters() throws Exception {
+        createTicket(OTHER_REQUESTER, "Printer jam");
+
+        mvc.perform(get("/api/tickets?status=NEW").with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "0"));
+    }
+
+    @Test
+    void rejectsUnknownStatusFilterWithClearMessage() throws Exception {
+        mvc.perform(get("/api/tickets?status=LOST").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value(
+                        "status must be one of: NEW, ASSIGNED, IN_PROGRESS, RESOLVED, CLOSED"));
+    }
+
     private List<Long> listedIds(String user) throws Exception {
         String body = mvc.perform(get("/api/tickets").with(httpBasic(user, PASSWORD)))
                 .andExpect(status().isOk())

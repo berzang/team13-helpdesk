@@ -80,6 +80,12 @@ public class TicketController {
         return response(service.assign(id, user.actor(), body.technicianId()));
     }
 
+    @PostMapping("/{id}/reassign")
+    public TicketResponse reassign(@AuthenticationPrincipal HelpdeskUser user, @PathVariable long id,
+                                   @RequestBody TicketRequests.Assign body) {
+        return response(service.reassign(id, user.actor(), body.technicianId()));
+    }
+
     @PostMapping("/{id}/start")
     public TicketResponse start(@AuthenticationPrincipal HelpdeskUser user, @PathVariable long id) {
         return response(service.start(id, user.actor()));

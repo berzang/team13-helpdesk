@@ -115,16 +115,17 @@ public class TicketService {
 
     public Ticket assign(long id, Actor actor, Long technicianUserId) {
         Ticket ticket = findVisible(id, actor);
-        if (actor.role() != Role.SUPERVISOR) {
-            throw new NotAllowedException("only SUPERVISOR can assign tickets");
-        }
-        if (technicianUserId == null) {
-            throw new IllegalArgumentException("technicianId is required");
-        }
-        Actor technician = users.findWithLockById(technicianUserId)
-                .orElseThrow(() -> new NotFoundException("user " + technicianUserId + " not found"))
-                .toActor();
-        ticket.assign(actor, technician, (int) openTicketsOf(technicianUserId), now());
+        UserAccount technician = lockTechnician(actor, technicianUserId, "assign tickets");
+        ticket.assign(actor, technician.toActor(), (int) openTicketsOf(technicianUserId), now());
+        return ticket;
+    }
+
+    public Ticket reassign(long id, Actor actor, Long technicianUserId) {
+        Ticket ticket = findVisible(id, actor);
+        UserAccount technician = lockTechnician(actor, technicianUserId, "reassign tickets");
+        String previous = ticket.getTechnicianId().flatMap(users::findById).map(UserAccount::getName).orElse("nobody");
+        ticket.reassign(actor, technician.toActor(), (int) openTicketsOf(technicianUserId), now(),
+                "Reassigned from " + previous + " to " + technician.getName());
         return ticket;
     }
 
@@ -150,6 +151,17 @@ public class TicketService {
         Ticket ticket = findVisible(id, actor);
         ticket.close(actor, now());
         return ticket;
+    }
+
+    private UserAccount lockTechnician(Actor actor, Long technicianUserId, String action) {
+        if (actor.role() != Role.SUPERVISOR) {
+            throw new NotAllowedException("only SUPERVISOR can " + action);
+        }
+        if (technicianUserId == null) {
+            throw new IllegalArgumentException("technicianId is required");
+        }
+        return users.findWithLockById(technicianUserId)
+                .orElseThrow(() -> new NotFoundException("user " + technicianUserId + " not found"));
     }
 
     private long openTicketsOf(long technicianUserId) {

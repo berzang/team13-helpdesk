@@ -302,6 +302,12 @@ function waitingText(ticket) {
   return 'Nothing to do for you at the moment.';
 }
 
+function technicianSelect(technicians) {
+  return el('select', { name: 'technicianId' }, technicians.map(technician =>
+    el('option', { value: technician.id, disabled: technician.openTickets >= MAX_OPEN_TICKETS },
+      technician.name + ' (' + technician.openTickets + ' of ' + MAX_OPEN_TICKETS + ')')));
+}
+
 function ticketActions(ticket, technicians) {
   const path = '/api/tickets/' + ticket.id;
   const send = async (method, action, done, body) => {
@@ -324,10 +330,15 @@ function ticketActions(ticket, technicians) {
     actions.push(ticket.priority && !someoneIsFree
       ? el('p', { class: 'empty' }, 'Every technician has ' + MAX_OPEN_TICKETS + ' open tickets. The ticket must wait.')
       : ticket.priority ? form('Assign', body => send('POST', '/assign', 'The ticket was assigned.', { technicianId: Number(body.technicianId) }),
-        field('Technician', el('select', { name: 'technicianId' }, technicians.map(technician =>
-          el('option', { value: technician.id, disabled: technician.openTickets >= MAX_OPEN_TICKETS },
-            technician.name + ' (' + technician.openTickets + ' of ' + MAX_OPEN_TICKETS + ')')))))
+        field('Technician', technicianSelect(technicians)))
       : el('p', { class: 'empty' }, 'Save a priority first. Then you can assign the ticket.'));
+  }
+  if (me.role === 'SUPERVISOR' && (ticket.status === 'ASSIGNED' || ticket.status === 'IN_PROGRESS')) {
+    const others = technicians.filter(technician => technician.id !== ticket.technicianId);
+    actions.push(others.some(technician => technician.openTickets < MAX_OPEN_TICKETS)
+      ? form('Give to this technician', body => send('POST', '/reassign', 'The ticket was given to another technician.', { technicianId: Number(body.technicianId) }),
+        field('Another technician', technicianSelect(others), 'For example when a technician is ill'))
+      : el('p', { class: 'empty' }, 'No other technician is free, so the ticket cannot be given to someone else.'));
   }
   if (me.role === 'TECHNICIAN' && ticket.technicianId === me.id && ticket.status === 'ASSIGNED') {
     actions.push(form('Start work', () => send('POST', '/start', 'You started to work on this ticket.')));

@@ -3,6 +3,7 @@ package edu.team13.helpdesk.ticket.web;
 import com.jayway.jsonpath.JsonPath;
 import edu.team13.helpdesk.ticket.domain.Category;
 import edu.team13.helpdesk.ticket.domain.StatusChange;
+import edu.team13.helpdesk.ticket.domain.Priority;
 import edu.team13.helpdesk.ticket.domain.Ticket;
 import edu.team13.helpdesk.ticket.domain.TicketStatus;
 import edu.team13.helpdesk.ticket.persistence.TicketRepository;
@@ -156,6 +157,19 @@ class TicketApiIntegrationTest {
         long id = createTicket("Projector broken");
 
         setPriority(id, STUDENT).andExpect(status().isForbidden());
+    }
+
+    @Test
+    void priorityOfClosedTicketReturnsConflict() throws Exception {
+        Ticket ticket = resolvedTicket();
+        ticket.close(actor(STUDENT, Role.REQUESTER), Instant.now());
+        long id = tickets.save(ticket).getId();
+
+        setPriority(id, SUPERVISOR)
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value("cannot change the priority of a ticket in status CLOSED"));
+        mvc.perform(get("/api/tickets/" + id).with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(jsonPath("$.priority").value("LOW"));
     }
 
     @Test
@@ -405,6 +419,23 @@ class TicketApiIntegrationTest {
         Actor requester = new Actor(userId(STUDENT), Role.REQUESTER);
         return tickets.save(Ticket.create(requester, title, "Does not turn on", Category.HARDWARE, "B204", createdAt))
                 .getId();
+    }
+
+    private Ticket resolvedTicket() {
+        Instant now = Instant.now();
+        Actor supervisor = actor(SUPERVISOR, Role.SUPERVISOR);
+        Actor technician = actor(TECHNICIAN, Role.TECHNICIAN);
+        Ticket ticket = Ticket.create(actor(STUDENT, Role.REQUESTER), "Projector broken", "Does not turn on",
+                Category.HARDWARE, "B204", now);
+        ticket.setPriority(supervisor, Priority.LOW);
+        ticket.assign(supervisor, technician, 0, now);
+        ticket.start(technician, now);
+        ticket.resolve(technician, "Lamp replaced", now);
+        return ticket;
+    }
+
+    private Actor actor(String email, Role role) {
+        return new Actor(userId(email), role);
     }
 
     private long createTicket(String title) throws Exception {

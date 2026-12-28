@@ -126,12 +126,12 @@ public class TicketService {
         return ticket;
     }
 
-    public Ticket reassign(long id, Actor actor, Long technicianUserId) {
+    public Ticket reassign(long id, Actor actor, Long technicianUserId, String reason) {
         Ticket ticket = findVisible(id, actor);
         UserAccount technician = lockTechnician(actor, technicianUserId, "reassign tickets");
         String previous = ticket.getTechnicianId().flatMap(users::findById).map(UserAccount::getName).orElse("nobody");
         ticket.reassign(actor, technician.toActor(), (int) openTicketsOf(technicianUserId), now(),
-                "Reassigned from " + previous + " to " + technician.getName());
+                "Reassigned from " + previous + " to " + technician.getName(), reason);
         return ticket;
     }
 

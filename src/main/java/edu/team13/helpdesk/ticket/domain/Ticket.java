@@ -119,7 +119,8 @@ public class Ticket {
         changeStatus(TicketStatus.ASSIGNED, actor, now, null);
     }
 
-    public void reassign(Actor actor, Actor technician, int technicianOpenTickets, Instant now, String note) {
+    public void reassign(Actor actor, Actor technician, int technicianOpenTickets, Instant now, String handover,
+                         String reason) {
         requireRole(actor, Role.SUPERVISOR, "reassign tickets");
         if (status != TicketStatus.ASSIGNED && status != TicketStatus.IN_PROGRESS) {
             throw new TicketRuleException("cannot reassign a ticket in status " + status);
@@ -128,6 +129,7 @@ public class Ticket {
             throw new TicketRuleException("the ticket is already assigned to this technician");
         }
         requireFreeTechnician(technician, technicianOpenTickets);
+        String note = handover + ". Reason: " + requiredText("reason", reason, 200);
         this.technicianId = technician.id();
         changeStatus(TicketStatus.ASSIGNED, actor, now, note);
     }

@@ -88,6 +88,8 @@ button:hover { background: var(--accent-dark); }
 button:disabled { opacity: 0.55; cursor: default; }
 button.plain { background: #fff; color: var(--accent); }
 button.plain:hover { background: #eaf1f8; }
+button.link { padding: 0; border: 0; background: none; color: var(--accent); font-weight: 400; text-decoration: underline; }
+button.link:hover { background: none; color: var(--accent-dark); }
 
 :focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
 

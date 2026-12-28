@@ -6,6 +6,7 @@ const MAX_REOPENS = 2;
 const STATUSES = { NEW: 'New', ASSIGNED: 'Assigned', IN_PROGRESS: 'In progress', RESOLVED: 'Resolved', CLOSED: 'Closed' };
 const CATEGORIES = { HARDWARE: 'Hardware', SOFTWARE: 'Software', NETWORK: 'Network', ACCOUNT: 'Account' };
 const PRIORITIES = { LOW: 'Low', MEDIUM: 'Medium', HIGH: 'High' };
+const ACTIVE = { ACTIVE: 'Active (assigned or in progress)' };
 const ROLES = { REQUESTER: 'Requester', TECHNICIAN: 'Technician', SUPERVISOR: 'Supervisor' };
 
 const view = document.getElementById('view');
@@ -13,7 +14,9 @@ const message = document.getElementById('message');
 const userArea = document.getElementById('user');
 
 let me = null;
-let list = { page: 0, status: '', mine: true };
+const START_LIST = { page: 0, status: '', mine: true, technicianId: '' };
+
+let list = { ...START_LIST };
 let drawing = 0;
 let drafts = { owner: null, forms: {} };
 
@@ -140,7 +143,7 @@ function drawLogin() {
       } catch (error) {
         throw error.status === 401 ? new ApiError(401, 'The email or password is wrong.') : error;
       }
-      list = { page: 0, status: '', mine: true };
+      list = { ...START_LIST };
       if (drafts.owner !== me.id) drafts = { owner: me.id, forms: {} };
       show('');
       await draw();
@@ -184,7 +187,8 @@ async function homePage() {
     return [el('div', { class: 'columns' }, reportPanel(), await listPanel('My tickets'))];
   }
   if (me.role === 'SUPERVISOR') {
-    return [...await dashboard(), await listPanel('Tickets')];
+    const { data: technicians } = await api('/api/technicians');
+    return [...await dashboard(technicians), await listPanel('Tickets', technicians)];
   }
   return [await listPanel(list.mine ? 'My tickets' : 'All tickets')];
 }
@@ -208,9 +212,11 @@ function reportPanel() {
       field('Location', el('input', { name: 'location', maxlength: 50, required: true }), 'Building or room'))));
 }
 
-async function listPanel(title) {
+async function listPanel(title, technicians = []) {
   const query = new URLSearchParams({ page: list.page, size: PAGE_SIZE });
-  if (list.status) query.set('status', list.status);
+  if (list.status === 'ACTIVE') query.set('active', 'true');
+  else if (list.status) query.set('status', list.status);
+  if (list.technicianId) query.set('technicianId', list.technicianId);
   if (me.role === 'TECHNICIAN' && list.mine) query.set('mine', 'true');
   const { data: tickets, total } = await api('/api/tickets?' + query);
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -226,7 +232,10 @@ async function listPanel(title) {
       el('div', { class: 'row' },
         me.role === 'TECHNICIAN' && field('Show', select('mine', { true: 'Assigned to me', false: 'All tickets' },
           String(list.mine), { onchange: event => change({ mine: event.target.value === 'true' }) })),
-        field('Status', select('status', { '': 'All', ...STATUSES }, list.status,
+        technicians.length > 0 && field('Technician', el('select', { name: 'technician', onchange: event => change({ technicianId: event.target.value }) },
+          el('option', { value: '' }, 'All'),
+          technicians.map(technician => el('option', { value: technician.id, selected: String(technician.id) === list.technicianId }, technician.name)))),
+        field('Status', select('status', { '': 'All', ...ACTIVE, ...STATUSES }, list.status,
           { onchange: event => change({ status: event.target.value }) })))),
     tickets.length ? el('div', { class: 'scroll' }, el('table', {},
       el('thead', {}, el('tr', {}, ['No.', 'Problem', 'Status', 'Priority', showTechnician && 'Technician', 'Location', 'Reported'].filter(Boolean).map(text => el('th', { scope: 'col' }, text)))),
@@ -245,8 +254,12 @@ async function listPanel(title) {
       el('button', { type: 'button', class: 'plain', disabled: list.page + 1 >= pages, onclick: () => change({ page: list.page + 1 }) }, 'Older')));
 }
 
-async function dashboard() {
-  const [{ data: summary }, { data: technicians }] = await Promise.all([api('/api/dashboard'), api('/api/technicians')]);
+async function dashboard(technicians) {
+  const { data: summary } = await api('/api/dashboard');
+  const showWork = technician => {
+    list = { ...START_LIST, status: 'ACTIVE', technicianId: String(technician.id) };
+    draw();
+  };
   const number = (text, value, alarm) =>
     el('div', { class: alarm && value > 0 ? 'number alarm' : 'number' }, el('strong', {}, String(value)), text);
   return [
@@ -263,7 +276,8 @@ async function dashboard() {
       el('h2', {}, 'Technicians'),
       el('dl', {}, technicians.map(technician => [
         el('dt', {}, technician.name),
-        el('dd', {}, technician.openTickets + ' of ' + MAX_OPEN_TICKETS + ' open tickets')])))
+        el('dd', {}, technician.openTickets + ' of ' + MAX_OPEN_TICKETS + ' open tickets ',
+          technician.openTickets > 0 && el('button', { type: 'button', class: 'link', onclick: () => showWork(technician) }, 'Show tickets'))])))
   ].filter(Boolean);
 }
 
@@ -353,8 +367,9 @@ function ticketActions(ticket, technicians) {
   if (me.role === 'SUPERVISOR' && (ticket.status === 'ASSIGNED' || ticket.status === 'IN_PROGRESS')) {
     const others = technicians.filter(technician => technician.id !== ticket.technicianId);
     actions.push(others.some(technician => technician.openTickets < MAX_OPEN_TICKETS)
-      ? form('Give to this technician', body => send('POST', '/reassign', 'The ticket was given to another technician.', { technicianId: Number(body.technicianId) }),
-        field('Another technician', technicianSelect(others), 'For example when a technician is ill'))
+      ? form('Give to this technician', body => send('POST', '/reassign', 'The ticket was given to another technician.', { technicianId: Number(body.technicianId), reason: body.reason }),
+        field('Another technician', technicianSelect(others)),
+        field('Reason', el('input', { name: 'reason', maxlength: 200, required: true }), 'For example: ill, lamp is ordered'))
       : el('p', { class: 'empty' }, 'No other technician is free, so the ticket cannot be given to someone else.'));
   }
   if (me.role === 'TECHNICIAN' && ticket.technicianId === me.id && ticket.status === 'ASSIGNED') {

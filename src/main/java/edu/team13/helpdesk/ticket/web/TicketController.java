@@ -86,8 +86,8 @@ public class TicketController {
 
     @PostMapping("/{id}/reassign")
     public TicketResponse reassign(@AuthenticationPrincipal HelpdeskUser user, @PathVariable long id,
-                                   @RequestBody TicketRequests.Assign body) {
-        return response(service.reassign(id, user.actor(), body.technicianId()));
+                                   @RequestBody TicketRequests.Reassign body) {
+        return response(service.reassign(id, user.actor(), body.technicianId(), body.reason()));
     }
 
     @PostMapping("/{id}/start")

@@ -17,6 +17,9 @@ public final class TicketRequests {
     public record Assign(Long technicianId) {
     }
 
+    public record Reassign(Long technicianId, String reason) {
+    }
+
     public record Resolve(String note) {
     }
 }

@@ -100,6 +100,9 @@ public class Ticket {
         if (newPriority == null) {
             throw new IllegalArgumentException("priority is required");
         }
+        if (status == TicketStatus.CLOSED) {
+            throw new TicketRuleException("cannot change the priority of a ticket in status " + status);
+        }
         this.priority = newPriority;
     }
 

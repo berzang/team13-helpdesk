@@ -1,0 +1,18 @@
+Command: ./mvnw -B test -Dtest=WebInterfaceTest
+Date: 2026-12-28T21:40:41+03:00
+Result: exit code 1
+
+[ERROR] Tests run: 12, Failures: 11, Errors: 0, Skipped: 0, Time elapsed: 12.39 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.WebInterfaceTest
+[ERROR]   WebInterfaceTest.logoutEndsTheSession:83 Status expected:<204> but was:<404>
+[ERROR]   WebInterfaceTest.meShowsNameAndRoleWithoutPassword:71 Status expected:<200> but was:<404>
+[ERROR]   WebInterfaceTest.meShowsNameAndRoleWithoutPassword:71 Status expected:<200> but was:<404>
+[ERROR]   WebInterfaceTest.meShowsNameAndRoleWithoutPassword:71 Status expected:<200> but was:<404>
+[ERROR]   WebInterfaceTest.onlySupervisorSeesTechnicians:112 Status expected:<403> but was:<404>
+[ERROR]   WebInterfaceTest.onlySupervisorSeesTechnicians:112 Status expected:<403> but was:<404>
+[ERROR]   WebInterfaceTest.pageIsPublicAndAllowsOnlyOwnScripts:47 Status expected:<200> but was:<401>
+[ERROR]   WebInterfaceTest.pageIsPublicAndAllowsOnlyOwnScripts:47 Status expected:<200> but was:<401>
+[ERROR]   WebInterfaceTest.pageIsPublicAndAllowsOnlyOwnScripts:47 Status expected:<200> but was:<401>
+[ERROR]   WebInterfaceTest.startAddressShowsThePage:53 Status expected:<200> but was:<401>
+[ERROR]   WebInterfaceTest.supervisorSeesTechniciansWithTheirOpenTickets:100 Status expected:<200> but was:<404>
+[ERROR] Tests run: 12, Failures: 11, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

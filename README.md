@@ -1,0 +1,108 @@
+# IT Help Desk
+
+Team 13 – Software Engineering semester project 2026.
+
+Students and staff report IT problems as tickets. A supervisor sets the priority and assigns each ticket to a technician. The technician resolves it, and the requester closes or reopens it. The product is a REST API with a database.
+
+## Quick start with Docker
+
+You need Git, access to this private repository and Docker with Compose (for example Docker Desktop). Java is not needed.
+
+```bash
+git clone https://github.com/berzang/team13-helpdesk.git
+cd team13-helpdesk
+cp .env.example .env
+docker compose up --detach --build
+```
+
+The first start takes a few minutes because the images are downloaded. Then open <http://localhost:8080/actuator/health>. The system is ready when it shows `"status":"UP"`.
+
+Check the installation (on Windows use Git Bash):
+
+```bash
+./scripts/smoke-test.sh
+```
+
+With another port or demo password: `DEMO_PASSWORD=secret ./scripts/smoke-test.sh http://localhost:8090`.
+
+| Task | Command |
+| --- | --- |
+| Show logs | `docker compose logs app` |
+| Stop, keep the data | `docker compose down` |
+| Stop and delete all data | `docker compose down --volumes` |
+
+### Settings
+
+The file `.env` contains the settings. It is not committed.
+
+| Name | Meaning | Example |
+| --- | --- | --- |
+| `DB_PASSWORD` | Password of the database, set it before the first start | `change-me` |
+| `DEMO_PASSWORD` | Password of the demo users, used when the database is empty | `demo1234` |
+| `APP_PORT` | Port on your computer | `8080` |
+| `APP_VERSION` | Version shown at `/actuator/info` | `dev` |
+
+### Common problems
+
+| Problem | Solution |
+| --- | --- |
+| `copy .env.example to .env first` | Run `cp .env.example .env` |
+| `port is already allocated` | Set another `APP_PORT` in `.env` and start again |
+| `password authentication failed` in the logs | `DB_PASSWORD` was changed after the first start. Use the old one, or delete the data with `docker compose down --volumes` |
+
+## First steps
+
+All data is synthetic. The password of the demo users is `demo1234`.
+
+| User | Role |
+| --- | --- |
+| `student@helpdesk.test`, `staff@helpdesk.test` | Requester |
+| `supervisor@helpdesk.test` | Supervisor |
+| `tech1@helpdesk.test`, `tech2@helpdesk.test` | Technician |
+
+Report a problem as a student:
+
+```bash
+curl -u student@helpdesk.test:demo1234 -H "Content-Type: application/json" \
+  -d '{"title": "Projector broken", "description": "Does not turn on", "category": "HARDWARE", "location": "B204"}' \
+  http://localhost:8080/api/tickets
+```
+
+Set the priority as a supervisor. Replace `1` with the `id` from the answer:
+
+```bash
+curl -u supervisor@helpdesk.test:demo1234 -X PUT -H "Content-Type: application/json" \
+  -d '{"priority": "HIGH"}' http://localhost:8080/api/tickets/1/priority
+```
+
+Show the dashboard:
+
+```bash
+curl -u supervisor@helpdesk.test:demo1234 http://localhost:8080/api/dashboard
+```
+
+All endpoints are listed in the [SRS](docs/requirements/srs.md#51-rest-api).
+
+## Development
+
+You need Java 21. The application then uses a database in memory, so all data is lost when it stops.
+
+```bash
+./mvnw spring-boot:run
+```
+
+```bash
+./mvnw verify
+```
+
+`verify` runs all tests and writes the coverage report to `target/site/jacoco/index.html`. On Windows use `mvnw.cmd`.
+
+## Documentation
+
+| Topic | Document |
+| --- | --- |
+| Requirements | [SRS](docs/requirements/srs.md), [requirements register](docs/requirements/requirements.md) |
+| Design | [UML models](docs/design/uml.md), [architecture](docs/design/architecture.md) |
+| Tests | [TDD cycles](docs/tdd/README.md) |
+| Defects | [defect log](docs/defects/defect-log.md) |
+| AI use | [AI usage log](docs/process/ai-usage-log.md) |

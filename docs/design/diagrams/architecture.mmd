@@ -10,7 +10,7 @@ flowchart TB
         Per[ticket/persistence + user/persistence: Spring Data repositories]
         Health["Actuator: GET /actuator/health, public"]
     end
-    DB[(H2 in memory now, PostgreSQL planned)]
+    DB[(PostgreSQL in Docker, H2 in memory for development)]
 
     Client -->|HTTP + JSON| Sec --> Web --> App1 --> Dom
     App1 --> Per --> DB

@@ -171,5 +171,5 @@ State on 2026-12-27. API = `TicketApiIntegrationTest`.
 | SR-17 | API `rejectsRequestWithoutLogin`, `LoginSessionTest` |
 | SR-18 | `TicketVisibilityTest`, API `requesterCannotOpenTicketOfAnotherRequester`, `actionOnTicketOfAnotherRequesterReturnsNotFound`, `historyOfAnotherRequesterReturnsNotFound`, `requesterListContainsOnlyOwnTickets`, `technicianAndSupervisorSeeTicketsOfAllRequesters` |
 | NFR-01 | API `listReturnsTwentyNewestTicketsByDefault`, `listReturnsRequestedPage`, `sessionOfFirstRequestReplacesPasswordCheck`; official load measurement open |
-| NFR-03 | API `healthCheckIsPublic` (endpoint only; deployment check open) |
+| NFR-03 | API `healthCheckIsPublic`, `scripts/smoke-test.sh` in CI |
 | NFR-02, NFR-04 | No check yet |

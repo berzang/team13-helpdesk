@@ -84,6 +84,7 @@ public class Ticket {
 
     public static Ticket create(Actor requester, String title, String description, Category category,
                                 String location, Instant now) {
+        requireRole(requester, Role.REQUESTER, "create tickets");
         if (category == null) {
             throw new IllegalArgumentException("category is required");
         }

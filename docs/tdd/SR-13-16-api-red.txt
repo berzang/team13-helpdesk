@@ -1,0 +1,46 @@
+Command: ./mvnw -B test
+Date: 2026-12-27T19:05:35+03:00
+Result: exit code 1
+
+[ERROR] Tests run: 28, Failures: 7, Errors: 0, Skipped: 0, Time elapsed: 30.93 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.onlyUnansweredTicketAfterItsDeadlineIsOverdue -- Time elapsed: 0.203 s <<< FAILURE!
+java.lang.AssertionError: No value at JSON path "$.overdue"
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.ticketShowsResponseDeadlineOfItsPriority -- Time elapsed: 0.120 s <<< FAILURE!
+java.lang.AssertionError: No value at JSON path "$.responseDeadline"
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.historyOfAnotherRequesterReturnsNotFound -- Time elapsed: 0.222 s <<< FAILURE!
+java.lang.AssertionError: No value at JSON path "$.detail"
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.dashboardIsForbiddenForOtherRoles(String)[1] -- Time elapsed: 0.118 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.dashboardIsForbiddenForOtherRoles(String)[2] -- Time elapsed: 0.116 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.dashboardShowsCountsToSupervisor -- Time elapsed: 0.488 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.historyListsStatusChangesInOrder -- Time elapsed: 0.498 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in edu.team13.helpdesk.ticket.domain.TicketVisibilityTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in edu.team13.helpdesk.ticket.domain.TicketTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in edu.team13.helpdesk.ticket.domain.TicketHistoryTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in edu.team13.helpdesk.ticket.domain.TicketDeadlineTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in edu.team13.helpdesk.ticket.domain.DashboardSummaryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.996 s -- in edu.team13.helpdesk.ticket.application.ParallelAssignmentTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in edu.team13.helpdesk.HelpdeskApplicationTests
+[ERROR]   TicketApiIntegrationTest.dashboardIsForbiddenForOtherRoles:334 Status expected:<403> but was:<404>
+[ERROR]   TicketApiIntegrationTest.dashboardIsForbiddenForOtherRoles:334 Status expected:<403> but was:<404>
+[ERROR]   TicketApiIntegrationTest.dashboardShowsCountsToSupervisor:323 Status expected:<200> but was:<404>
+[ERROR]   TicketApiIntegrationTest.historyListsStatusChangesInOrder:273 Status expected:<200> but was:<404>
+[ERROR]   TicketApiIntegrationTest.historyOfAnotherRequesterReturnsNotFound:289 No value at JSON path "$.detail"
+[ERROR]   TicketApiIntegrationTest.onlyUnansweredTicketAfterItsDeadlineIsOverdue:309 No value at JSON path "$.overdue"
+[ERROR]   TicketApiIntegrationTest.ticketShowsResponseDeadlineOfItsPriority:298 No value at JSON path "$.responseDeadline"
+[ERROR] Tests run: 108, Failures: 7, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

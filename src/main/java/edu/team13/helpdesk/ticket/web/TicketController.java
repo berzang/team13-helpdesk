@@ -2,8 +2,11 @@ package edu.team13.helpdesk.ticket.web;
 
 import edu.team13.helpdesk.config.HelpdeskUser;
 import edu.team13.helpdesk.ticket.application.TicketService;
+import edu.team13.helpdesk.ticket.domain.StatusChange;
 import edu.team13.helpdesk.ticket.domain.Ticket;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,9 +14,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.Clock;
 import java.util.List;
 
 @RestController
@@ -21,9 +26,11 @@ import java.util.List;
 public class TicketController {
 
     private final TicketService service;
+    private final Clock clock;
 
-    public TicketController(TicketService service) {
+    public TicketController(TicketService service, Clock clock) {
         this.service = service;
+        this.clock = clock;
     }
 
     @PostMapping
@@ -34,13 +41,23 @@ public class TicketController {
     }
 
     @GetMapping
-    public List<TicketResponse> list(@AuthenticationPrincipal HelpdeskUser user) {
-        return service.findVisible(user.actor()).stream().map(TicketResponse::from).toList();
+    public ResponseEntity<List<TicketResponse>> list(@AuthenticationPrincipal HelpdeskUser user,
+                                                     @RequestParam(defaultValue = "0") int page,
+                                                     @RequestParam(defaultValue = "20") int size) {
+        Page<Ticket> tickets = service.findVisible(user.actor(), page, size);
+        return ResponseEntity.ok()
+                .header("X-Total-Count", String.valueOf(tickets.getTotalElements()))
+                .body(tickets.map(this::response).getContent());
     }
 
     @GetMapping("/{id}")
     public TicketResponse get(@AuthenticationPrincipal HelpdeskUser user, @PathVariable long id) {
         return response(service.findVisible(id, user.actor()));
+    }
+
+    @GetMapping("/{id}/history")
+    public List<StatusChange> history(@AuthenticationPrincipal HelpdeskUser user, @PathVariable long id) {
+        return service.history(id, user.actor());
     }
 
     @PutMapping("/{id}/priority")
@@ -77,6 +94,6 @@ public class TicketController {
     }
 
     private TicketResponse response(Ticket ticket) {
-        return TicketResponse.from(ticket);
+        return TicketResponse.from(ticket, clock.instant());
     }
 }

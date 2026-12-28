@@ -21,9 +21,11 @@ public record TicketResponse(
         Instant assignedAt,
         String resolutionNote,
         Instant resolvedAt,
-        int reopenCount) {
+        int reopenCount,
+        Instant responseDeadline,
+        boolean overdue) {
 
-    public static TicketResponse from(Ticket ticket) {
+    public static TicketResponse from(Ticket ticket, Instant now) {
         return new TicketResponse(
                 ticket.getId(),
                 ticket.getTitle(),
@@ -38,6 +40,8 @@ public record TicketResponse(
                 ticket.getAssignedAt().orElse(null),
                 ticket.getResolutionNote().orElse(null),
                 ticket.getResolvedAt().orElse(null),
-                ticket.getReopenCount());
+                ticket.getReopenCount(),
+                ticket.getResponseDeadline(),
+                ticket.isOverdue(now));
     }
 }

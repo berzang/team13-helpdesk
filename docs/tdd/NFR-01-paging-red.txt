@@ -1,0 +1,47 @@
+Command: ./mvnw -B test
+Date: 2026-12-27T19:07:15+03:00
+Result: exit code 1
+
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.880 s -- in edu.team13.helpdesk.HelpdeskApplicationTests
+[ERROR] Tests run: 34, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 10.01 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.totalCountOfRequesterContainsOnlyOwnTickets -- Time elapsed: 0.217 s <<< FAILURE!
+java.lang.AssertionError: Response header 'X-Total-Count' expected:<1> but was:<null>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.listReturnsTwentyNewestTicketsByDefault -- Time elapsed: 0.164 s <<< FAILURE!
+java.lang.AssertionError: Response header 'X-Total-Count' expected:<21> but was:<null>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.rejectsInvalidPage(String)[1] -- Time elapsed: 0.103 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.rejectsInvalidPage(String)[2] -- Time elapsed: 0.099 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.rejectsInvalidPage(String)[3] -- Time elapsed: 0.117 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<400> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+[ERROR] edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest.listReturnsRequestedPage -- Time elapsed: 0.103 s <<< FAILURE!
+java.lang.AssertionError: Response header 'X-Total-Count' expected:<5> but was:<null>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:62)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:129)
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in edu.team13.helpdesk.ticket.domain.TicketWorkflowTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in edu.team13.helpdesk.ticket.domain.TicketVisibilityTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in edu.team13.helpdesk.ticket.domain.TicketTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in edu.team13.helpdesk.ticket.domain.TicketReopenCloseTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in edu.team13.helpdesk.ticket.domain.TicketHistoryTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in edu.team13.helpdesk.ticket.domain.TicketDeadlineTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in edu.team13.helpdesk.ticket.domain.TicketAssignmentTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in edu.team13.helpdesk.ticket.domain.DashboardSummaryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.708 s -- in edu.team13.helpdesk.ticket.application.ParallelAssignmentTest
+[ERROR]   TicketApiIntegrationTest.listReturnsRequestedPage:355 Response header 'X-Total-Count' expected:<5> but was:<null>
+[ERROR]   TicketApiIntegrationTest.listReturnsTwentyNewestTicketsByDefault:345 Response header 'X-Total-Count' expected:<21> but was:<null>
+[ERROR]   TicketApiIntegrationTest.rejectsInvalidPage:373 Status expected:<400> but was:<200>
+[ERROR]   TicketApiIntegrationTest.rejectsInvalidPage:373 Status expected:<400> but was:<200>
+[ERROR]   TicketApiIntegrationTest.rejectsInvalidPage:373 Status expected:<400> but was:<200>
+[ERROR]   TicketApiIntegrationTest.totalCountOfRequesterContainsOnlyOwnTickets:366 Response header 'X-Total-Count' expected:<1> but was:<null>
+[ERROR] Tests run: 114, Failures: 6, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

@@ -1,12 +1,20 @@
 package edu.team13.helpdesk.ticket.application;
 
 import edu.team13.helpdesk.ticket.domain.Category;
+import edu.team13.helpdesk.ticket.domain.DashboardSummary;
+import edu.team13.helpdesk.ticket.domain.NotAllowedException;
 import edu.team13.helpdesk.ticket.domain.Priority;
+import edu.team13.helpdesk.ticket.domain.StatusChange;
 import edu.team13.helpdesk.ticket.domain.Ticket;
 import edu.team13.helpdesk.ticket.domain.TicketStatus;
 import edu.team13.helpdesk.ticket.persistence.TicketRepository;
 import edu.team13.helpdesk.user.domain.Actor;
+import edu.team13.helpdesk.user.domain.Role;
 import edu.team13.helpdesk.user.persistence.UserAccountRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +27,7 @@ import java.util.List;
 @Transactional
 public class TicketService {
 
+    private static final int MAX_PAGE_SIZE = 100;
     private static final EnumSet<TicketStatus> WORKLOAD_STATUSES =
             EnumSet.of(TicketStatus.ASSIGNED, TicketStatus.IN_PROGRESS);
 
@@ -37,10 +46,15 @@ public class TicketService {
     }
 
     @Transactional(readOnly = true)
-    public List<Ticket> findVisible(Actor actor) {
-        return tickets.findAllByOrderByCreatedAtDesc().stream()
-                .filter(ticket -> ticket.isVisibleTo(actor))
-                .toList();
+    public Page<Ticket> findVisible(Actor actor, int page, int size) {
+        if (page < 0 || size < 1 || size > MAX_PAGE_SIZE) {
+            throw new IllegalArgumentException(
+                    "page must be at least 0 and size must be between 1 and " + MAX_PAGE_SIZE);
+        }
+        Pageable newestFirst = PageRequest.of(page, size, Sort.by("createdAt", "id").descending());
+        return actor.role() == Role.REQUESTER
+                ? tickets.findByRequesterId(actor.id(), newestFirst)
+                : tickets.findAll(newestFirst);
     }
 
     @Transactional(readOnly = true)
@@ -48,6 +62,19 @@ public class TicketService {
         return tickets.findById(id)
                 .filter(ticket -> ticket.isVisibleTo(actor))
                 .orElseThrow(() -> new NotFoundException("ticket " + id + " not found"));
+    }
+
+    @Transactional(readOnly = true)
+    public List<StatusChange> history(long id, Actor actor) {
+        return findVisible(id, actor).getHistory();
+    }
+
+    @Transactional(readOnly = true)
+    public DashboardSummary dashboard(Actor actor) {
+        if (actor.role() != Role.SUPERVISOR) {
+            throw new NotAllowedException("only SUPERVISOR can see the dashboard");
+        }
+        return DashboardSummary.of(tickets.findAll(), now());
     }
 
     public Ticket setPriority(long id, Actor actor, Priority priority) {

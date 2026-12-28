@@ -108,8 +108,8 @@ button.plain:hover { background: #eaf1f8; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { color: var(--muted); font-size: 0.875rem; }
-td { overflow-wrap: anywhere; }
-td.fixed { white-space: nowrap; overflow-wrap: normal; }
+td.title { min-width: 140px; overflow-wrap: anywhere; }
+td.fixed { white-space: nowrap; }
 
 a { color: var(--accent); }
 

@@ -15,6 +15,7 @@ const userArea = document.getElementById('user');
 let me = null;
 let list = { page: 0, status: '', mine: true };
 let drawing = 0;
+let drafts = { owner: null, forms: {} };
 
 class ApiError extends Error {
   constructor(status, detail) {
@@ -89,6 +90,16 @@ function form(buttonText, submit, ...children) {
   }, children, button);
 }
 
+function keepDraft(key, formElement) {
+  for (const [name, value] of Object.entries(drafts.forms[key] || {})) {
+    formElement.elements[name].value = value;
+  }
+  formElement.addEventListener('input', () => {
+    drafts.forms[key] = Object.fromEntries(new FormData(formElement));
+  });
+  return formElement;
+}
+
 function handle(error) {
   if (error.status === 401 && me) {
     me = null;
@@ -130,6 +141,7 @@ function drawLogin() {
         throw error.status === 401 ? new ApiError(401, 'The email or password is wrong.') : error;
       }
       list = { page: 0, status: '', mine: true };
+      if (drafts.owner !== me.id) drafts = { owner: me.id, forms: {} };
       show('');
       await draw();
     },
@@ -144,6 +156,7 @@ async function logout() {
     if (error.status !== 401) return handle(error);
   }
   me = null;
+  drafts = { owner: null, forms: {} };
   history.replaceState(null, '', '#/');
   show('');
   drawLogin();
@@ -179,8 +192,9 @@ async function homePage() {
 function reportPanel() {
   return el('section', { class: 'panel' },
     el('h2', {}, 'Report a problem'),
-    form('Send report', async body => {
+    keepDraft('report', form('Send report', async body => {
       const ticket = (await api('/api/tickets', { method: 'POST', body })).data;
+      delete drafts.forms.report;
       list.page = 0;
       list.status = '';
       await draw();
@@ -191,7 +205,7 @@ function reportPanel() {
       field('Category', el('select', { name: 'category', required: true },
         el('option', { value: '' }, 'Please choose'),
         Object.entries(CATEGORIES).map(([value, text]) => el('option', { value }, text)))),
-      field('Location', el('input', { name: 'location', maxlength: 50, required: true }), 'Building or room')));
+      field('Location', el('input', { name: 'location', maxlength: 50, required: true }), 'Building or room'))));
 }
 
 async function listPanel(title) {
@@ -200,6 +214,7 @@ async function listPanel(title) {
   if (me.role === 'TECHNICIAN' && list.mine) query.set('mine', 'true');
   const { data: tickets, total } = await api('/api/tickets?' + query);
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const showTechnician = me.role !== 'REQUESTER';
   const change = values => {
     list = { ...list, page: 0, ...values };
     show('');
@@ -214,12 +229,13 @@ async function listPanel(title) {
         field('Status', select('status', { '': 'All', ...STATUSES }, list.status,
           { onchange: event => change({ status: event.target.value }) })))),
     tickets.length ? el('div', { class: 'scroll' }, el('table', {},
-      el('thead', {}, el('tr', {}, ['No.', 'Problem', 'Status', 'Priority', 'Location', 'Reported'].map(text => el('th', { scope: 'col' }, text)))),
+      el('thead', {}, el('tr', {}, ['No.', 'Problem', 'Status', 'Priority', showTechnician && 'Technician', 'Location', 'Reported'].filter(Boolean).map(text => el('th', { scope: 'col' }, text)))),
       el('tbody', {}, tickets.map(ticket => el('tr', {},
         el('td', { class: 'fixed' }, '#' + ticket.id),
-        el('td', {}, el('a', { href: '#/tickets/' + ticket.id }, ticket.title)),
+        el('td', { class: 'title' }, el('a', { href: '#/tickets/' + ticket.id }, ticket.title)),
         el('td', {}, tags(ticket)),
         el('td', { class: 'fixed' }, PRIORITIES[ticket.priority] || 'Not set'),
+        showTechnician && el('td', {}, ticket.technicianName || 'Nobody yet'),
         el('td', {}, ticket.location),
         el('td', { class: 'fixed' }, date(ticket.createdAt)))))))
       : el('p', { class: 'empty' }, 'There are no tickets here.'),
@@ -323,7 +339,8 @@ function ticketActions(ticket, technicians) {
   const actions = [];
   if (me.role === 'SUPERVISOR' && ticket.status !== 'CLOSED') {
     actions.push(form('Save priority', body => send('PUT', '/priority', 'The priority was saved.', body),
-      field('Priority', select('priority', PRIORITIES, ticket.priority || 'MEDIUM'))));
+      field('Priority', select('priority', ticket.priority ? PRIORITIES : { '': 'Please choose', ...PRIORITIES },
+        ticket.priority || '', { required: true }))));
   }
   if (me.role === 'SUPERVISOR' && ticket.status === 'NEW') {
     const someoneIsFree = technicians.some(technician => technician.openTickets < MAX_OPEN_TICKETS);
@@ -344,8 +361,12 @@ function ticketActions(ticket, technicians) {
     actions.push(form('Start work', () => send('POST', '/start', 'You started to work on this ticket.')));
   }
   if (me.role === 'TECHNICIAN' && ticket.technicianId === me.id && ticket.status === 'IN_PROGRESS') {
-    actions.push(form('Mark as resolved', body => send('POST', '/resolve', 'The ticket was resolved.', body),
-      field('Solution', el('textarea', { name: 'note', maxlength: 1000, required: true }), 'What did you do to fix it?')));
+    const key = 'solution-' + ticket.id;
+    actions.push(keepDraft(key, form('Mark as resolved', async body => {
+      await send('POST', '/resolve', 'The ticket was resolved.', body);
+      delete drafts.forms[key];
+    },
+      field('Solution', el('textarea', { name: 'note', maxlength: 1000, required: true }), 'What did you do to fix it?'))));
   }
   if (me.role === 'REQUESTER' && ticket.status === 'RESOLVED') {
     actions.push(form('Yes, it is fixed', () => send('POST', '/close', 'Thank you. The ticket is closed.'),
@@ -368,6 +389,7 @@ window.addEventListener('hashchange', () => {
 (async () => {
   try {
     me = (await api('/api/me')).data;
+    drafts.owner = me.id;
   } catch (error) {
     if (error.status !== 401) show(error.message, true);
   }

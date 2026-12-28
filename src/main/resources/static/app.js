@@ -281,7 +281,8 @@ async function ticketPage(id) {
             ticket.status === 'NEW' && row('Answer until', date(ticket.responseDeadline)),
             row('Assigned to', ticket.technicianId == null ? 'Nobody yet' : person(ticket.technicianId, ticket.technicianName)),
             ticket.reopenCount > 0 && row('Reopened', ticket.reopenCount + ' of ' + MAX_REOPENS + ' times')),
-          ticket.resolutionNote && el('div', {}, el('h2', {}, 'Solution'), el('p', { class: 'text' }, ticket.resolutionNote))),
+          ticket.resolutionNote && el('div', { class: 'solution' },
+            el('h2', {}, ticket.status === 'RESOLVED' || ticket.status === 'CLOSED' ? 'Solution' : 'Last solution'), el('p', { class: 'text' }, ticket.resolutionNote))),
         el('section', { class: 'panel' },
           el('h2', {}, 'History'),
           el('ul', { class: 'history' },
@@ -319,8 +320,10 @@ function ticketActions(ticket, technicians) {
       field('Priority', select('priority', PRIORITIES, ticket.priority || 'MEDIUM'))));
   }
   if (me.role === 'SUPERVISOR' && ticket.status === 'NEW') {
-    actions.push(ticket.priority
-      ? form('Assign', body => send('POST', '/assign', 'The ticket was assigned.', { technicianId: Number(body.technicianId) }),
+    const someoneIsFree = technicians.some(technician => technician.openTickets < MAX_OPEN_TICKETS);
+    actions.push(ticket.priority && !someoneIsFree
+      ? el('p', { class: 'empty' }, 'Every technician has ' + MAX_OPEN_TICKETS + ' open tickets. The ticket must wait.')
+      : ticket.priority ? form('Assign', body => send('POST', '/assign', 'The ticket was assigned.', { technicianId: Number(body.technicianId) }),
         field('Technician', el('select', { name: 'technicianId' }, technicians.map(technician =>
           el('option', { value: technician.id, disabled: technician.openTickets >= MAX_OPEN_TICKETS },
             technician.name + ' (' + technician.openTickets + ' of ' + MAX_OPEN_TICKETS + ')')))))

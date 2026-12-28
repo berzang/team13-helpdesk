@@ -15,11 +15,13 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 
@@ -46,15 +48,22 @@ public class TicketService {
     }
 
     @Transactional(readOnly = true)
-    public Page<Ticket> findVisible(Actor actor, int page, int size) {
+    public Page<Ticket> findVisible(Actor actor, TicketStatus status, boolean mine, int page, int size) {
         if (page < 0 || size < 1 || size > MAX_PAGE_SIZE) {
             throw new IllegalArgumentException(
                     "page must be at least 0 and size must be between 1 and " + MAX_PAGE_SIZE);
         }
         Pageable newestFirst = PageRequest.of(page, size, Sort.by("createdAt", "id").descending());
-        return actor.role() == Role.REQUESTER
-                ? tickets.findByRequesterId(actor.id(), newestFirst)
-                : tickets.findAll(newestFirst);
+        List<Specification<Ticket>> filters = new ArrayList<>();
+        if (actor.role() == Role.REQUESTER) {
+            filters.add(hasValue("requesterId", actor.id()));
+        } else if (mine) {
+            filters.add(hasValue("technicianId", actor.id()));
+        }
+        if (status != null) {
+            filters.add(hasValue("status", status));
+        }
+        return tickets.findAll(Specification.allOf(filters), newestFirst);
     }
 
     @Transactional(readOnly = true)
@@ -121,6 +130,10 @@ public class TicketService {
         Ticket ticket = findVisible(id, actor);
         ticket.close(actor, now());
         return ticket;
+    }
+
+    private static Specification<Ticket> hasValue(String field, Object value) {
+        return (ticket, query, criteria) -> criteria.equal(ticket.get(field), value);
     }
 
     private Instant now() {

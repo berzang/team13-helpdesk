@@ -4,6 +4,7 @@ import edu.team13.helpdesk.config.HelpdeskUser;
 import edu.team13.helpdesk.ticket.application.TicketService;
 import edu.team13.helpdesk.ticket.domain.StatusChange;
 import edu.team13.helpdesk.ticket.domain.Ticket;
+import edu.team13.helpdesk.ticket.domain.TicketStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,9 +43,11 @@ public class TicketController {
 
     @GetMapping
     public ResponseEntity<List<TicketResponse>> list(@AuthenticationPrincipal HelpdeskUser user,
+                                                     @RequestParam(required = false) TicketStatus status,
+                                                     @RequestParam(defaultValue = "false") boolean mine,
                                                      @RequestParam(defaultValue = "0") int page,
                                                      @RequestParam(defaultValue = "20") int size) {
-        Page<Ticket> tickets = service.findVisible(user.actor(), page, size);
+        Page<Ticket> tickets = service.findVisible(user.actor(), status, mine, page, size);
         return ResponseEntity.ok()
                 .header("X-Total-Count", String.valueOf(tickets.getTotalElements()))
                 .body(tickets.map(this::response).getContent());

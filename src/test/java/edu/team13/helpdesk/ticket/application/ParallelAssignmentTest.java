@@ -96,7 +96,7 @@ class ParallelAssignmentTest {
 
         Throwable rejection = rejectionWhileUncommitted(
                 () -> service.assign(first, SUPERVISOR, technicianId),
-                () -> service.reassign(second, SUPERVISOR, technicianId));
+                () -> service.reassign(second, SUPERVISOR, technicianId, "ill"));
 
         assertThat(rejection).isInstanceOf(TicketRuleException.class);
         assertThat(openTicketsOfTechnician()).isEqualTo(Ticket.MAX_OPEN_TICKETS_PER_TECHNICIAN);
@@ -110,7 +110,7 @@ class ParallelAssignmentTest {
         service.assign(ticket, SUPERVISOR, otherTechnicianId);
 
         Throwable rejection = rejectionWhileUncommitted(
-                () -> service.reassign(ticket, SUPERVISOR, technicianId),
+                () -> service.reassign(ticket, SUPERVISOR, technicianId, "ill"),
                 () -> service.start(ticket, new Actor(otherTechnicianId, Role.TECHNICIAN)));
 
         assertThat(rejection).isInstanceOf(ObjectOptimisticLockingFailureException.class);

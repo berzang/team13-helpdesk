@@ -335,14 +335,15 @@ class TicketApiIntegrationTest {
         mvc.perform(post("/api/tickets/" + id + "/start").with(httpBasic(TECHNICIAN, PASSWORD)))
                 .andExpect(status().isOk());
 
-        reassign(id, SUPERVISOR, "{\"technicianId\": " + userId(OTHER_TECHNICIAN) + "}")
+        reassign(id, SUPERVISOR, "{\"technicianId\": " + userId(OTHER_TECHNICIAN) + ", \"reason\": \"Tarik is ill\"}")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("ASSIGNED"))
                 .andExpect(jsonPath("$.technicianName").value("Deniz Technician"));
         mvc.perform(get("/api/tickets/" + id + "/history").with(httpBasic(SUPERVISOR, PASSWORD)))
                 .andExpect(jsonPath("$[2].from").value("IN_PROGRESS"))
                 .andExpect(jsonPath("$[2].to").value("ASSIGNED"))
-                .andExpect(jsonPath("$[2].note").value("Reassigned from Tarik Technician to Deniz Technician"));
+                .andExpect(jsonPath("$[2].note").value(
+                        "Reassigned from Tarik Technician to Deniz Technician. Reason: Tarik is ill"));
         mvc.perform(post("/api/tickets/" + id + "/resolve").with(httpBasic(TECHNICIAN, PASSWORD))
                         .contentType(MediaType.APPLICATION_JSON).content("{\"note\": \"done\"}"))
                 .andExpect(status().isConflict());
@@ -361,6 +362,9 @@ class TicketApiIntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("technicianId is required"));
         reassign(id, SUPERVISOR, "{\"technicianId\": 999999}").andExpect(status().isNotFound());
+        reassign(id, SUPERVISOR, "{\"technicianId\": " + userId(OTHER_TECHNICIAN) + "}")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("reason is required"));
         reassign(id, OTHER_REQUESTER, "{\"technicianId\": 1}").andExpect(status().isNotFound());
     }
 

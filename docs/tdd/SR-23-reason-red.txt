@@ -1,0 +1,54 @@
+Command: ./mvnw -B test -Dtest=TicketReassignTest,TicketApiIntegrationTest,ParallelAssignmentTest
+Date: 2026-12-28T23:23:30+03:00
+Result: exit code 1
+
+[ERROR] COMPILATION ERROR : 
+[ERROR] BUILD FAILURE
+[ERROR]   required: long,edu.team13.helpdesk.user.domain.Actor,java.lang.Long
+[ERROR]   found:    long,edu.team13.helpdesk.user.domain.Actor,long,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: long,edu.team13.helpdesk.user.domain.Actor,java.lang.Long
+[ERROR]   found:    long,edu.team13.helpdesk.user.domain.Actor,long,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR]   required: edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String
+[ERROR]   found:    edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String,java.lang.String
+[ERROR]   reason: actual and formal argument lists differ in length

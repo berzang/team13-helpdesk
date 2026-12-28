@@ -435,6 +435,20 @@ class TicketApiIntegrationTest {
                 .andExpect(jsonPath("$.escalated").value(0));
     }
 
+    @Test
+    void dashboardListsEscalatedTicketsOldestFirst() throws Exception {
+        long fiveHoursOld = storeTicket("Projector broken", Instant.now().minus(Duration.ofHours(5)));
+        setPriority(fiveHoursOld, SUPERVISOR).andExpect(status().isOk());
+        long threeDaysOld = storeTicket("Printer jam", Instant.now().minus(Duration.ofDays(3)));
+        storeTicket("No network", Instant.now().minus(Duration.ofHours(25)));
+
+        mvc.perform(get("/api/dashboard").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(jsonPath("$.escalated").value(2))
+                .andExpect(jsonPath("$.escalatedTicketIds.length()").value(2))
+                .andExpect(jsonPath("$.escalatedTicketIds[0]").value(threeDaysOld))
+                .andExpect(jsonPath("$.escalatedTicketIds[1]").value(fiveHoursOld));
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {STUDENT, TECHNICIAN})
     void dashboardIsForbiddenForOtherRoles(String user) throws Exception {

@@ -226,7 +226,7 @@ async function listPanel(title, technicians = []) {
     show('');
     draw();
   };
-  return el('section', { class: 'panel' },
+  return el('section', { class: 'panel', id: 'tickets' },
     el('div', { class: 'row between' },
       el('h2', {}, title + ' (' + total + ')'),
       el('div', { class: 'row' },
@@ -256,9 +256,10 @@ async function listPanel(title, technicians = []) {
 
 async function dashboard(technicians) {
   const { data: summary } = await api('/api/dashboard');
-  const showWork = technician => {
+  const showWork = async technician => {
     list = { ...START_LIST, status: 'ACTIVE', technicianId: String(technician.id) };
-    draw();
+    await draw();
+    document.getElementById('tickets').scrollIntoView();
   };
   const number = (text, value, alarm) =>
     el('div', { class: alarm && value > 0 ? 'number alarm' : 'number' }, el('strong', {}, String(value)), text);
@@ -369,7 +370,7 @@ function ticketActions(ticket, technicians) {
     actions.push(others.some(technician => technician.openTickets < MAX_OPEN_TICKETS)
       ? form('Give to this technician', body => send('POST', '/reassign', 'The ticket was given to another technician.', { technicianId: Number(body.technicianId), reason: body.reason }),
         field('Another technician', technicianSelect(others)),
-        field('Reason', el('input', { name: 'reason', maxlength: 200, required: true }), 'For example: ill, lamp is ordered'))
+        field('Reason', el('input', { name: 'reason', maxlength: 200, required: true }), 'For example: not available, lamp is ordered. The requester can read this.'))
       : el('p', { class: 'empty' }, 'No other technician is free, so the ticket cannot be given to someone else.'));
   }
   if (me.role === 'TECHNICIAN' && ticket.technicianId === me.id && ticket.status === 'ASSIGNED') {

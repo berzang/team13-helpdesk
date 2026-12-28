@@ -4,7 +4,7 @@
 | --- | --- |
 | Version | 0.5 |
 | Date | 2026-12-28 |
-| Based on | [Requirements register v1.5](../requirements/requirements.md), code after TDD cycle 23 (branch `KAN-36-reassign-ticket`) |
+| Based on | [Requirements register v1.6](../requirements/requirements.md), code after TDD cycle 25 (branch `KAN-36-reassign-ticket`) |
 
 The diagrams are stored with the code in [diagrams](diagrams). The use case diagram is an SVG file; the others are written in Mermaid (`.mmd`) and exported as images, so every change is visible in the Git history. Everything shown in version 0.5 is implemented. How the models changed is listed in the [Model history](#model-history).
 

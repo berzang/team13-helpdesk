@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Version | 0.7 |
+| Version | 0.8 |
 | Date | 2026-12-28 |
 | Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
 | Status | Draft; requirements marked *Proposed* await client validation |
-| Requirement source of truth | [requirements.md](requirements.md) v1.5 – this SRS refers to requirement IDs instead of copying them |
+| Requirement source of truth | [requirements.md](requirements.md) v1.6 – this SRS refers to requirement IDs instead of copying them |
 
 ---
 
@@ -165,12 +165,12 @@ Error codes: 400 invalid input (`detail` names the wrong field) · 401 no valid 
 | Method and path | Role | Body | Success | Requirements |
 | --- | --- | --- | --- | --- |
 | `POST /api/tickets` | Requester | `{title, description, category, location}` | 201 ticket / 403 for other roles | UR-01, SR-01 … SR-03 |
-| `GET /api/tickets?page=0&size=20` | Any; a requester gets only own tickets | – | 200 list, newest first; total number in the header `X-Total-Count` / 400 if `page` < 0 or `size` is not 1–100. Optional: `status=NEW` for one status, `mine=true` for the tickets assigned to the technician | UR-01, UR-03, SR-18, SR-20, NFR-01 |
+| `GET /api/tickets?page=0&size=20` | Any; a requester gets only own tickets | – | 200 list, newest first; total number in the header `X-Total-Count` / 400 if `page` < 0 or `size` is not 1–100. Optional: `status=NEW` for one status, `mine=true` for the tickets assigned to the technician, `technicianId=4` for the tickets of one technician, `active=true` for ASSIGNED and IN_PROGRESS | UR-01, UR-03, SR-18, SR-20, NFR-01 |
 | `GET /api/tickets/{id}` | Any; a requester only own tickets | – | 200 ticket / 404 | UR-01, SR-14, SR-15, SR-18, SR-19 |
 | `GET /api/tickets/{id}/history` | Same as above | – | 200 list of `{from, to, actorId, actorName, at, note}`, oldest first / 404 | UR-07, SR-13, SR-22 |
 | `PUT /api/tickets/{id}/priority` | Supervisor | `{priority}` | 200 ticket / 409 if the ticket is CLOSED | SR-04 |
 | `POST /api/tickets/{id}/assign` | Supervisor | `{technicianId}` | 200 ticket | SR-05 … SR-07 |
-| `POST /api/tickets/{id}/reassign` | Supervisor | `{technicianId}` | 200 ticket / 409 if the ticket is not ASSIGNED or IN_PROGRESS, belongs to this technician already or the technician has 5 open tickets | SR-23 |
+| `POST /api/tickets/{id}/reassign` | Supervisor | `{technicianId, reason}` | 200 ticket / 400 without a reason / 409 if the ticket is not ASSIGNED or IN_PROGRESS, belongs to this technician already or the technician has 5 open tickets | SR-23 |
 | `POST /api/tickets/{id}/start` | Assigned technician | – | 200 ticket | SR-09 |
 | `POST /api/tickets/{id}/resolve` | Assigned technician | `{note}` | 200 ticket | SR-09, SR-10 |
 | `POST /api/tickets/{id}/reopen` | Own requester | – | 200 ticket | SR-11 |
@@ -272,5 +272,6 @@ Given–When–Then criteria for the functional Must requirements and the change
 | 0.5 | 2026-12-28 | Only requesters create tickets (CR-04); the dashboard lists the escalated tickets (CR-02); order of the checks for an assignment (defects D-04 and D-05) |
 | 0.6 | 2026-12-28 | Web interface, filters for the ticket list and names of people (CR-06, SR-20 to SR-22); check for NFR-04 |
 | 0.7 | 2026-12-28 | A supervisor can give a ticket to another technician (CR-07, SR-23); AS-07 added |
+| 0.8 | 2026-12-28 | Reason for giving a ticket to another technician, filter by technician (CR-07) |
 
 Requirement-level changes: [change-log.md](change-log.md).

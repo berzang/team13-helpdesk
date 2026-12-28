@@ -42,6 +42,8 @@ The sheet did not say what applies while a ticket has no priority (question 11).
 | 11 | Should a ticket that still has no priority also be escalated after 48 hours? | Accepted: yes, like a MEDIUM ticket | A ticket that nobody looked at must not be forgotten | Only tickets with a priority are escalated |
 | 12 | May the supervisor give an assigned ticket to another technician, for example when a technician is ill? | Yes, also after the technician has started to work | Without this rule the ticket is stuck | Only before the work has started |
 
+For question 12 the client then chose two of four additions that the team suggested: a filter that shows all active tickets of one technician, and a short reason when a ticket is given to someone else. A handover note and a message to the previous technician were not chosen.
+
 ## Findings
 
 - The answer to question 1 confirms the urgency conflict from the role card. Escalation separates late tickets that the supervisor marked as urgent from all other late tickets.

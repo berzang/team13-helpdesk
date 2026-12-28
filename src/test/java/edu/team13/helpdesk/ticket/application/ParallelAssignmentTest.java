@@ -87,12 +87,48 @@ class ParallelAssignmentTest {
         assertThat(tickets.findById(ticket).orElseThrow().getTechnicianId()).contains(technicianId);
     }
 
+    @Test
+    void reassignmentIsRejectedWhileLastFreePlaceIsTaken() {
+        long otherTechnicianId = users.findByEmail("tech2@helpdesk.test").orElseThrow().getId();
+        long first = prioritizedTicket();
+        long second = prioritizedTicket();
+        service.assign(second, SUPERVISOR, otherTechnicianId);
+
+        Throwable rejection = rejectionWhileUncommitted(
+                () -> service.assign(first, SUPERVISOR, technicianId),
+                () -> service.reassign(second, SUPERVISOR, technicianId));
+
+        assertThat(rejection).isInstanceOf(TicketRuleException.class);
+        assertThat(openTicketsOfTechnician()).isEqualTo(Ticket.MAX_OPEN_TICKETS_PER_TECHNICIAN);
+        assertThat(tickets.findById(second).orElseThrow().getTechnicianId()).contains(otherTechnicianId);
+    }
+
+    @Test
+    void previousTechnicianCannotStartWorkWhileTicketIsReassigned() {
+        long otherTechnicianId = users.findByEmail("tech2@helpdesk.test").orElseThrow().getId();
+        long ticket = prioritizedTicket();
+        service.assign(ticket, SUPERVISOR, otherTechnicianId);
+
+        Throwable rejection = rejectionWhileUncommitted(
+                () -> service.reassign(ticket, SUPERVISOR, technicianId),
+                () -> service.start(ticket, new Actor(otherTechnicianId, Role.TECHNICIAN)));
+
+        assertThat(rejection).isInstanceOf(ObjectOptimisticLockingFailureException.class);
+        assertThat(tickets.findById(ticket).orElseThrow().getStatus()).isEqualTo(TicketStatus.ASSIGNED);
+        assertThat(tickets.findById(ticket).orElseThrow().getTechnicianId()).contains(technicianId);
+    }
+
     private Throwable rejectionOfParallelAssignment(long first, long second, long secondTechnicianId) {
+        return rejectionWhileUncommitted(
+                () -> service.assign(first, SUPERVISOR, technicianId),
+                () -> service.assign(second, SUPERVISOR, secondTechnicianId));
+    }
+
+    private Throwable rejectionWhileUncommitted(Runnable first, Runnable second) {
         CompletableFuture<Throwable> secondResult = transaction.execute(status -> {
-            service.assign(first, SUPERVISOR, technicianId);
+            first.run();
             tickets.flush();
-            CompletableFuture<Throwable> result = CompletableFuture.supplyAsync(
-                    () -> catchThrowable(() -> service.assign(second, SUPERVISOR, secondTechnicianId)));
+            CompletableFuture<Throwable> result = CompletableFuture.supplyAsync(() -> catchThrowable(second::run));
             waitUpToHalfASecond(result);
             return result;
         });

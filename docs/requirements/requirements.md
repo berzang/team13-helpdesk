@@ -195,6 +195,6 @@ State on 2026-12-28. API = `TicketApiIntegrationTest`.
 | SR-20 | API `technicianListsOnlyTicketsAssignedToThem`, `listIsFilteredByStatus`, `statusFilterNeverShowsTicketsOfOtherRequesters`, `rejectsUnknownStatusFilterWithClearMessage` |
 | SR-21 | `WebInterfaceTest`; page checked by hand in a browser with all three roles |
 | SR-22 | `WebInterfaceTest.ticketAndHistoryShowNamesOfPeople` |
-| SR-23 | `TicketReassignTest`, API `supervisorReassignsTicketInProgressAndHistoryNamesBothTechnicians`, `reassignmentChecksRoleAndTechnicianLikeAssignment` |
+| SR-23 | `TicketReassignTest`, API `supervisorReassignsTicketInProgressAndHistoryNamesBothTechnicians`, `reassignmentChecksRoleAndTechnicianLikeAssignment`; at the same time: `ParallelAssignmentTest.reassignmentIsRejectedWhileLastFreePlaceIsTaken`, `previousTechnicianCannotStartWorkWhileTicketIsReassigned` |
 | NFR-02 | [Usability test](../testing/usability-test.md), not carried out yet |
 | NFR-04 | `StoredUserDataTest` |

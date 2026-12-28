@@ -83,7 +83,7 @@ The other rejections (status not NEW, no priority, target not a technician) foll
 
 **Two assignments at the same time.** The count is only correct if no other assignment to this technician is still open. The second request therefore waits for the lock, counts again after the first one is committed and takes the "limit reached" path. Without the lock both requests were accepted (defect [D-02](../defects/defect-log.md)). `ParallelAssignmentTest` checks this path.
 
-**Another technician.** `reassign` follows the same path with the same lock and the same limit.
+**Another technician.** `reassign` follows the same path with the same lock and the same limit (`ParallelAssignmentTest.reassignmentIsRejectedWhileLastFreePlaceIsTaken`).
 
 **The same ticket twice at the same time.** If two supervisors give one ticket to two technicians, the lock does not help, because it is not the same technician. Here `version` protects the ticket: the second request gets 409 "the ticket was changed by someone else, reload and try again" (`concurrentChange` in `ApiExceptionHandler`), checked by `ParallelAssignmentTest.sameTicketIsAssignedOnlyOnce`.
 

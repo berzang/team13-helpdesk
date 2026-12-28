@@ -152,6 +152,36 @@ class TicketApiIntegrationTest {
         assertThat(tickets.count()).isEqualTo(before);
     }
 
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', textBlock = """
+            {}                        | technicianId is required
+            {"technicianId": null}    | technicianId is required
+            {"technicianId": "abc"}   | technicianId has an invalid value
+            """)
+    void rejectsAssignmentWithoutValidTechnicianIdWithClearMessage(String body, String message) throws Exception {
+        long id = createTicket("Projector broken");
+        setPriority(id, SUPERVISOR).andExpect(status().isOk());
+
+        mvc.perform(post("/api/tickets/" + id + "/assign").with(httpBasic(SUPERVISOR, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(body))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value(message));
+        assertThat(tickets.findById(id).orElseThrow().getStatus()).isEqualTo(TicketStatus.NEW);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {STUDENT, TECHNICIAN})
+    void assignmentByOtherRolesDoesNotRevealWhichUsersExist(String user) throws Exception {
+        long id = createTicket("Projector broken");
+
+        mvc.perform(post("/api/tickets/" + id + "/assign").with(httpBasic(user, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"technicianId\": 999999}"))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.detail").value("only SUPERVISOR can assign tickets"));
+    }
+
     @Test
     void requesterCannotSetPriority() throws Exception {
         long id = createTicket("Projector broken");

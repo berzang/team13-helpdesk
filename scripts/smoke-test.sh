@@ -19,6 +19,9 @@ echo "OK: health is UP after $((SECONDS - start)) seconds"
 
 echo "OK: version $(curl -fs "$BASE_URL/actuator/info")"
 
+curl -fs "$BASE_URL/" | grep -q '<title>IT Help Desk</title>' || fail "the web page is not shown"
+echo "OK: web page is shown"
+
 status=$(curl -s -o /dev/null -w '%{http_code}' "$BASE_URL/api/tickets")
 [ "$status" = 401 ] || fail "request without login returned $status instead of 401"
 echo "OK: request without login is rejected"

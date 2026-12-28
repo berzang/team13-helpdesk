@@ -2,7 +2,7 @@
 
 Team 13 – Software Engineering semester project 2026.
 
-Students and staff report IT problems as tickets. A supervisor sets the priority and assigns each ticket to a technician. The technician resolves it, and the requester closes or reopens it. The product is a REST API with a database.
+Students and staff report IT problems as tickets. A supervisor sets the priority and assigns each ticket to a technician. The technician resolves it, and the requester closes or reopens it. The product is a web application with a REST API and a database.
 
 ## Quick start with Docker
 
@@ -60,6 +60,15 @@ All data is synthetic. The password of the demo users is `demo1234`.
 | `supervisor@helpdesk.test` | Supervisor |
 | `tech1@helpdesk.test`, `tech2@helpdesk.test` | Technician |
 
+Open <http://localhost:8080> and log in with one of these users.
+
+1. As `student@helpdesk.test`, fill in **Report a problem** and press **Send report**.
+2. As `supervisor@helpdesk.test`, open the ticket, save a **priority** and **assign** it to a technician.
+3. As `tech1@helpdesk.test`, press **Start work**, then describe the solution and press **Mark as resolved**.
+4. As `student@helpdesk.test`, open the ticket again and confirm the solution, or open it again.
+
+### Use the API
+
 Report a problem as a student:
 
 ```bash
@@ -104,5 +113,7 @@ You need Java 21. The application then uses a database in memory, so all data is
 | Requirements | [SRS](docs/requirements/srs.md), [requirements register](docs/requirements/requirements.md) |
 | Design | [UML models](docs/design/uml.md), [architecture](docs/design/architecture.md) |
 | Tests | [TDD cycles](docs/tdd/README.md) |
+| Changes and client sessions | [change log](docs/requirements/change-log.md), [session 01](docs/requirements/elicitation/interview-01.md), [session 02](docs/requirements/elicitation/interview-02.md) |
+| Usability | [usability test](docs/testing/usability-test.md) |
 | Defects | [defect log](docs/defects/defect-log.md) |
 | AI use | [AI usage log](docs/process/ai-usage-log.md) |

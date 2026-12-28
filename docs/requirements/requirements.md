@@ -2,13 +2,13 @@
 
 | | |
 | --- | --- |
-| Version | 1.3 |
+| Version | 1.4 |
 | Date | 2026-12-28 |
 | Status | Open questions answered in session 02; some details still *Proposed* |
 | Sources | [Interview 01](elicitation/interview-01.md) (INT-01), [Session 02](elicitation/interview-02.md) (INT-02), [Document analysis 01](elicitation/document-analysis-01.md) (DA), [Simulated client profile](elicitation/simulated-client-profile.md) (RC), project proposal (PROP) |
 | Change history | [change-log.md](change-log.md) |
 
-**Validation note.** Requirements marked *Proposed* contain details the team added that were not discussed in interview 01 (field lengths, assigning only after priority, default deadline before priority, history, visibility, concurrency, health check, password storage). Session 02 confirmed which fields are required (SR-01) and that the deadline starts at the creation (SR-14), so both are *Approved*. Their team details (field lengths, default deadline before priority) and all other details in this list are still to be confirmed in the client acceptance session.
+**Validation note.** Requirements marked *Proposed* contain details the team added that were not discussed in interview 01 (field lengths, assigning only after priority, default deadline before priority, history, visibility, concurrency, health check, password storage, lists and web interface). Session 02 confirmed which fields are required (SR-01) and that the deadline starts at the creation (SR-14), so both are *Approved*. Their team details (field lengths, default deadline before priority) and all other details in this list are still to be confirmed in the client acceptance session.
 
 **Conventions.** "shall" marks a mandatory requirement. Priority uses MoSCoW: **M**ust, **S**hould, **C**ould. Status values: Proposed, Approved, Implemented, Verified, Changed, Rejected. Verification methods: UT unit test, IT integration test, AT acceptance test, LT load test, UST usability test, INS inspection.
 
@@ -68,6 +68,14 @@
 | SR-15 | A ticket shall be overdue when it is still NEW after its response deadline; a ticket checked exactly at the deadline shall not be overdue. | F | INT-01 F2, F4 | Defined boundary | S | SR-14 | Approved | 1.0 | UT |
 | SR-16 | The dashboard shall show the number of open tickets (not CLOSED), unassigned tickets (NEW), overdue tickets, escalated tickets, and open tickets per technician (ASSIGNED or IN_PROGRESS, as in SR-06). It shall also list the ids of the escalated tickets, oldest first. | F | INT-01 G1; INT-02 Q7 (CR-02) | Daily overview | S | SR-15, SR-19 | Changed | 1.3 | UT, IT, AT |
 | SR-19 | A ticket shall be escalated when it is still NEW more than 4 hours (HIGH) or more than 48 hours (MEDIUM) after its creation; a LOW ticket shall never be escalated. Exactly at the limit a ticket shall not be escalated. Until a priority is set, the MEDIUM rule shall apply. Escalation shall not change the priority. | F | INT-02 Q7, Q11 (CR-02) | Urgent work must stand out from other late work | S | SR-14 | Approved | 1.2 | UT, IT |
+
+### Lists and web interface
+
+| ID | Statement | Type | Source | Rationale | Priority | Depends on | Status | Ver. | Verification |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SR-20 | The ticket list shall be limited to one status when the user chooses a status, and to the technician's own tickets when a technician asks for them; a filter shall never show a requester the tickets of others. | F | UR-03 (CR-06) | A technician must find the own work without searching | S | SR-18 | Proposed | 1.4 | IT |
+| SR-21 | The system shall offer a web page on which each role can do everything that the role is allowed to do; the page shall show only the actions that are possible for this user and ticket. A supervisor shall see the technicians with their number of open tickets. | F | UR-01 … UR-06, NFR-02 (CR-06) | Requesters cannot be expected to use an API | M | SR-17 | Proposed | 1.4 | IT, INS |
+| SR-22 | A ticket and its history shall show the names of the requester, the technician and the person who made each change. | F | UR-07 (CR-06) | A number does not tell a user who acted | S | SR-13 | Proposed | 1.4 | IT |
 
 ### Users and access
 
@@ -145,13 +153,13 @@ Every other combination is rejected (SR-08).
 
 | User requirement | System requirements |
 | --- | --- |
-| UR-01 | SR-01, SR-02, SR-03, SR-17, SR-18 |
+| UR-01 | SR-01, SR-02, SR-03, SR-17, SR-18, SR-21 |
 | UR-02 | SR-04, SR-05, SR-06, SR-07 |
-| UR-03 | SR-08, SR-09, SR-10 |
+| UR-03 | SR-08, SR-09, SR-10, SR-20 |
 | UR-04 | SR-11, SR-12 |
 | UR-05 | SR-14, SR-15, SR-19 |
 | UR-06 | SR-16, SR-19 |
-| UR-07 | SR-13 |
+| UR-07 | SR-13, SR-22 |
 
 ---
 
@@ -180,4 +188,8 @@ State on 2026-12-28. API = `TicketApiIntegrationTest`.
 | SR-18 | `TicketVisibilityTest`, API `requesterCannotOpenTicketOfAnotherRequester`, `actionOnTicketOfAnotherRequesterReturnsNotFound`, `historyOfAnotherRequesterReturnsNotFound`, `requesterListContainsOnlyOwnTickets`, `technicianAndSupervisorSeeTicketsOfAllRequesters` |
 | NFR-01 | API `listReturnsTwentyNewestTicketsByDefault`, `listReturnsRequestedPage`, `sessionOfFirstRequestReplacesPasswordCheck`; official load measurement open |
 | NFR-03 | API `healthCheckIsPublic`, `scripts/smoke-test.sh` in CI |
-| NFR-02, NFR-04 | No check yet |
+| SR-20 | API `technicianListsOnlyTicketsAssignedToThem`, `listIsFilteredByStatus`, `statusFilterNeverShowsTicketsOfOtherRequesters`, `rejectsUnknownStatusFilterWithClearMessage` |
+| SR-21 | `WebInterfaceTest`; page checked by hand in a browser with all three roles |
+| SR-22 | `WebInterfaceTest.ticketAndHistoryShowNamesOfPeople` |
+| NFR-02 | [Usability test](../testing/usability-test.md), not carried out yet |
+| NFR-04 | `StoredUserDataTest` |

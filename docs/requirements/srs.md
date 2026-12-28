@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Version | 0.5 |
+| Version | 0.6 |
 | Date | 2026-12-28 |
 | Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
 | Status | Draft; requirements marked *Proposed* await client validation |
-| Requirement source of truth | [requirements.md](requirements.md) v1.3 – this SRS refers to requirement IDs instead of copying them |
+| Requirement source of truth | [requirements.md](requirements.md) v1.4 – this SRS refers to requirement IDs instead of copying them |
 
 ---
 
@@ -18,7 +18,7 @@ This document describes what the IT Help Desk system shall do and under which co
 ### 1.2 Scope
 The system lets students and staff report IT problems as tickets, lets a supervisor prioritise and assign them, lets technicians resolve them, and gives the supervisor an overview of open, unassigned, overdue and escalated work.
 
-**In scope:** ticket creation and classification, priority, assignment with a workload limit, status workflow with resolution note, reopen limit, closing, status history, response deadline, overdue detection and escalation, dashboard, role-based access.
+**In scope:** ticket creation and classification, priority, assignment with a workload limit, status workflow with resolution note, reopen limit, closing, status history, response deadline, overdue detection and escalation, dashboard, role-based access, web interface.
 
 **Deferred (out of scope for this release):** email notifications, file attachments, integration with a university login (SSO), showing late assignments afterwards (G-6), reporting exports.
 
@@ -157,16 +157,16 @@ Conditions are checked in this order; the first rule that matches decides.
 
 ### 5.1 REST API
 
-All endpoints except `/actuator/health` and `/actuator/info` require a login. The first request uses HTTP Basic and starts a session of 30 minutes; later requests can send the session cookie instead of the password. Request and response bodies are JSON. Errors use `application/problem+json` with `title`, `status` and `detail`, except 401, which has no body.
+The web page and `/actuator/health` and `/actuator/info` are public; all other addresses require a login. The first request uses HTTP Basic and starts a session of 30 minutes; later requests can send the session cookie instead of the password. Request and response bodies are JSON. Errors use `application/problem+json` with `title`, `status` and `detail`, except 401, which has no body.
 
 Error codes: 400 invalid input (`detail` names the wrong field) · 401 no valid login · 403 role or person not allowed · 404 ticket or user not found, or ticket not visible · 409 rule violated or ticket changed by someone else at the same time.
 
 | Method and path | Role | Body | Success | Requirements |
 | --- | --- | --- | --- | --- |
 | `POST /api/tickets` | Requester | `{title, description, category, location}` | 201 ticket / 403 for other roles | UR-01, SR-01 … SR-03 |
-| `GET /api/tickets?page=0&size=20` | Any; a requester gets only own tickets | – | 200 list, newest first; total number in the header `X-Total-Count` / 400 if `page` < 0 or `size` is not 1–100 | UR-01, SR-18, NFR-01 |
+| `GET /api/tickets?page=0&size=20` | Any; a requester gets only own tickets | – | 200 list, newest first; total number in the header `X-Total-Count` / 400 if `page` < 0 or `size` is not 1–100. Optional: `status=NEW` for one status, `mine=true` for the tickets assigned to the technician | UR-01, UR-03, SR-18, SR-20, NFR-01 |
 | `GET /api/tickets/{id}` | Any; a requester only own tickets | – | 200 ticket / 404 | UR-01, SR-14, SR-15, SR-18, SR-19 |
-| `GET /api/tickets/{id}/history` | Same as above | – | 200 list of `{from, to, actorId, at, note}`, oldest first / 404 | UR-07, SR-13 |
+| `GET /api/tickets/{id}/history` | Same as above | – | 200 list of `{from, to, actorId, actorName, at, note}`, oldest first / 404 | UR-07, SR-13, SR-22 |
 | `PUT /api/tickets/{id}/priority` | Supervisor | `{priority}` | 200 ticket / 409 if the ticket is CLOSED | SR-04 |
 | `POST /api/tickets/{id}/assign` | Supervisor | `{technicianId}` | 200 ticket | SR-05 … SR-07 |
 | `POST /api/tickets/{id}/start` | Assigned technician | – | 200 ticket | SR-09 |
@@ -174,14 +174,25 @@ Error codes: 400 invalid input (`detail` names the wrong field) · 401 no valid 
 | `POST /api/tickets/{id}/reopen` | Own requester | – | 200 ticket | SR-11 |
 | `POST /api/tickets/{id}/close` | Own requester or supervisor | – | 200 ticket | SR-12 |
 | `GET /api/dashboard` | Supervisor | – | 200 `{open, unassigned, overdue, escalated, escalatedTicketIds, openPerTechnician}`; the ids are sorted from the oldest ticket | UR-06, SR-16, SR-19 |
+| `GET /api/technicians` | Supervisor | – | 200 list of `{id, name, openTickets}`, sorted by name | SR-21 |
+| `GET /api/me` | Any | – | 200 `{id, name, role}` of the logged-in user | SR-21 |
+| `POST /api/logout` | Any | – | 204, the session ends | SR-17, SR-21 |
 | `GET /actuator/health` | Public | – | 200 `{"status":"UP"}` | NFR-03 |
 
-Ticket response fields: `id, title, description, category, location, status, priority, requesterId, technicianId, createdAt, assignedAt, resolutionNote, resolvedAt, reopenCount, responseDeadline, overdue, escalated`.
+Ticket response fields: `id, title, description, category, location, status, priority, requesterId, requesterName, technicianId, technicianName, createdAt, assignedAt, resolutionNote, resolvedAt, reopenCount, responseDeadline, overdue, escalated`.
 
 A ticket of another requester gives 404 on every endpoint, also on the actions, so its existence is not revealed (SR-18).
 
 ### 5.2 User interface
-A simple browser UI is planned on top of the same API (requester form, technician list, supervisor dashboard). Its usability is measured by NFR-02.
+The web page at `/` uses the API of §5.1 and contains no rules of its own; the server checks every action again.
+
+| Role | Start page | Actions on a ticket |
+| --- | --- | --- |
+| Requester | Form to report a problem, list of own tickets | Confirm that it is fixed, open it again |
+| Technician | List of the tickets assigned to them; all tickets on request | Start work, resolve with a note |
+| Supervisor | Dashboard with escalated tickets and workload, list of all tickets | Set priority, assign, close |
+
+Every ticket page shows the details and the history with names. An action that is not possible is not shown. The page works on a phone and on a computer. Text of users is shown as plain text, and the browser runs only scripts from the server (Content Security Policy). The usability is measured by NFR-02.
 
 ---
 
@@ -237,9 +248,9 @@ NFR-01 … NFR-04 with measure, threshold and conditions: [requirements.md – N
 | NFR | Measure | Status |
 | --- | --- | --- |
 | NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | Not measured officially yet; the measurement in the Docker environment is open. Trial on a laptop with 1,000 tickets and 50 users for 15 s: p95 56 ms |
-| NFR-02 usability | 4 of 5 participants within 2 min | Not measured yet (needs UI) |
+| NFR-02 usability | 4 of 5 participants within 2 min | Interface ready; [test](../testing/usability-test.md) not carried out yet |
 | NFR-03 health | `UP` within 60 s of `docker compose up` | Checked by `scripts/smoke-test.sh` in every CI run, limit 60 s; first local trial: 10 s after the start of the application container |
-| NFR-04 privacy | 0 plaintext passwords | BCrypt implemented; inspection test planned |
+| NFR-04 privacy | 0 plaintext passwords | Checked by `StoredUserDataTest`: only BCrypt hashes, only name, email and role |
 
 ---
 
@@ -257,5 +268,6 @@ Given–When–Then criteria for the functional Must requirements and the change
 | 0.3 | 2026-12-28 | Test deployment with Docker added to the status of NFR-01 and NFR-03. No requirement changed |
 | 0.4 | 2026-12-28 | Client session 02: escalation (CR-02, SR-19), locked priority of closed tickets (CR-03), reopen above the workload limit (CR-05); AS-01, AS-02 and AS-06 confirmed |
 | 0.5 | 2026-12-28 | Only requesters create tickets (CR-04); the dashboard lists the escalated tickets (CR-02); order of the checks for an assignment (defects D-04 and D-05) |
+| 0.6 | 2026-12-28 | Web interface, filters for the ticket list and names of people (CR-06, SR-20 to SR-22); check for NFR-04 |
 
 Requirement-level changes: [change-log.md](change-log.md).

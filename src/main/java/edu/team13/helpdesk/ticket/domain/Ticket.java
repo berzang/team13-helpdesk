@@ -164,15 +164,25 @@ public class Ticket {
     }
 
     public Instant getResponseDeadline() {
-        return createdAt.plus(getPriority().orElse(Priority.MEDIUM).getResponseTime());
+        return createdAt.plus(getEffectivePriority().getResponseTime());
     }
 
     public boolean isOverdue(Instant now) {
         return status == TicketStatus.NEW && now.isAfter(getResponseDeadline());
     }
 
+    public boolean isEscalated(Instant now) {
+        return status == TicketStatus.NEW && getEffectivePriority().getEscalationTime()
+                .filter(time -> now.isAfter(createdAt.plus(time)))
+                .isPresent();
+    }
+
     public boolean isVisibleTo(Actor actor) {
         return actor.role() != Role.REQUESTER || isRequester(actor);
+    }
+
+    private Priority getEffectivePriority() {
+        return getPriority().orElse(Priority.MEDIUM);
     }
 
     private boolean isRequester(Actor actor) {

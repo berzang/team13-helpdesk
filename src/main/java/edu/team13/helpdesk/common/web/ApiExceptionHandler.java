@@ -11,7 +11,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import tools.jackson.databind.exc.InvalidFormatException;
+import tools.jackson.databind.exc.MismatchedInputException;
 
 import java.util.Arrays;
 import java.util.stream.Collectors;
@@ -52,10 +52,11 @@ public class ApiExceptionHandler {
     }
 
     private static String unreadableBodyDetail(HttpMessageNotReadableException e) {
-        if (e.getMostSpecificCause() instanceof InvalidFormatException invalid
-                && invalid.getTargetType() != null && invalid.getTargetType().isEnum()
-                && !invalid.getPath().isEmpty()) {
+        if (e.getMostSpecificCause() instanceof MismatchedInputException invalid && !invalid.getPath().isEmpty()) {
             String field = invalid.getPath().getLast().getPropertyName();
+            if (invalid.getTargetType() == null || !invalid.getTargetType().isEnum()) {
+                return field + " has an invalid value";
+            }
             String allowed = Arrays.stream(invalid.getTargetType().getEnumConstants())
                     .map(Object::toString)
                     .collect(Collectors.joining(", "));

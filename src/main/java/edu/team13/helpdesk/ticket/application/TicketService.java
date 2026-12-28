@@ -83,8 +83,14 @@ public class TicketService {
         return ticket;
     }
 
-    public Ticket assign(long id, Actor actor, long technicianUserId) {
+    public Ticket assign(long id, Actor actor, Long technicianUserId) {
         Ticket ticket = findVisible(id, actor);
+        if (actor.role() != Role.SUPERVISOR) {
+            throw new NotAllowedException("only SUPERVISOR can assign tickets");
+        }
+        if (technicianUserId == null) {
+            throw new IllegalArgumentException("technicianId is required");
+        }
         Actor technician = users.findWithLockById(technicianUserId)
                 .orElseThrow(() -> new NotFoundException("user " + technicianUserId + " not found"))
                 .toActor();

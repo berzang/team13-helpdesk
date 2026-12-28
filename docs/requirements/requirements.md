@@ -2,13 +2,13 @@
 
 | | |
 | --- | --- |
-| Version | 1.1 |
-| Date | 2026-12-17 |
-| Status | Draft baseline, awaiting client validation |
-| Sources | [Interview 01](elicitation/interview-01.md) (INT-01), [Document analysis 01](elicitation/document-analysis-01.md) (DA), [Simulated client profile](elicitation/simulated-client-profile.md) (RC), project proposal (PROP) |
+| Version | 1.2 |
+| Date | 2026-12-28 |
+| Status | Open questions answered in session 02; some details still *Proposed* |
+| Sources | [Interview 01](elicitation/interview-01.md) (INT-01), [Session 02](elicitation/interview-02.md) (INT-02), [Document analysis 01](elicitation/document-analysis-01.md) (DA), [Simulated client profile](elicitation/simulated-client-profile.md) (RC), project proposal (PROP) |
 | Change history | [change-log.md](change-log.md) |
 
-**Validation note.** Requirements marked *Proposed* contain details the team added that were not discussed in interview 01 (field lengths, assigning only after priority, default deadline before priority, history, visibility, concurrency, health check, password storage). They are to be confirmed in the validation session with the client.
+**Validation note.** Requirements marked *Proposed* contain details the team added that were not discussed in interview 01 (field lengths, assigning only after priority, default deadline before priority, history, visibility, concurrency, health check, password storage). Session 02 confirmed the required fields (SR-01) and the start of the deadline (SR-14). The rest is to be confirmed in the client acceptance session.
 
 **Conventions.** "shall" marks a mandatory requirement. Priority uses MoSCoW: **M**ust, **S**hould, **C**ould. Status values: Proposed, Approved, Implemented, Verified, Changed, Rejected. Verification methods: UT unit test, IT integration test, AT acceptance test, LT load test, UST usability test, INS inspection.
 
@@ -20,7 +20,7 @@
 
 | ID | Statement | Type | Source | Rationale | Priority | Depends on | Status | Ver. | Verification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| UR-01 | A requester shall be able to report an IT problem and follow its status until it is closed. | F | INT-01 J1, OQ-02 | Requests get lost today (RC) | M | – | Approved | 1.0 | AT |
+| UR-01 | A requester shall be able to report an IT problem and follow its status until it is closed. | F | INT-01 J1, INT-02 Q2 | Requests get lost today (RC) | M | – | Approved | 1.0 | AT |
 | UR-02 | A supervisor shall be able to set the priority of a reported problem and assign it to a technician. | F | INT-01 C2, D1 | Urgent work must be handled first; one person dispatches | M | UR-01 | Approved | 1.0 | AT |
 | UR-03 | A technician shall be able to see the problems assigned to them, work on them and record how each was resolved. | F | INT-01 E1, E2 | Clear ownership; resolution must be documented | M | UR-02 | Approved | 1.0 | AT |
 | UR-04 | A requester shall be able to confirm that a problem is fixed, or reopen it a limited number of times if it is not. | F | INT-01 E3, E4 | Tickets were closed while the problem remained (RC) | M | UR-03 | Approved | 1.0 | AT |
@@ -36,17 +36,17 @@
 
 | ID | Statement | Type | Source | Rationale | Priority | Depends on | Status | Ver. | Verification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SR-01 | The system shall create a ticket only when title (1–100 characters after trimming), description (1–2000 characters), category and location (1–50 characters) are present and valid; otherwise it shall reject the request with a field error and create no ticket. | F | OQ-03 (assumption), INT-01 B3 | Complete, usable tickets | M | UR-01 | Proposed | 1.0 | UT, IT |
+| SR-01 | The system shall create a ticket only when title (1–100 characters after trimming), description (1–2000 characters), category and location (1–50 characters) are present and valid; otherwise it shall reject the request with a field error and create no ticket. | F | INT-02 Q3, INT-01 B3 | Complete, usable tickets | M | UR-01 | Approved | 1.0 | UT, IT |
 | SR-02 | The category shall be one of HARDWARE, SOFTWARE, NETWORK or ACCOUNT. | F | INT-01 C1 | Fixed list keeps reporting simple | M | SR-01 | Approved | 1.0 | UT |
 | SR-03 | A newly created ticket shall have status NEW, no priority, no assigned technician, a reopen count of 0 and the creation time recorded. | F | INT-01 E1 | Defined initial state | M | SR-01 | Approved | 1.0 | UT |
-| SR-04 | Only a supervisor shall set or change a ticket's priority, which shall be LOW, MEDIUM or HIGH; a request from any other role shall be rejected and leave the ticket unchanged. | F | INT-01 C2, C3 | Resolves the urgency conflict | M | SR-03 | Approved | 1.0 | UT, IT |
+| SR-04 | Only a supervisor shall set or change a ticket's priority, which shall be LOW, MEDIUM or HIGH; a request from any other role shall be rejected and leave the ticket unchanged. The priority of a CLOSED ticket shall not be changed. | F | INT-01 C2, C3; INT-02 Q5 (CR-03) | Resolves the urgency conflict; a closed ticket is a record | M | SR-03 | Changed | 1.2 | UT, IT |
 
 ### Assignment
 
 | ID | Statement | Type | Source | Rationale | Priority | Depends on | Status | Ver. | Verification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | SR-05 | Only a supervisor shall assign a NEW ticket to a technician, and only after its priority is set; on success the status shall become ASSIGNED and the assignment time shall be recorded. | F | INT-01 D1, F2 | Assignment is the "response" | M | SR-04 | Proposed | 1.0 | UT, IT |
-| SR-06 | The system shall reject an assignment that would give a technician more than 5 open tickets (status ASSIGNED or IN_PROGRESS); the ticket shall stay unchanged. | F | INT-01 D2 | Fair, realistic workload | M | SR-05 | Approved | 1.0 | UT, IT |
+| SR-06 | The system shall reject an assignment that would give a technician more than 5 open tickets (status ASSIGNED or IN_PROGRESS); the ticket shall stay unchanged. A reopened ticket is not a new assignment: it returns to its technician even if this technician then has more than 5. | F | INT-01 D2; INT-02 Q4 (CR-05) | Fair, realistic workload | M | SR-05 | Changed | 1.2 | UT, IT |
 | SR-07 | When two assignment requests for the same ticket or the same technician arrive at the same time, the system shall apply at most one that keeps SR-05 and SR-06 true and reject the other. | F | PROP, course guide (concurrency) | Two supervisors working at once | S | SR-06 | Proposed | 1.0 | IT |
 
 ### Status workflow
@@ -64,9 +64,10 @@
 
 | ID | Statement | Type | Source | Rationale | Priority | Depends on | Status | Ver. | Verification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| SR-14 | The response deadline shall be the creation time plus 4 hours (HIGH), 24 hours (MEDIUM) or 72 hours (LOW) in calendar hours; until a priority is set, the MEDIUM target shall apply. | F | INT-01 F1, F3 | Agreed service level | S | SR-04 | Proposed | 1.0 | UT |
+| SR-14 | The response deadline shall be the creation time plus 4 hours (HIGH), 24 hours (MEDIUM) or 72 hours (LOW) in calendar hours; until a priority is set, the MEDIUM target shall apply. | F | INT-01 F1, F3; INT-02 Q6 | Agreed service level | S | SR-04 | Approved | 1.0 | UT |
 | SR-15 | A ticket shall be overdue when it is still NEW after its response deadline; a ticket checked exactly at the deadline shall not be overdue. | F | INT-01 F2, F4 | Defined boundary | S | SR-14 | Approved | 1.0 | UT |
-| SR-16 | The dashboard shall show the number of open tickets (not CLOSED), unassigned tickets (NEW), overdue tickets, and open tickets per technician (ASSIGNED or IN_PROGRESS, as in SR-06). | F | INT-01 G1 | Daily overview | S | SR-15 | Approved | 1.0 | IT, AT |
+| SR-16 | The dashboard shall show the number of open tickets (not CLOSED), unassigned tickets (NEW), overdue tickets, escalated tickets, and open tickets per technician (ASSIGNED or IN_PROGRESS, as in SR-06). | F | INT-01 G1; INT-02 Q7 (CR-02) | Daily overview | S | SR-15, SR-19 | Changed | 1.2 | UT, IT, AT |
+| SR-19 | A ticket shall be escalated when it is still NEW more than 4 hours (HIGH) or more than 48 hours (MEDIUM) after its creation; a LOW ticket shall never be escalated. Exactly at the limit a ticket shall not be escalated. Until a priority is set, the MEDIUM rule shall apply (assumption AS-06). Escalation shall not change the priority. | F | INT-02 Q7 (CR-02) | Urgent work must stand out from other late work | S | SR-14 | Approved | 1.2 | UT, IT |
 
 ### Users and access
 
@@ -112,7 +113,7 @@ Every other combination is rejected (SR-08).
 
 ---
 
-## Acceptance criteria for Must requirements
+## Acceptance criteria for Must requirements and changed rules
 
 | Req. | Given | When | Then |
 | --- | --- | --- | --- |
@@ -121,15 +122,19 @@ Every other combination is rejected (SR-08).
 | SR-02 | A requester is logged in | they submit a ticket with category PRINTER | the request is rejected with an error that lists the four allowed categories and no ticket is created |
 | SR-03 | A requester is logged in | they submit a valid ticket | the ticket has status NEW, no priority, no technician, reopen count 0 and the current time as creation time |
 | SR-04 | Ticket T1 is NEW | the requester tries to set priority HIGH | the request is rejected and T1 has no priority |
+| SR-04 | Ticket T1 is CLOSED with priority LOW | a supervisor sets priority HIGH | the request is rejected and T1 keeps priority LOW |
 | SR-05 | Ticket T1 is NEW with no priority | a supervisor assigns it to technician Ali | the request is rejected and T1 stays NEW |
 | SR-06 | Technician Ali has 5 tickets in ASSIGNED or IN_PROGRESS | a supervisor assigns NEW ticket T6 to Ali | the request is rejected and T6 stays NEW |
 | SR-06 | Technician Ali has 4 open tickets | a supervisor assigns NEW ticket T5 to Ali | T5 becomes ASSIGNED to Ali and its assignment time is recorded |
+| SR-06, SR-11 | Technician Ali has 5 open tickets; T1 is RESOLVED and belongs to Ali | the requester reopens T1 | T1 becomes ASSIGNED to Ali, who now has 6 open tickets |
 | SR-08 | Ticket T1 is NEW | anyone tries to set it to RESOLVED | the request is rejected and T1 stays NEW |
 | SR-09 | Ticket T1 is IN_PROGRESS assigned to Ali | technician Mert tries to resolve it | the request is rejected and T1 stays IN_PROGRESS |
 | SR-10 | Ticket T1 is IN_PROGRESS assigned to Ali | Ali resolves it with a blank note | the request is rejected and T1 stays IN_PROGRESS |
 | SR-11 | Ticket T1 is RESOLVED with reopen count 1 | its requester reopens it | T1 becomes ASSIGNED to the same technician with reopen count 2 |
 | SR-11 | Ticket T1 is RESOLVED with reopen count 2 | its requester reopens it | the request is rejected, T1 stays RESOLVED with reopen count 2 |
 | SR-12 | Ticket T1 is CLOSED | its requester tries to reopen it | the request is rejected and T1 stays CLOSED |
+| SR-16, SR-19 | HIGH ticket T1 is NEW and was created exactly 4 hours ago | the supervisor opens the dashboard | T1 is not counted as escalated; one second later it is |
+| SR-16, SR-19 | MEDIUM ticket T2 is NEW and was created 25 hours ago | the supervisor opens the dashboard | T2 is counted as overdue but not as escalated |
 | SR-17 | No user is logged in | a request to list tickets is sent | the request is rejected as unauthenticated |
 
 ---
@@ -142,32 +147,33 @@ Every other combination is rejected (SR-08).
 | UR-02 | SR-04, SR-05, SR-06, SR-07 |
 | UR-03 | SR-08, SR-09, SR-10 |
 | UR-04 | SR-11, SR-12 |
-| UR-05 | SR-14, SR-15 |
-| UR-06 | SR-16 |
+| UR-05 | SR-14, SR-15, SR-19 |
+| UR-06 | SR-16, SR-19 |
 | UR-07 | SR-13 |
 
 ---
 
 ## Traceability: system requirements to tests
 
-State on 2026-12-27. API = `TicketApiIntegrationTest`.
+State on 2026-12-28. API = `TicketApiIntegrationTest`.
 
 | Requirement | Tests |
 | --- | --- |
 | SR-01 | `TicketTest` (incl. exactly 100, 2000 and 50 characters), API `rejectsInvalidTicketWithBadRequest` |
 | SR-02 | `TicketTest.rejectsMissingCategory`, API `rejectsUnknownCategoryWithClearMessage` |
 | SR-03 | `TicketTest.newTicketStartsAsNewWithoutPriorityOrTechnician`, API `requesterCreatesTicketThatIsStored` |
-| SR-04 | `TicketAssignmentTest` (priority tests), API `requesterCannotSetPriority`, `rejectsUnknownPriorityWithClearMessage` |
+| SR-04 | `TicketAssignmentTest` (priority tests), `TicketReopenCloseTest.priorityOfClosedTicketCannotBeChanged`, API `priorityOfClosedTicketReturnsConflict`, `requesterCannotSetPriority`, `rejectsUnknownPriorityWithClearMessage` |
 | SR-05 | `TicketAssignmentTest`, API `ticketGoesThroughWholeLifecycle` |
-| SR-06 | `TicketAssignmentTest` (4 and 5 open tickets), API `rejectsSixthOpenTicketForTechnicianWithConflict` |
+| SR-06 | `TicketAssignmentTest` (4 and 5 open tickets), API `rejectsSixthOpenTicketForTechnicianWithConflict`, `reopenedTicketReturnsToTechnicianWhoAlreadyHasFiveOpenTickets` |
 | SR-07 | `ParallelAssignmentTest.secondAssignmentIsRejectedWhileFirstOneIsNotCommitted` (same technician), `sameTicketIsAssignedOnlyOnce` (same ticket) |
 | SR-08 | `TicketAssignmentTest`, `TicketWorkflowTest`, `TicketReopenCloseTest` (wrong-status tests, incl. `cannotResolveNewTicket`) |
 | SR-09, SR-10 | `TicketWorkflowTest`, API `ticketGoesThroughWholeLifecycle` |
-| SR-11 | `TicketReopenCloseTest`; no integration test yet |
+| SR-11 | `TicketReopenCloseTest`, API `reopenedTicketReturnsToTechnicianWhoAlreadyHasFiveOpenTickets` |
 | SR-12 | `TicketReopenCloseTest`, API `ticketGoesThroughWholeLifecycle` |
 | SR-13 | `TicketHistoryTest`, API `statusHistoryIsStoredInDatabase`, `historyListsStatusChangesInOrder` |
 | SR-14, SR-15 | `TicketDeadlineTest`, API `ticketShowsResponseDeadlineOfItsPriority`, `onlyUnansweredTicketAfterItsDeadlineIsOverdue` |
 | SR-16 | `DashboardSummaryTest`, API `dashboardShowsCountsToSupervisor`, `dashboardIsForbiddenForOtherRoles` |
+| SR-19 | `TicketEscalationTest`, `DashboardSummaryTest.escalatedTicketsAreCountedSeparatelyFromOverdueTickets`, API `escalatedTicketIsShownInTicketAndOnDashboard` |
 | SR-17 | API `rejectsRequestWithoutLogin`, `LoginSessionTest` |
 | SR-18 | `TicketVisibilityTest`, API `requesterCannotOpenTicketOfAnotherRequester`, `actionOnTicketOfAnotherRequesterReturnsNotFound`, `historyOfAnotherRequesterReturnsNotFound`, `requesterListContainsOnlyOwnTickets`, `technicianAndSupervisorSeeTicketsOfAllRequesters` |
 | NFR-01 | API `listReturnsTwentyNewestTicketsByDefault`, `listReturnsRequestedPage`, `sessionOfFirstRequestReplacesPasswordCheck`; official load measurement open |

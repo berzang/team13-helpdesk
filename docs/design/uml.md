@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Version | 0.2 |
-| Date | 2026-12-27 |
+| Version | 0.3 |
+| Date | 2026-12-28 |
 | Based on | [Requirements register v1.1](../requirements/requirements.md), code after TDD cycle 15 (branch `KAN-17-read-api`) |
 
-The diagrams are stored with the code in [diagrams](diagrams). The use case diagram is an SVG file; the others are written in Mermaid (`.mmd`) and exported as images, so every change is visible in the Git history. Everything shown in version 0.2 is implemented. How the models changed is listed in the [Model history](#model-history).
+The diagrams are stored with the code in [diagrams](diagrams). The use case diagram is an SVG file; the others are written in Mermaid (`.mmd`) and exported as images, so every change is visible in the Git history. Everything shown in version 0.3 is implemented. How the models changed is listed in the [Model history](#model-history).
 
 ---
 
@@ -48,6 +48,7 @@ Source: [class.mmd](diagrams/class.mmd)
 - **Workload is passed in.** `assign` receives the technician's current open-ticket count from the service, so the domain stays free of queries and the 5-ticket boundary is unit-tested (SR-06).
 - **Time is passed in.** Every status method takes `Instant now`; tests use fixed times and check the SR-14/SR-15 deadline boundaries exactly.
 - **The deadline is calculated, not stored.** `getResponseDeadline` adds the response time of the priority (4, 24 or 72 hours) to the creation time. A new priority therefore changes the deadline at once and no second value can become wrong.
+- **Escalation is calculated too.** `isEscalated` compares the age of a NEW ticket with the escalation time of its priority (HIGH 4 hours, MEDIUM 48 hours, LOW none). It does not change the priority, because only the supervisor sets it (SR-04, SR-19).
 - **The history belongs to the ticket.** `StatusChange` has no identity of its own (composition). One private method changes the status and adds the entry, so no status change can miss the history (SR-13).
 - **Visibility is a rule of the ticket.** `isVisibleTo` decides who may see it (SR-18); the service turns "not visible" into 404.
 - **`version`** is the optimistic-locking field. It protects one ticket against two changes at the same time; the limit of a technician needs the lock shown in [§4](#4-sequence-diagram-assign-a-ticket-normal-and-limit-reached-paths) (SR-07).
@@ -63,7 +64,7 @@ Source: [state.mmd](diagrams/state.mmd)
 - Any event not drawn from a state is rejected with 409 and the ticket keeps its state (SR-08). Example: `close` in ASSIGNED.
 - If the state fits but the **actor** is wrong, the request is rejected with 403 (for example another technician calls `start`). Another requester gets 404 for every action, because the ticket is hidden from them (SR-18). `start`, `resolve`, `reopen` and `close` check the state first; `assign` checks the role first.
 - A missing or too long resolution note is invalid input: 400, and the ticket stays IN_PROGRESS (SR-10).
-- `setPriority` is not a transition. The code currently accepts it in every state, including CLOSED (see [§7](#7-known-gaps-and-limitations)).
+- `setPriority` is not a transition. It is accepted in every state except CLOSED, where it gives 409 (SR-04, change request [CR-03](../requirements/change-log.md)).
 - After reopen the ticket goes back to the **same technician** (SR-11), which is why the target is ASSIGNED and not NEW. The last resolution note stays visible until the next one replaces it; the history keeps all notes.
 - The diagram matches the [transition table](../requirements/requirements.md#status-transition-table) one to one, and each transition has unit tests in `TicketAssignmentTest`, `TicketWorkflowTest` and `TicketReopenCloseTest`.
 
@@ -98,8 +99,8 @@ No ticket is stored on any rejected path (checked by `rejectsInvalidTicketWithBa
 | Diagram | Requirements it explains |
 | --- | --- |
 | Use case | UR-01 … UR-07, SR-17 |
-| Class | SR-01 … SR-16, SR-18, NFR-04 (no password in the domain), SR-07 (`version`) |
-| State | SR-01, SR-03 … SR-06, SR-08 … SR-12, SR-15, transition table |
+| Class | SR-01 … SR-16, SR-18, SR-19, NFR-04 (no password in the domain), SR-07 (`version`) |
+| State | SR-01, SR-03 … SR-06, SR-08 … SR-12, SR-15, SR-19, transition table |
 | Sequence: assign | SR-05, SR-06, SR-07 (lock and `version`), SR-17, SR-18, defect D-02 |
 | Sequence: report | SR-01, SR-02, SR-03, SR-17, defect D-01 |
 
@@ -107,16 +108,16 @@ No ticket is stored on any rejected path (checked by `rejectsInvalidTicketWithBa
 
 ## 7. Known gaps and limitations
 
-G-1 to G-4 were found while checking the models against the running application on 2026-12-22, G-5 and G-6 around the review of PR #5 on 2026-12-25. The open gaps are questions for the next client session.
+G-1 to G-4 were found while checking the models against the running application on 2026-12-22, G-5 and G-6 around the review of PR #5 on 2026-12-25. The client decided G-2 to G-6 in [session 02](../requirements/elicitation/interview-02.md) on 2026-12-28.
 
 | # | Observed behavior | Requirement | Status / next step |
 | --- | --- | --- | --- |
 | G-1 | 20 parallel assignments of different tickets to one technician: 6 were accepted instead of 5. `@Version` protects one ticket, not the technician's count; both transactions read the count before either commits. | SR-07, SR-06 | **Closed** on 2026-12-27: defect D-02, the technician row is locked while counting |
-| G-2 | A technician with 5 open tickets gets a 6th when a requester reopens a RESOLVED ticket, because `reopen` does not check the limit. | SR-06 and SR-11 do not say what should happen | Ask the client; then change the requirement or the code |
-| G-3 | Technicians and supervisors can also create tickets; `Ticket.create` does not check the role. | UR-01, OQ-02 (who may create a ticket is still open) | Ask the client |
-| G-4 | A supervisor can change the priority of a CLOSED ticket. | SR-04 sets no limit; SR-12 only forbids status changes | Ask the client |
-| G-5 | A ticket that is set to HIGH more than 4 hours after its creation is overdue at once. | SR-14 counts from the creation time | Ask the client |
-| G-6 | A ticket that is assigned after its deadline is no longer overdue, so late answers are not visible. | SR-15 counts only NEW tickets | Ask the client |
+| G-2 | A technician with 5 open tickets gets a 6th when a requester reopens a RESOLVED ticket, because `reopen` does not check the limit. | SR-06 and SR-11 do not say what should happen | **Closed** on 2026-12-28: this is what the client wants (CR-05), now stated in SR-06 and tested |
+| G-3 | Technicians and supervisors can also create tickets; `Ticket.create` does not check the role. | UR-01, OQ-02 | **Open, deferred.** The client wants only requester accounts to create tickets (CR-04), but not as a priority for this release |
+| G-4 | A supervisor could change the priority of a CLOSED ticket. | SR-04 set no limit; SR-12 only forbids status changes | **Closed** on 2026-12-28: the priority is locked (CR-03) |
+| G-5 | A ticket that is set to HIGH more than 4 hours after its creation is overdue at once. | SR-14 counts from the creation time | **Closed** on 2026-12-28: this is what the client wants, no change |
+| G-6 | A ticket that is assigned after its deadline is no longer overdue, so late answers are not visible. | SR-15 counts only NEW tickets | **Accepted limitation**: the client does not need it in this release |
 
 ---
 
@@ -126,5 +127,6 @@ G-1 to G-4 were found while checking the models against the running application 
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-22 | First version of all five diagrams | Drawn after TDD cycles 1–5 and the REST API (PR #1, PR #2), so they describe the existing code plus the planned SR-13 and SR-16 classes |
 | 0.2 | 2026-12-27 | All diagrams use classic black and white UML notation. Use case: history is open to everyone who may see the ticket. Class: `StatusChange`, `DashboardSummary`, deadline, overdue and visibility methods are real code. Class: relations of `StatusChange` added. Sequence "assign": the technician row is locked before counting. Sequence "report": broken JSON is rejected before `create` is called. Gap G-1 closed, G-5 and G-6 added | PR #3 (SR-13), PR #4 and #7 (SR-18), PR #5 (SR-14, SR-15), PR #6 (SR-16), PR #9 (D-02) and the read API |
+| 0.3 | 2026-12-28 | Class: `isEscalated`, `escalated` and `escalationTime` added. State: escalation at NEW and the locked priority at CLOSED added. Gaps G-2, G-4 and G-5 closed, G-3 deferred, G-6 accepted | Client session 02 (CR-02, CR-03, CR-05) |
 
 Later changes to the models are added here together with the pull request that caused them.

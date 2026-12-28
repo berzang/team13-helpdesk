@@ -51,4 +51,4 @@
 
 ## Open point
 
-The client was not asked what applies while a ticket has no priority. The team uses the MEDIUM rule, as SR-14 does for the deadline (assumption AS-03). To be confirmed in the client acceptance session.
+The client was not asked what applies while a ticket has no priority. The team uses the MEDIUM rule, as SR-14 does for the deadline (assumption AS-06). To be confirmed in the client acceptance session.

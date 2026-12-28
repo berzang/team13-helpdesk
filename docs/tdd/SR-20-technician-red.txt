@@ -1,0 +1,8 @@
+Command: ./mvnw -B test -Dtest=TicketApiIntegrationTest
+Date: 2026-12-28T23:21:39+03:00
+Result: exit code 1
+
+[ERROR] Tests run: 57, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 25.84 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[ERROR]   TicketApiIntegrationTest.supervisorListsActiveTicketsOfOneTechnician:592 Response header 'X-Total-Count' expected:<2> but was:<3>
+[ERROR] Tests run: 57, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

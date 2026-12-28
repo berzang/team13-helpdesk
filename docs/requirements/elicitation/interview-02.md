@@ -33,13 +33,16 @@
 | 9 | Should a rule from session 01 change (5 open tickets, 2 reopens, 4/24/72 hours)? | No, all rules stay | – (no proposal) | Change the limit, the number of reopens or the times |
 | 10 | What must be ready by 1 January? (at most two) | Escalation (7) and the locked priority of closed tickets (5) | – (no proposal) | Only requester accounts create tickets (2) |
 
-### Follow-up question on the same evening
+### Follow-up questions on the same evening
 
-The sheet did not say what applies while a ticket has no priority. Berzan passed this question on to the client after the session.
+The sheet did not say what applies while a ticket has no priority (question 11). Later the team saw that an assigned ticket could not be given to someone else, although the [role card](simulated-client-profile.md) names the problem of a sick technician (question 12). Berzan passed both questions on to the client after the session.
 
 | # | Question | Answer | Reason given by the team | Other option |
 | --- | --- | --- | --- | --- |
 | 11 | Should a ticket that still has no priority also be escalated after 48 hours? | Accepted: yes, like a MEDIUM ticket | A ticket that nobody looked at must not be forgotten | Only tickets with a priority are escalated |
+| 12 | May the supervisor give an assigned ticket to another technician, for example when a technician is ill? | Yes, also after the technician has started to work | Without this rule the ticket is stuck | Only before the work has started |
+
+For question 12 the client then chose two of four additions that the team suggested: a filter that shows all active tickets of one technician, and a short reason when a ticket is given to someone else. A handover note and a message to the previous technician were not chosen.
 
 ## Findings
 
@@ -58,7 +61,9 @@ The sheet did not say what applies while a ticket has no priority. Berzan passed
 | Only requester accounts create tickets | CR-04 | After the two changes that the client chose; for the current status see the [change log](../change-log.md) |
 | A reopened ticket may exceed the limit of 5 | CR-05 | This release (clarification and test, the code already works this way) |
 | Show late assignments afterwards | – | Deferred |
+| Give a ticket to another technician | CR-07 | This release |
 
 ## Open points
 
 - The first part of OQ-01 (how problems are reported today) was not answered. The assumption from the role card stays: email, phone and walk-in.
+- Details of question 12 that the client was not asked: the ticket returns to ASSIGNED, the limit of 5 also applies to the new technician, and the history names both technicians (assumption AS-07). To be confirmed in the client acceptance session.

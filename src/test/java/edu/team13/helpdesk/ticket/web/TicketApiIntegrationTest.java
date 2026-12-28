@@ -50,6 +50,7 @@ class TicketApiIntegrationTest {
     private static final String OTHER_REQUESTER = "staff@helpdesk.test";
     private static final String SUPERVISOR = "supervisor@helpdesk.test";
     private static final String TECHNICIAN = "tech1@helpdesk.test";
+    private static final String OTHER_TECHNICIAN = "tech2@helpdesk.test";
 
     @Autowired
     MockMvc mvc;
@@ -327,6 +328,47 @@ class TicketApiIntegrationTest {
     }
 
     @Test
+    void supervisorReassignsTicketInProgressAndHistoryNamesBothTechnicians() throws Exception {
+        long id = createTicket("Projector broken");
+        setPriority(id, SUPERVISOR).andExpect(status().isOk());
+        assign(id).andExpect(status().isOk());
+        mvc.perform(post("/api/tickets/" + id + "/start").with(httpBasic(TECHNICIAN, PASSWORD)))
+                .andExpect(status().isOk());
+
+        reassign(id, SUPERVISOR, "{\"technicianId\": " + userId(OTHER_TECHNICIAN) + ", \"reason\": \"Tarik is ill\"}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ASSIGNED"))
+                .andExpect(jsonPath("$.technicianName").value("Deniz Technician"));
+        mvc.perform(get("/api/tickets/" + id + "/history").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(jsonPath("$[2].from").value("IN_PROGRESS"))
+                .andExpect(jsonPath("$[2].to").value("ASSIGNED"))
+                .andExpect(jsonPath("$[2].note").value(
+                        "Reassigned from Tarik Technician to Deniz Technician. Reason: Tarik is ill"));
+        mvc.perform(post("/api/tickets/" + id + "/resolve").with(httpBasic(TECHNICIAN, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"note\": \"done\"}"))
+                .andExpect(status().isConflict());
+    }
+
+    @Test
+    void reassignmentChecksRoleAndTechnicianLikeAssignment() throws Exception {
+        long id = createTicket("Projector broken");
+        setPriority(id, SUPERVISOR).andExpect(status().isOk());
+        assign(id).andExpect(status().isOk());
+
+        reassign(id, TECHNICIAN, "{\"technicianId\": 999999}")
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.detail").value("only SUPERVISOR can reassign tickets"));
+        reassign(id, SUPERVISOR, "{}")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("technicianId is required"));
+        reassign(id, SUPERVISOR, "{\"technicianId\": 999999}").andExpect(status().isNotFound());
+        reassign(id, SUPERVISOR, "{\"technicianId\": " + userId(OTHER_TECHNICIAN) + "}")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("reason is required"));
+        reassign(id, OTHER_REQUESTER, "{\"technicianId\": 1}").andExpect(status().isNotFound());
+    }
+
+    @Test
     void requesterCannotOpenTicketOfAnotherRequester() throws Exception {
         long id = createTicket("Projector broken");
 
@@ -543,6 +585,35 @@ class TicketApiIntegrationTest {
     }
 
     @Test
+    void supervisorListsActiveTicketsOfOneTechnician() throws Exception {
+        long assigned = createTicket("Projector broken");
+        setPriority(assigned, SUPERVISOR).andExpect(status().isOk());
+        assign(assigned).andExpect(status().isOk());
+        tickets.save(resolvedTicket());
+        createTicket("Printer jam");
+
+        mvc.perform(get("/api/tickets?technicianId=" + userId(TECHNICIAN)).with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "2"));
+        mvc.perform(get("/api/tickets?active=true&technicianId=" + userId(TECHNICIAN))
+                        .with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "1"))
+                .andExpect(jsonPath("$[0].id").value(assigned));
+        mvc.perform(get("/api/tickets?technicianId=" + userId(OTHER_TECHNICIAN))
+                        .with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "0"));
+    }
+
+    @Test
+    void technicianFilterNeverShowsTicketsOfOtherRequesters() throws Exception {
+        long id = createTicket("Projector broken");
+        setPriority(id, SUPERVISOR).andExpect(status().isOk());
+        assign(id).andExpect(status().isOk());
+
+        mvc.perform(get("/api/tickets?technicianId=" + userId(TECHNICIAN)).with(httpBasic(OTHER_REQUESTER, PASSWORD)))
+                .andExpect(header().string("X-Total-Count", "0"));
+    }
+
+    @Test
     void statusFilterNeverShowsTicketsOfOtherRequesters() throws Exception {
         createTicket(OTHER_REQUESTER, "Printer jam");
 
@@ -625,6 +696,12 @@ class TicketApiIntegrationTest {
                 .content("""
                         {"technicianId": %d}
                         """.formatted(userId(TECHNICIAN))));
+    }
+
+    private ResultActions reassign(long id, String user, String body) throws Exception {
+        return mvc.perform(post("/api/tickets/" + id + "/reassign").with(httpBasic(user, PASSWORD))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body));
     }
 
     private long userId(String email) {

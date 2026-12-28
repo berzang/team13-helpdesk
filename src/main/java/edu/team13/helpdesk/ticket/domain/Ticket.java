@@ -113,16 +113,25 @@ public class Ticket {
         if (priority == null) {
             throw new TicketRuleException("priority must be set before assignment");
         }
-        if (technician.role() != Role.TECHNICIAN) {
-            throw new TicketRuleException("tickets can only be assigned to technicians");
-        }
-        if (technicianOpenTickets >= MAX_OPEN_TICKETS_PER_TECHNICIAN) {
-            throw new TicketRuleException(
-                    "technician already has " + MAX_OPEN_TICKETS_PER_TECHNICIAN + " open tickets");
-        }
+        requireFreeTechnician(technician, technicianOpenTickets);
         this.technicianId = technician.id();
         this.assignedAt = now;
         changeStatus(TicketStatus.ASSIGNED, actor, now, null);
+    }
+
+    public void reassign(Actor actor, Actor technician, int technicianOpenTickets, Instant now, String handover,
+                         String reason) {
+        requireRole(actor, Role.SUPERVISOR, "reassign tickets");
+        if (status != TicketStatus.ASSIGNED && status != TicketStatus.IN_PROGRESS) {
+            throw new TicketRuleException("cannot reassign a ticket in status " + status);
+        }
+        if (Long.valueOf(technician.id()).equals(technicianId)) {
+            throw new TicketRuleException("the ticket is already assigned to this technician");
+        }
+        requireFreeTechnician(technician, technicianOpenTickets);
+        String note = handover + ". Reason: " + requiredText("reason", reason, 200);
+        this.technicianId = technician.id();
+        changeStatus(TicketStatus.ASSIGNED, actor, now, note);
     }
 
     public void start(Actor actor, Instant now) {
@@ -199,6 +208,16 @@ public class Ticket {
     private void requireAssignedTechnician(Actor actor, String action) {
         if (actor.role() != Role.TECHNICIAN || !Long.valueOf(actor.id()).equals(technicianId)) {
             throw new NotAllowedException("only the assigned technician can " + action);
+        }
+    }
+
+    private static void requireFreeTechnician(Actor technician, int technicianOpenTickets) {
+        if (technician.role() != Role.TECHNICIAN) {
+            throw new TicketRuleException("tickets can only be assigned to technicians");
+        }
+        if (technicianOpenTickets >= MAX_OPEN_TICKETS_PER_TECHNICIAN) {
+            throw new TicketRuleException(
+                    "technician already has " + MAX_OPEN_TICKETS_PER_TECHNICIAN + " open tickets");
         }
     }
 

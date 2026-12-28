@@ -2,11 +2,18 @@
 stateDiagram-v2
     [*] --> NEW : create [all fields valid]<br/>(SR-01, SR-03)
     NEW --> ASSIGNED : assign [supervisor, priority set, technician open < 5]<br/>(SR-05, SR-06)
+    IN_PROGRESS --> ASSIGNED : reassign [supervisor, other technician open < 5]<br/>(SR-23)
     ASSIGNED --> IN_PROGRESS : start [assigned technician]<br/>(SR-09)
     IN_PROGRESS --> RESOLVED : resolve [assigned technician, note 1-1000 chars]<br/>(SR-09, SR-10)
     RESOLVED --> ASSIGNED : reopen [own requester, reopenCount < 2] / reopenCount++<br/>(SR-11)
     RESOLVED --> CLOSED : close [own requester or supervisor]<br/>(SR-12)
     CLOSED --> [*]
+
+    note right of ASSIGNED
+        reassign [supervisor, other technician open < 5]
+        is also possible here. The state stays ASSIGNED
+        and the technician changes (SR-23).
+    end note
 
     note right of CLOSED
         Final state: no status change (SR-12)

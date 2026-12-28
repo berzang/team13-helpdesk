@@ -53,7 +53,7 @@ public class TicketService {
     }
 
     @Transactional(readOnly = true)
-    public Page<Ticket> findVisible(Actor actor, TicketStatus status, boolean mine, int page, int size) {
+    public Page<Ticket> findVisible(Actor actor, TicketFilter filter, int page, int size) {
         if (page < 0 || size < 1 || size > MAX_PAGE_SIZE) {
             throw new IllegalArgumentException(
                     "page must be at least 0 and size must be between 1 and " + MAX_PAGE_SIZE);
@@ -62,11 +62,17 @@ public class TicketService {
         List<Specification<Ticket>> filters = new ArrayList<>();
         if (actor.role() == Role.REQUESTER) {
             filters.add(hasValue("requesterId", actor.id()));
-        } else if (mine) {
+        } else if (filter.mine()) {
             filters.add(hasValue("technicianId", actor.id()));
         }
-        if (status != null) {
-            filters.add(hasValue("status", status));
+        if (filter.technicianId() != null) {
+            filters.add(hasValue("technicianId", filter.technicianId()));
+        }
+        if (filter.status() != null) {
+            filters.add(hasValue("status", filter.status()));
+        }
+        if (filter.active()) {
+            filters.add((ticket, query, criteria) -> ticket.get("status").in(WORKLOAD_STATUSES));
         }
         return tickets.findAll(Specification.allOf(filters), newestFirst);
     }
@@ -115,16 +121,17 @@ public class TicketService {
 
     public Ticket assign(long id, Actor actor, Long technicianUserId) {
         Ticket ticket = findVisible(id, actor);
-        if (actor.role() != Role.SUPERVISOR) {
-            throw new NotAllowedException("only SUPERVISOR can assign tickets");
-        }
-        if (technicianUserId == null) {
-            throw new IllegalArgumentException("technicianId is required");
-        }
-        Actor technician = users.findWithLockById(technicianUserId)
-                .orElseThrow(() -> new NotFoundException("user " + technicianUserId + " not found"))
-                .toActor();
-        ticket.assign(actor, technician, (int) openTicketsOf(technicianUserId), now());
+        UserAccount technician = lockTechnician(actor, technicianUserId, "assign tickets");
+        ticket.assign(actor, technician.toActor(), (int) openTicketsOf(technicianUserId), now());
+        return ticket;
+    }
+
+    public Ticket reassign(long id, Actor actor, Long technicianUserId, String reason) {
+        Ticket ticket = findVisible(id, actor);
+        UserAccount technician = lockTechnician(actor, technicianUserId, "reassign tickets");
+        String previous = ticket.getTechnicianId().flatMap(users::findById).map(UserAccount::getName).orElse("nobody");
+        ticket.reassign(actor, technician.toActor(), (int) openTicketsOf(technicianUserId), now(),
+                "Reassigned from " + previous + " to " + technician.getName(), reason);
         return ticket;
     }
 
@@ -150,6 +157,17 @@ public class TicketService {
         Ticket ticket = findVisible(id, actor);
         ticket.close(actor, now());
         return ticket;
+    }
+
+    private UserAccount lockTechnician(Actor actor, Long technicianUserId, String action) {
+        if (actor.role() != Role.SUPERVISOR) {
+            throw new NotAllowedException("only SUPERVISOR can " + action);
+        }
+        if (technicianUserId == null) {
+            throw new IllegalArgumentException("technicianId is required");
+        }
+        return users.findWithLockById(technicianUserId)
+                .orElseThrow(() -> new NotFoundException("user " + technicianUserId + " not found"));
     }
 
     private long openTicketsOf(long technicianUserId) {

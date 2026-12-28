@@ -1,0 +1,61 @@
+Command: ./mvnw -B test -Dtest=TicketReassignTest,TicketApiIntegrationTest
+Date: 2026-12-28T22:19:59+03:00
+Result: exit code 1
+
+[ERROR] COMPILATION ERROR : 
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[28,15] cannot find symbol
+  symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[39,15] cannot find symbol
+  symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[49,15] cannot find symbol
+  symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[58,15] cannot find symbol
+  symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[68,17] cannot find symbol
+  symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[72,42] cannot find symbol
+  symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[83,40] cannot find symbol
+  symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[92,40] cannot find symbol
+  symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[101,40] cannot find symbol
+  symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[109,43] cannot find symbol
+  symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[116,42] cannot find symbol
+  symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR] BUILD FAILURE
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[28,15] cannot find symbol
+[ERROR]   symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[39,15] cannot find symbol
+[ERROR]   symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[49,15] cannot find symbol
+[ERROR]   symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[58,15] cannot find symbol
+[ERROR]   symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[68,17] cannot find symbol
+[ERROR]   symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR]   location: variable accepted of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[72,42] cannot find symbol
+[ERROR]   symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR]   location: variable rejected of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[83,40] cannot find symbol
+[ERROR]   symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[92,40] cannot find symbol
+[ERROR]   symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[101,40] cannot find symbol
+[ERROR]   symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR]   location: variable ticket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[109,43] cannot find symbol
+[ERROR]   symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR]   location: variable newTicket of type edu.team13.helpdesk.ticket.domain.Ticket
+[ERROR] src/test/java/edu/team13/helpdesk/ticket/domain/TicketReassignTest.java:[116,42] cannot find symbol
+[ERROR]   symbol:   method reassign(edu.team13.helpdesk.user.domain.Actor,edu.team13.helpdesk.user.domain.Actor,int,java.time.Instant,java.lang.String)
+[ERROR]   location: variable resolved of type edu.team13.helpdesk.ticket.domain.Ticket

@@ -149,6 +149,8 @@ Not asked.
 
 ## Open questions and assumptions used until answered
 
+OQ-02, OQ-03 and the second part of OQ-01 were answered in [session 02](interview-02.md) on 2026-12-28.
+
 | ID | Question | Assumption we use for now | Owner |
 | --- | --- | --- | --- |
 | OQ-01 | How are problems reported today, and what are the biggest problems? (A1, A2) | As described in the role card: email, phone and walk-in; lost requests and duplicated work | Moaaz Alhamoud |

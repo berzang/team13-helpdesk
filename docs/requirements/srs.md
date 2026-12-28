@@ -52,7 +52,7 @@ The client is **simulated** ([role card](elicitation/simulated-client-profile.md
 | Stakeholder | Interest | Represented by |
 | --- | --- | --- |
 | Head of IT Support Unit (client) | Overview, fair workload, measurable response times | Moaaz Alhamoud (role-player) |
-| Supervisor | Dispatch work quickly, see overdue tickets | User role SUPERVISOR |
+| Supervisor | Dispatch work quickly, see overdue and escalated tickets | User role SUPERVISOR |
 | Technician | Clear list of own work, document fixes | User role TECHNICIAN |
 | Requester (student, staff) | Report quickly, see progress, reopen if not fixed | User role REQUESTER |
 | Faculty management | Simple workload numbers | Indirect, via the client |
@@ -134,7 +134,7 @@ Tested in `TicketTest`: a 100-character title is accepted; 101, 2001 and 51 char
 | Requires | Valid login; ticket exists and is visible to the user, technician exists (otherwise 404) |
 | Pre-condition | Ticket is NEW and has a priority |
 | Post-condition | Success: ticket ASSIGNED, technician's open count + 1. Rejection: ticket unchanged |
-| Side effects | Ticket no longer counts as unassigned or overdue on the dashboard |
+| Side effects | Ticket no longer counts as unassigned, overdue or escalated on the dashboard |
 
 ### 4.3 Decision table: Assign ticket
 

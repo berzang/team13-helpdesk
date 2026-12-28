@@ -57,4 +57,4 @@ Error mapping: invalid input 400 · not logged in 401 · not allowed 403 · not 
 | --- | --- | --- |
 | 0.1 | 2026-12-22 | First description after the REST API |
 | 0.2 | 2026-12-27 | AD-03 (session after login) and AD-04 (lock on the technician) changed after measurement and defect D-02; AD-07, AD-08 and the dashboard added |
-| 0.3 | 2026-12-28 | PostgreSQL and the test deployment with Docker Compose added (AD-05, section 5) |
+| 0.3 | 2026-12-28 | PostgreSQL and the test deployment with Docker Compose added (AD-05, section 5); escalation added to the domain rules (CR-02) |

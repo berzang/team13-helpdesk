@@ -4,7 +4,7 @@
 | --- | --- |
 | Version | 0.3 |
 | Date | 2026-12-28 |
-| Based on | [Requirements register v1.1](../requirements/requirements.md), code after TDD cycle 15 (branch `KAN-17-read-api`) |
+| Based on | [Requirements register v1.2](../requirements/requirements.md), code after TDD cycle 17 (branch `KAN-16-escalation`) |
 
 The diagrams are stored with the code in [diagrams](diagrams). The use case diagram is an SVG file; the others are written in Mermaid (`.mmd`) and exported as images, so every change is visible in the Git history. Everything shown in version 0.3 is implemented. How the models changed is listed in the [Model history](#model-history).
 
@@ -18,14 +18,14 @@ Every use case includes *Log in* (SR-17); only three include arrows are drawn to
 
 | Use case | Actor | Requirements |
 | --- | --- | --- |
-| Report problem | Requester (the other roles are not blocked yet, gap [G-3](#7-known-gaps-and-limitations)) | UR-01, SR-01, SR-02, SR-03 |
-| View tickets | Requester (own tickets), Technician, Supervisor | UR-01, UR-05, SR-14, SR-15, SR-18 |
+| Report problem | Requester (the other roles are not blocked in this release, gap [G-3](#7-known-gaps-and-limitations)) | UR-01, SR-01, SR-02, SR-03 |
+| View tickets | Requester (own tickets), Technician, Supervisor | UR-01, UR-05, SR-14, SR-15, SR-18, SR-19 |
 | Set priority | Supervisor | UR-02, SR-04 |
 | Assign ticket | Supervisor | UR-02, SR-05, SR-06, SR-07 |
 | Start work, Resolve with note | Technician (assigned) | UR-03, SR-09, SR-10 |
 | Reopen ticket | Requester (own ticket) | UR-04, SR-11 |
 | Close ticket | Requester (own ticket), Supervisor | UR-04, SR-12 |
-| View dashboard | Supervisor | UR-05, UR-06, SR-14, SR-15, SR-16 |
+| View dashboard | Supervisor | UR-05, UR-06, SR-14, SR-15, SR-16, SR-19 |
 | View ticket history | Everyone who may see the ticket (assumption: SR-13 does not say who may read it) | UR-07, SR-13, SR-18 |
 
 The diagram shows **who may start** a use case. It does not define the full authorization policy; the exact rules (for example "only the assigned technician", "only the own requester") are in the system requirements and the transition table.

@@ -22,7 +22,7 @@
 
 | # | Question | Answer | Reason given by the team |
 | --- | --- | --- | --- |
-| 1 | What is the biggest problem today? (OQ-01) | Chosen from a list of four: **everyone says their request is urgent** | – (no proposal) |
+| 1 | What is the biggest problem today? (second part of OQ-01) | Chosen from a list of four: **everyone says their request is urgent** | – (no proposal) |
 | 2 | Who may create a ticket? (OQ-02, G-3) | Accepted: only requester accounts (students and staff) | A technician can create a ticket today, but cannot confirm or reopen it |
 | 3 | Which information is required? (OQ-03) | Accepted: title, description, category and location | Only necessary personal data; the requester is known from the account |
 | 4 | A technician has 5 open tickets and an old ticket is reopened. What happens? (G-2) | Accepted: the ticket returns to the same technician, who may then have 6 | This technician knows the problem; the requester should not wait |
@@ -49,6 +49,7 @@
 | A reopened ticket may exceed the limit of 5 | CR-05 | This release (clarification and test, the code already works this way) |
 | Show late assignments afterwards | – | Deferred |
 
-## Open point
+## Open points
 
-The client was not asked what applies while a ticket has no priority. The team uses the MEDIUM rule, as SR-14 does for the deadline (assumption AS-06). To be confirmed in the client acceptance session.
+- The first part of OQ-01 (how problems are reported today) was not answered. The assumption from the role card stays: email, phone and walk-in.
+- The client was not asked what applies while a ticket has no priority. The team uses the MEDIUM rule, as SR-14 does for the deadline (assumption AS-06). To be confirmed in the client acceptance session.

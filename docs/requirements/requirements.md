@@ -8,7 +8,7 @@
 | Sources | [Interview 01](elicitation/interview-01.md) (INT-01), [Session 02](elicitation/interview-02.md) (INT-02), [Document analysis 01](elicitation/document-analysis-01.md) (DA), [Simulated client profile](elicitation/simulated-client-profile.md) (RC), project proposal (PROP) |
 | Change history | [change-log.md](change-log.md) |
 
-**Validation note.** Requirements marked *Proposed* contain details the team added that were not discussed in interview 01 (field lengths, assigning only after priority, default deadline before priority, history, visibility, concurrency, health check, password storage). Session 02 confirmed the required fields (SR-01) and the start of the deadline (SR-14). The rest is to be confirmed in the client acceptance session.
+**Validation note.** Requirements marked *Proposed* contain details the team added that were not discussed in interview 01 (field lengths, assigning only after priority, default deadline before priority, history, visibility, concurrency, health check, password storage). Session 02 confirmed which fields are required (SR-01) and that the deadline starts at the creation (SR-14), so both are *Approved*. Their team details (field lengths, default deadline before priority) and all other details in this list are still to be confirmed in the client acceptance session.
 
 **Conventions.** "shall" marks a mandatory requirement. Priority uses MoSCoW: **M**ust, **S**hould, **C**ould. Status values: Proposed, Approved, Implemented, Verified, Changed, Rejected. Verification methods: UT unit test, IT integration test, AT acceptance test, LT load test, UST usability test, INS inspection.
 
@@ -25,7 +25,7 @@
 | UR-03 | A technician shall be able to see the problems assigned to them, work on them and record how each was resolved. | F | INT-01 E1, E2 | Clear ownership; resolution must be documented | M | UR-02 | Approved | 1.0 | AT |
 | UR-04 | A requester shall be able to confirm that a problem is fixed, or reopen it a limited number of times if it is not. | F | INT-01 E3, E4 | Tickets were closed while the problem remained (RC) | M | UR-03 | Approved | 1.0 | AT |
 | UR-05 | A supervisor shall be able to see which reported problems have not been answered within the agreed time. | F | INT-01 F1–F4 | Measurable service level (PROP) | S | UR-02 | Approved | 1.0 | AT |
-| UR-06 | A supervisor shall be able to see at a glance the open, unassigned and overdue problems and each technician's workload. | F | INT-01 G1 | Fair workload; daily overview | S | UR-05 | Approved | 1.0 | AT |
+| UR-06 | A supervisor shall be able to see at a glance the open, unassigned, overdue and escalated problems and each technician's workload. | F | INT-01 G1; INT-02 Q7 (CR-02) | Fair workload; daily overview | S | UR-05 | Changed | 1.2 | AT |
 | UR-07 | Every change to a problem's status shall be traceable to the person who made it and the time it happened. | F | PROP, RC | Accountability; supports UR-04 disputes | S | UR-01 | Proposed | 1.0 | AT |
 
 ---

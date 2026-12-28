@@ -248,6 +248,23 @@ class TicketApiIntegrationTest {
     }
 
     @Test
+    void reopenedTicketReturnsToTechnicianWhoAlreadyHasFiveOpenTickets() throws Exception {
+        long resolved = tickets.save(resolvedTicket()).getId();
+        for (int i = 0; i < 5; i++) {
+            long id = createTicket("Ticket " + i);
+            setPriority(id, SUPERVISOR).andExpect(status().isOk());
+            assign(id).andExpect(status().isOk());
+        }
+
+        mvc.perform(post("/api/tickets/" + resolved + "/reopen").with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ASSIGNED"))
+                .andExpect(jsonPath("$.technicianId").value(userId(TECHNICIAN)));
+        mvc.perform(get("/api/dashboard").with(httpBasic(SUPERVISOR, PASSWORD)))
+                .andExpect(jsonPath("$.openPerTechnician['" + userId(TECHNICIAN) + "']").value(6));
+    }
+
+    @Test
     void requesterCannotOpenTicketOfAnotherRequester() throws Exception {
         long id = createTicket("Projector broken");
 

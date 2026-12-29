@@ -1,0 +1,128 @@
+# Final Report – IT Help Desk
+
+| | |
+| --- | --- |
+| Team | 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Ali Berkay Eren, Mert Erten |
+| Topic | 4, IT Help Desk and Service Request Workflow |
+| Method | Kanban |
+| Status | **Draft of 2026-12-30.** Parts marked **Open** are filled in when the result exists |
+| Evidence | [Evidence index](evidence-index.md) |
+
+## 1. Product and scope
+
+At a university, problems with computers, networks and projectors are reported by email, by phone or in person. Nobody sees which problems are still open. Our client is the head of the IT support unit. The client is simulated: Moaaz Alhamoud played the role in two sessions and in the review of pull request 18.
+
+The product is a web application with a REST API and a database. It has six core capabilities:
+
+1. Requesters report a problem and see their own tickets.
+2. A supervisor sets the priority and assigns a technician. A technician has at most 5 open tickets.
+3. Technicians start and resolve a ticket. A solution note is required.
+4. The requester confirms the solution or reopens the ticket, at most twice.
+5. Every status change is stored with person and time.
+6. The dashboard shows open, unassigned, overdue and escalated tickets.
+
+**Not included:** email notifications, file attachments, university login, reports as files, and a list of tickets that were answered late. The client agreed to leave out the last one. The details are in the [SRS](requirements/srs.md).
+
+## 2. Important decisions
+
+| Decision | Reason | Price |
+| --- | --- | --- |
+| The rules are inside the class `Ticket` | One place for each rule, fast tests without a server | The class grows with every rule |
+| The technician is locked while an assignment is checked | 20 parallel requests accepted 6 tickets instead of 5 (defect D-02) | Assignments to the same technician wait for each other |
+| The login starts a session | Checking the password in every request was too slow: 2,286 ms instead of the allowed 500 ms | Sessions are lost after a restart |
+| All tests run on H2 and on PostgreSQL | Differences between the databases are found early | The pipeline takes longer |
+| Web page without a framework | No second build, no additional libraries | More own code, no automated browser test |
+
+All nine decisions with their alternatives are in the [architecture](design/architecture.md#3-decisions-and-trade-offs).
+
+## 3. Process
+
+We used Kanban because the members had time at different hours. At most 3 cards may be in progress and 2 in review.
+
+The bottleneck was the review. Two improvements have numbers from before and after:
+
+| Improvement | Before (PR 1–7) | After (PR 8–21) |
+| --- | --- | --- |
+| Ask the reviewer who has time now | Median wait 8.2 hours | Median wait 1.1 hours |
+| CI rejects files with conflict markers | 1 of 7 pull requests had markers | 0 of 14 |
+
+The median cycle time fell from 12.6 to 1.4 hours. The numbers are small, and on 28 December the members also sat together, which made reviews faster. More in the [Kanban document](process/kanban.md).
+
+### What was different from the plan
+
+- **Time:** The project ran for about two weeks, from 16 December to 1 January, instead of six. We therefore kept the product small and did not write a separate report for week 3.
+- **Board:** It was opened eight days after the start. Earlier work was added with its real dates.
+- **Rules:** Pull request 6 was merged without a review, and at least ten cards skipped a column.
+- **Web page:** It was planned, but its requirements were written only on 28 December (CR-06).
+- **Balance:** Most commits come from one member. Each of the other members developed one rule with its tests and reviewed pull requests. See [contributions](process/contributions.md).
+
+## 4. Changes of the requirements
+
+The first baseline was made on 17 December. Seven change requests followed. Four of them changed a rule that already worked:
+
+| Change | Before | After |
+| --- | --- | --- |
+| CR-02 | A late ticket was only shown as overdue | HIGH tickets after 4 hours and MEDIUM tickets after 48 hours are also escalated |
+| CR-03 | The priority of a closed ticket could be changed | It is locked |
+| CR-04 | Every user could create tickets | Only requesters can |
+| CR-07 | The technician of a ticket never changed | A supervisor can give the ticket to another technician and must write a reason |
+
+For each change, the failing test, the passing test and the regression result are in the [change log](requirements/change-log.md#changed-rules-and-their-tests).
+
+## 5. Test results
+
+| Check | Result |
+| --- | --- |
+| Automated tests | 188 of 188 pass on H2 and on PostgreSQL |
+| Line coverage | 99.4 % of the domain layer (goal 80 %), 98.7 % of all Java code. The JavaScript of the page is not measured |
+| TDD | [25 cycles](tdd/README.md) with failing and passing output |
+| Acceptance tests | The three scenarios SC-01 to SC-03 pass |
+| Fault injection | The limit was changed from 5 to 6 on purpose. The tests found it, and the exercise showed a second copy of the limit in the page (D-07) |
+| NFR-01, speed | Passed: 95th percentile between 49 and 92 ms in four runs, limit 500 ms |
+| NFR-02, usability | **Open** |
+| NFR-03, health | Passed: checked in every CI run, limit 60 seconds |
+| NFR-04, privacy | Passed: only password hashes, name, email and role are stored |
+
+## 6. CI, release and operation
+
+Every pull request is built and tested on both databases. Only then the image is built, started and checked. The CI failure in our report is a **controlled exercise** and is labeled as such: a wrong rule stopped the pipeline before the image was built ([analysis](process/ci-failure-analysis.md)).
+
+A tag on `main` runs all checks again and then publishes the image, the JAR file and the checksums. An update and a rollback use the same script. It makes a backup first and checks that no ticket is lost. CI also tries a version that does not start.
+
+- Release `v0.9.0`: **Open**
+- Release `v1.0.0`: **Open**
+- Rollback between the two releases: **Open**
+- Independent setup by Abdulatif Favaz: **Open**
+
+## 7. Client acceptance
+
+**Open.** In the last session the client tries the product and decides about the points that were not confirmed yet: the filters, the web page and the names in the answers (SR-20 to SR-22), and the first assignment time after a change of the technician (AS-07).
+
+## 8. Known limitations
+
+| Limitation | Effect |
+| --- | --- |
+| No email notifications | Users have to open the page to see a change |
+| No automated browser test | An error in the page can stay unnoticed. The page is checked by hand with all three roles |
+| Sessions are kept in memory | Users have to log in again after a restart |
+| No HTTPS in the test environment | The system may only be used on the same computer. A real installation needs HTTPS |
+| The dashboard loads all tickets | It is fast with 1,000 tickets and was not tested with more |
+| Speed was measured on one laptop | A network would add time |
+| Tickets that were answered late are not shown afterwards | The supervisor cannot check late answers. The client does not need this now |
+| The client is simulated | A real IT unit could have other wishes |
+
+## 9. What we learned
+
+- **Agree on limits and test them at the same time.** Our tests for the limit of 5 passed, but 20 parallel requests broke it. Assigning and reassigning a ticket now also have tests with parallel requests.
+- **Write a rule only once.** The page had its own copy of two limits. The exercise with a wrong limit showed this, and now the page asks the server.
+- **A green pipeline only proves what it checks.** Conflict markers in documents were not found until we added a check.
+- **Try the emergency before it happens.** Our first rollback script stopped when the running version was broken, which is exactly the case it is made for. The trial showed this before the release.
+- **A named reviewer is not enough.** Work moved faster when we asked who had time now.
+
+## 10. Use of AI
+
+We used Claude to draft code, tests and documents. The members decided about the requirements and reviewed the pull requests. Purpose, result and check of each use are in the [AI usage log](process/ai-usage-log.md).
+
+## 11. Short user guide
+
+The product starts with four commands, see [quick start](../README.md#quick-start-with-docker). The [first steps](../README.md#first-steps) show the way of one ticket with the demo users: report, assign, resolve, confirm.

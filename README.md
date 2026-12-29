@@ -111,6 +111,7 @@ You need Java 21. The application then uses a database in memory, so all data is
 
 | Topic | Document |
 | --- | --- |
+| Overview | [final report](docs/final-report.md), [evidence index](docs/evidence-index.md) |
 | Requirements | [SRS](docs/requirements/srs.md), [requirements register](docs/requirements/requirements.md) |
 | Design | [UML models](docs/design/uml.md), [architecture](docs/design/architecture.md) |
 | Tests | [TDD cycles](docs/tdd/README.md), [fault injection](docs/testing/fault-injection.md) |
@@ -119,5 +120,5 @@ You need Java 21. The application then uses a database in memory, so all data is
 | Defects | [defect log](docs/defects/defect-log.md) |
 | Performance | [performance test](docs/testing/performance-test.md) |
 | Release | [release and rollback](docs/process/release.md) |
-| Process | [Kanban process and metrics](docs/process/kanban.md), [CI failure analysis](docs/process/ci-failure-analysis.md), [risk register](docs/process/risk-register.md) |
+| Process | [Kanban process and metrics](docs/process/kanban.md), [CI failure analysis](docs/process/ci-failure-analysis.md), [risk register](docs/process/risk-register.md), [contributions](docs/process/contributions.md), [tools and dependencies](docs/process/tools-and-dependencies.md) |
 | AI use | [AI usage log](docs/process/ai-usage-log.md) |

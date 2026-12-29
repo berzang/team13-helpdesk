@@ -250,7 +250,7 @@ NFR-01 … NFR-04 with measure, threshold and conditions: [requirements.md – N
 
 | NFR | Measure | Status |
 | --- | --- | --- |
-| NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | Not measured officially yet; the measurement in the Docker environment is open. Trial on a laptop with 1,000 tickets and 50 users for 15 s: p95 56 ms |
+| NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | **Passed** on 2026-12-29: p95 92 ms and 49 ms in two runs with containers, see [performance test](../testing/performance-test.md) |
 | NFR-02 usability | 4 of 5 participants within 2 min | Interface ready; [test](../testing/usability-test.md) not carried out yet |
 | NFR-03 health | `UP` within 60 s of `docker compose up` | Checked by `scripts/smoke-test.sh` in every CI run, limit 60 s; first local trial: 10 s after the start of the application container |
 | NFR-04 privacy | 0 plaintext passwords | Checked by `StoredUserDataTest`: only BCrypt hashes, only name, email and role |

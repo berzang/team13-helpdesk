@@ -196,10 +196,10 @@ State on 2026-12-29. API = `TicketApiIntegrationTest`.
 | SR-19 | `TicketEscalationTest`, `DashboardSummaryTest.escalatedTicketsAreCountedSeparatelyFromOverdueTickets`, API `escalatedTicketIsShownInTicketAndOnDashboard` |
 | SR-17 | API `rejectsRequestWithoutLogin`, `LoginSessionTest` |
 | SR-18 | `TicketVisibilityTest`, API `requesterCannotOpenTicketOfAnotherRequester`, `actionOnTicketOfAnotherRequesterReturnsNotFound`, `historyOfAnotherRequesterReturnsNotFound`, `requesterListContainsOnlyOwnTickets`, `technicianAndSupervisorSeeTicketsOfAllRequesters` |
-| NFR-01 | API `listReturnsTwentyNewestTicketsByDefault`, `listReturnsRequestedPage`, `sessionOfFirstRequestReplacesPasswordCheck`; official load measurement open |
+| NFR-01 | API `listReturnsTwentyNewestTicketsByDefault`, `listReturnsRequestedPage`, `sessionOfFirstRequestReplacesPasswordCheck`; [performance test](../testing/performance-test.md) passed |
 | NFR-03 | API `healthCheckIsPublic`, `scripts/smoke-test.sh` in CI |
 | SR-20 | API `technicianListsOnlyTicketsAssignedToThem`, `listIsFilteredByStatus`, `statusFilterNeverShowsTicketsOfOtherRequesters`, `rejectsUnknownStatusFilterWithClearMessage`, `supervisorListsActiveTicketsOfOneTechnician`, `technicianFilterNeverShowsTicketsOfOtherRequesters` |
-| SR-21 | `WebInterfaceTest`; page checked by hand in a browser with all three roles |
+| SR-21 | `WebInterfaceTest` (incl. `pageGetsTheLimitsOfTheRulesFromTheServer`); page checked by hand in a browser with all three roles |
 | SR-22 | `WebInterfaceTest.ticketAndHistoryShowNamesOfPeople` |
 | SR-23 | `TicketReassignTest`, API `supervisorReassignsTicketInProgressAndHistoryNamesBothTechnicians`, `reassignmentChecksRoleAndTechnicianLikeAssignment`; at the same time: `ParallelAssignmentTest.reassignmentIsRejectedWhileLastFreePlaceIsTaken`, `previousTechnicianCannotStartWorkWhileTicketIsReassigned` |
 | NFR-02 | [Usability test](../testing/usability-test.md), not carried out yet |

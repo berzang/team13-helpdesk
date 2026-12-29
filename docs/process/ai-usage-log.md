@@ -46,3 +46,5 @@ The course allows generative AI if its purpose and adopted outputs are recorded,
 | 2026-12-29 | Ali Berkay Eren | PR #19: acceptance tests | Test code for the scenarios SC-01 to SC-03 | All tests passed; Berzan compared them with the scenarios |
 | 2026-12-29 | Moaaz Alhamoud | PR #20: risk register | Questions for the team, text of the register | The team chose the values and owners |
 | 2026-12-29 | Mert Erten | PR #21: controlled fault injection | Test runs in an isolated copy, text of the record | Mert chose the rule and wrote the lesson; 6 of 187 tests failed with the fault |
+| 2026-12-29 | Berzan Geçit | PR for D-07: limits from the server | Code, test and defect record | Test failed before the code; checked in a browser with a changed limit |
+| 2026-12-29 | Berzan Geçit | PR for KAN-28 and KAN-30: performance test and Kanban metrics | Scripts and documents | Numbers come from the scripts; two load runs |

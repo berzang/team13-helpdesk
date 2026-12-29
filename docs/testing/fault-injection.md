@@ -48,7 +48,7 @@ The tests were run on Berzan's computer with Temurin JDK 27. All tests were star
 ## Limits of this exercise
 
 - Only one rule was broken. The result says nothing about the tests of other rules.
-- The web page has its own copy of the limit (`MAX_OPEN_TICKETS` in `app.js`). It was not changed here, and no test failed because the two values were different.
+- At the time of this exercise the web page had its own copy of the limit (`MAX_OPEN_TICKETS` in `app.js`). It was not changed here, and no test failed because the two values were different. This was corrected afterwards as defect [D-07](../defects/defect-log.md).
 
 ## What we learned
 

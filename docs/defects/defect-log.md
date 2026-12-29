@@ -8,6 +8,7 @@
 | D-04 | 2026-12-28 | Claude (AI assistant), working for Berzan Geçit | Check of the running application | SR-05 | Low | Fixed |
 | D-05 | 2026-12-28 | Claude (AI assistant), working for Berzan Geçit | Reading `TicketService` while fixing D-04 | SR-05, SRS §4.3 | Medium | Fixed |
 | D-06 | 2026-12-28 | Claude (AI assistant); confirmed by Abdulatif Favaz in the review of PR #17 | Use of the page in a browser | SR-21, NFR-02 | Medium | Fixed |
+| D-07 | 2026-12-29 | Mert Erten, controlled fault injection (KAN-23) | Limit changed in an isolated copy | SR-06, SR-11, SR-21 | Low | Fixed |
 
 ## D-01 – Unknown category returns 400 without an explanation
 
@@ -157,3 +158,28 @@ The check of the fix on the running application found two more cases: `GET /api/
 | Review that requested the change | [PR #17](https://github.com/berzang/team13-helpdesk/pull/17) |
 
 **Prevention:** A check of the page includes leaving a half-filled form. There is no automated browser test yet (decision AD-09).
+
+## D-07 – The web page has its own copy of two limits
+
+**Steps to reproduce**
+1. Change `MAX_OPEN_TICKETS_PER_TECHNICIAN` in `Ticket.java` from 5 to 6, as in the [fault injection](../testing/fault-injection.md).
+2. Give a technician 5 open tickets and open the page as a supervisor.
+
+**Expected:** The page shows "5 of 6" and allows one more assignment.
+
+**Actual:** The page shows "5 of 5" and disables the technician, although the server would accept the ticket. The limit of 2 reopens had the same problem.
+
+**Root cause:** `app.js` contained the numbers 5 and 2 a second time. With the current limits both copies were equal, so users never saw a wrong value.
+
+**Why tests missed it:** All tests check the server. No test compared the page with the rules.
+
+**Fix:** `GET /api/rules` returns the limits of the class `Ticket`, and the page uses only these values.
+
+**Regression test:** `WebInterfaceTest.pageGetsTheLimitsOfTheRulesFromTheServer`. In addition, a copy with the limit 6 was opened in a browser on 2026-12-29: the page showed "5 of 6" and assigned the sixth ticket.
+
+| Evidence | File |
+| --- | --- |
+| Failing test before the fix | [D-07-red.txt](D-07-red.txt) |
+| Passing tests after the fix (188/188) | [D-07-green.txt](D-07-green.txt) |
+
+**Prevention:** A value of a business rule has one place. The page asks the server for it.

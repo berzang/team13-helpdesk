@@ -178,6 +178,7 @@ Error codes: 400 invalid input (`detail` names the wrong field) · 401 no valid 
 | `GET /api/dashboard` | Supervisor | – | 200 `{open, unassigned, overdue, escalated, escalatedTicketIds, openPerTechnician}`; the ids are sorted from the oldest ticket | UR-06, SR-16, SR-19 |
 | `GET /api/technicians` | Supervisor | – | 200 list of `{id, name, openTickets}`, sorted by name | SR-21 |
 | `GET /api/me` | Any | – | 200 `{id, name, role}` of the logged-in user | SR-21 |
+| `GET /api/rules` | Any | – | 200 `{maxOpenTicketsPerTechnician, maxReopens}`, the limits that the page shows | SR-06, SR-11, SR-21 |
 | `POST /api/logout` | Any | – | 204, the session ends | SR-17, SR-21 |
 | `GET /actuator/health` | Public | – | 200 `{"status":"UP"}` | NFR-03 |
 

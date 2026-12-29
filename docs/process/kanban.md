@@ -56,7 +56,7 @@ All values are in [flow-metrics.csv](flow-metrics.csv), created with `python3 sc
 
 **Work in progress.** Usually one or two pull requests were open at the same time. On 28 December from 14:23 to 16:09 three pull requests (11, 13 and 14) waited for review at the same time. This broke the limit of 2. The reason was that all three waited for the same reviewer. They were reviewed one after another on the same afternoon.
 
-**Work item age.** The age is the time since a card entered In Progress. The oldest item was the UML work: it started on 25 December, waited while the code changed, and was merged on 28 December. On 29 December at 03:27 no card was in progress or in review.
+**Work item age.** The age of an unfinished item is counted from its first commit, like the cycle time. The oldest item was the UML work: its first commit was made on 25 December, it waited while the code changed, and it was merged on 28 December. On 29 December at 03:27 no card was in progress or in review.
 
 ## Bottleneck
 

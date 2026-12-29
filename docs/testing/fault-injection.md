@@ -20,7 +20,7 @@ File: `src/main/java/edu/team13/helpdesk/ticket/domain/Ticket.java`, line 26
 
 ## Guess before the test run
 
-Question: which test will fail? Mert's answer: "açık talep" (open ticket). This names the topic, the limit of open tickets, but no specific test.
+Question: which test will fail? Mert's answer (translated from Turkish): "open ticket". This names the topic, the limit of open tickets, but no specific test.
 
 ## Result with the fault
 
@@ -43,7 +43,7 @@ The rule was restored with `git restore .` in the copy. 187 tests run, **0 faile
 
 ## How the tests were run
 
-Temurin JDK 27, all tests with `./mvnw -o -B test -Djacoco.skip=true -DforkCount=3 -DreuseForks=true` and `JAVA_TOOL_OPTIONS="-XX:TieredStopAtLevel=1 -XX:+UseSerialGC"`. The options only make the run faster. Both runs used the same command. The project targets Java 21, which CI uses.
+The tests were run on Berzan's computer with Temurin JDK 27. All tests were started with `./mvnw -o -B test -Djacoco.skip=true -DforkCount=3 -DreuseForks=true` and `JAVA_TOOL_OPTIONS="-XX:TieredStopAtLevel=1 -XX:+UseSerialGC"`. The options only make the run faster. Both runs used the same command. The project targets Java 21, which CI uses.
 
 ## Limits of this exercise
 
@@ -52,4 +52,4 @@ Temurin JDK 27, all tests with `./mvnw -o -B test -Djacoco.skip=true -DforkCount
 
 ## What we learned
 
-A wrong limit still compiles and the application still starts, so only the tests show the mistake. Here, tests on four levels noticed one changed number. (Drafted with Claude from the results above.)
+Mert: "The program worked normally. Only the tests noticed the wrong limit." (translated from Turkish)

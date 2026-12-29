@@ -112,7 +112,7 @@ You need Java 21. The application then uses a database in memory, so all data is
 | --- | --- |
 | Requirements | [SRS](docs/requirements/srs.md), [requirements register](docs/requirements/requirements.md) |
 | Design | [UML models](docs/design/uml.md), [architecture](docs/design/architecture.md) |
-| Tests | [TDD cycles](docs/tdd/README.md) |
+| Tests | [TDD cycles](docs/tdd/README.md), [fault injection](docs/testing/fault-injection.md) |
 | Changes and client sessions | [change log](docs/requirements/change-log.md), [session 01](docs/requirements/elicitation/interview-01.md), [session 02](docs/requirements/elicitation/interview-02.md) |
 | Usability | [usability test](docs/testing/usability-test.md) |
 | Defects | [defect log](docs/defects/defect-log.md) |

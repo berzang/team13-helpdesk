@@ -8,6 +8,7 @@ from statistics import median
 LOCAL = timezone(timedelta(hours=3))
 REPOSITORY = "berzang/team13-helpdesk"
 FIELDS = "number,author,title,createdAt,mergedAt,mergeCommit,reviews"
+LAST = int(sys.argv[1]) if len(sys.argv) > 1 else sys.maxsize
 
 
 def run(*command):
@@ -25,6 +26,8 @@ def hours(start, end):
 rows = []
 pulls = json.loads(run("gh", "pr", "list", "--repo", REPOSITORY, "--state", "merged", "--limit", "200", "--json", FIELDS))
 for pull in sorted(pulls, key=lambda each: each["number"]):
+    if pull["number"] > LAST:
+        continue
     merge = pull["mergeCommit"]["oid"]
     commits = run("git", "log", "--no-merges", "--format=%aI", f"{merge}^1..{merge}^2").split()
     first, opened, merged = min(map(moment, commits)), moment(pull["createdAt"]), moment(pull["mergedAt"])

@@ -41,7 +41,7 @@ One card is one result that can be reviewed and merged alone, for example one re
 
 **Measurement.** The cycle time begins with the first commit of a pull request and ends with its merge. The review wait begins when the pull request is opened and ends with the first review by another member. The team uses Git and GitHub dates instead of the board, because the board was opened after the first work and some cards skipped a column. Time before the first commit is therefore not included.
 
-All values are in [flow-metrics.csv](flow-metrics.csv), created with `python3 scripts/flow-metrics.py`.
+All values are in [flow-metrics.csv](flow-metrics.csv), created with `python3 scripts/flow-metrics.py 21`, where 21 is the last pull request that is counted.
 
 | Metric | Pull requests 1–7 (22–27 December) | Pull requests 8–21 (27–29 December) | All |
 | --- | --- | --- | --- |
@@ -54,9 +54,9 @@ All values are in [flow-metrics.csv](flow-metrics.csv), created with `python3 sc
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Merged pull requests | 1 | 1 | 0 | 4 | 0 | 4 | 8 | 3 |
 
-**Work in progress.** On 28 December from 14:23 to 16:09 three pull requests (11, 13 and 14) waited for review at the same time. This broke the limit of 2. The reason was that all three waited for the same reviewer. They were reviewed one after another on the same afternoon.
+**Work in progress.** Usually one or two pull requests were open at the same time. On 28 December from 14:23 to 16:09 three pull requests (11, 13 and 14) waited for review at the same time. This broke the limit of 2. The reason was that all three waited for the same reviewer. They were reviewed one after another on the same afternoon.
 
-**Work item age.** On 29 December at 03:27 no card was in progress or in review.
+**Work item age.** The age is the time since a card entered In Progress. The oldest item was the UML work: it started on 25 December, waited while the code changed, and was merged on 28 December. On 29 December at 03:27 no card was in progress or in review.
 
 ## Bottleneck
 
@@ -89,7 +89,7 @@ The bottleneck was the review, not the development. For pull requests 1 and 7 th
 ## What did not work well
 
 - The board was opened on 24 December, eight days after the start. Earlier work was added with its real dates and is marked on the cards.
-- Ten cards skipped In Progress, In Review or both: KAN-10, KAN-11, KAN-13, KAN-14, KAN-21, KAN-22, KAN-23, KAN-24, KAN-29 and KAN-35. The rule was known, but it was forgotten when several cards moved on the same evening.
+- At least ten cards skipped In Progress, In Review or both: KAN-10, KAN-11, KAN-13, KAN-14, KAN-21, KAN-22, KAN-23, KAN-24, KAN-29 and KAN-35. The rule was known, but it was forgotten when several cards moved on the same evening.
 - Pull request 6 was merged after three minutes without a review. This broke our own rule ORG-01.
 - Most commits come from one member. The other members took one development card each and one or more cards for tests, reviews or documents.
 - The team had no fixed meeting for improvements. The changes above came from concrete problems.

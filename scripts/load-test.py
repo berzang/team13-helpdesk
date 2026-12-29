@@ -77,6 +77,15 @@ info = Session("supervisor").request("GET", "/actuator/info")[1].decode()
 p95 = percentile(times, 0.95)
 passed = p95 < LIMIT_MS and failed == 0
 
+supervisor, dashboard = Session("supervisor"), []
+for _ in range(100):
+    begin = time.perf_counter()
+    response, body = supervisor.request("GET", "/api/dashboard")
+    if response.status != 200 or json.loads(body)["open"] != tickets:
+        sys.exit("the dashboard gave a wrong answer")
+    dashboard.append((time.perf_counter() - begin) * 1000)
+dashboard.sort()
+
 print(f"Date: {started}")
 print(f"System: {info}")
 print(f"Client: Python {platform.python_version()} on {platform.system()}, same computer as the server")
@@ -84,5 +93,7 @@ print(f"Load: {tickets} tickets, {USERS} virtual users without pauses, {SECONDS}
 print(f"Requests: {len(times)} ({len(times) / SECONDS:.0f} per second), wrong or failed answers: {failed}")
 print(f"Response time in ms: median {percentile(times, 0.5):.0f}, p95 {p95:.0f}, p99 {percentile(times, 0.99):.0f}, "
       f"maximum {times[-1]:.0f}")
+print(f"Dashboard, one user, 100 requests, no requirement: median {percentile(dashboard, 0.5):.0f} ms, "
+      f"p95 {percentile(dashboard, 0.95):.0f} ms")
 print(f"NFR-01 (p95 < {LIMIT_MS} ms): {'PASSED' if passed else 'FAILED'}")
 sys.exit(0 if passed else 1)

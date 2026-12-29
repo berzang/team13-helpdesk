@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Version | 0.9 |
-| Date | 2026-12-29 |
+| Version | 0.10 |
+| Date | 2026-12-30 |
 | Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
 | Status | Draft; requirements marked *Proposed* await client validation |
 | Requirement source of truth | [requirements.md](requirements.md) v1.6 – this SRS refers to requirement IDs instead of copying them |
@@ -250,7 +250,7 @@ NFR-01 … NFR-04 with measure, threshold and conditions: [requirements.md – N
 
 | NFR | Measure | Status |
 | --- | --- | --- |
-| NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | **Passed** on 2026-12-29: p95 92 ms and 49 ms in two runs with containers, see [performance test](../testing/performance-test.md) |
+| NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | **Passed** on 2026-12-29 and 2026-12-30: p95 between 49 and 92 ms in four runs with containers, see [performance test](../testing/performance-test.md) |
 | NFR-02 usability | 4 of 5 participants within 2 min | Interface ready; [test](../testing/usability-test.md) not carried out yet |
 | NFR-03 health | `UP` within 60 s of `docker compose up` | Checked by `scripts/smoke-test.sh` in every CI run, limit 60 s; first local trial: 10 s after the start of the application container |
 | NFR-04 privacy | 0 plaintext passwords | Checked by `StoredUserDataTest`: only BCrypt hashes, only name, email and role |
@@ -275,5 +275,6 @@ Given–When–Then criteria for the functional Must requirements and the change
 | 0.7 | 2026-12-28 | A supervisor can give a ticket to another technician (CR-07, SR-23); AS-07 added |
 | 0.8 | 2026-12-28 | Reason for giving a ticket to another technician, filter by technician (CR-07) |
 | 0.9 | 2026-12-29 | `GET /api/rules`: the page gets the limits from the server (defect D-07). No requirement changed |
+| 0.10 | 2026-12-30 | Acceptance tests linked to the scenarios, result of the performance test (NFR-01), three details of AS-07 confirmed by the client. No requirement changed |
 
 Requirement-level changes: [change-log.md](change-log.md).

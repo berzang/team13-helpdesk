@@ -39,3 +39,6 @@ build/
 
 ### Local settings ###
 .env
+
+### Database backups ###
+backups/

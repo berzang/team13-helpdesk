@@ -1,0 +1,61 @@
+name: Rollback rehearsal
+
+on:
+  workflow_dispatch:
+    inputs:
+      new_version:
+        description: Release that is installed as an update
+        required: true
+        default: v1.0.0
+      old_version:
+        description: Release that is running first and that we go back to
+        required: true
+        default: v0.9.0
+
+permissions:
+  contents: read
+
+jobs:
+  rehearsal:
+    name: Update and roll back
+    runs-on: ubuntu-latest
+
+    env:
+      NEW: ${{ inputs.new_version }}
+      OLD: ${{ inputs.old_version }}
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Load the images of both releases
+        run: |
+          for version in "$OLD" "$NEW"; do
+            gh release download "$version" --pattern "helpdesk-$version-image.tar.gz" --pattern SHA256SUMS.txt --dir "$version"
+            (cd "$version" && sha256sum --check --ignore-missing SHA256SUMS.txt)
+            docker load --input "$version/helpdesk-$version-image.tar.gz"
+          done
+
+      - name: Start the old release and create a ticket
+        run: |
+          cp .env.example .env
+          APP_VERSION="$OLD" docker compose up --detach --no-build
+          scripts/smoke-test.sh
+
+      - name: Update to the new release and create a ticket
+        run: |
+          scripts/change-version.sh "$NEW"
+          scripts/smoke-test.sh
+
+      - name: Go back to the old release
+        run: scripts/change-version.sh "$OLD"
+
+      - name: Check that both tickets are still there
+        run: |
+          curl -fs -D - -o /dev/null -u supervisor@helpdesk.test:demo1234 http://localhost:8080/api/tickets | grep -i 'x-total-count: 2'
+          echo "Rollback from $NEW to $OLD finished, no ticket was lost" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Show container logs
+        if: failure()
+        run: docker compose logs

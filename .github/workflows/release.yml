@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Release gate
+    permissions:
+      contents: read
+      checks: write
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Publish release
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    env:
+      APP_VERSION: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Accept only commits of main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::The tag $APP_VERSION is not on main"
+            exit 1
+          fi
+
+      - name: Build and test the release image
+        run: |
+          cp .env.example .env
+          docker compose up --detach --build
+          scripts/smoke-test.sh
+          curl -fs http://localhost:8080/actuator/info | grep -q "\"version\":\"$APP_VERSION\""
+
+      - name: Package the release
+        run: |
+          mkdir release
+          docker save "helpdesk:$APP_VERSION" | gzip > "release/helpdesk-$APP_VERSION-image.tar.gz"
+          docker compose cp app:/app/app.jar "release/helpdesk-$APP_VERSION.jar"
+          cd release
+          sha256sum helpdesk-* > SHA256SUMS.txt
+          ls -l
+
+      - name: Create the GitHub release
+        run: gh release create "$APP_VERSION" --verify-tag --title "IT Help Desk $APP_VERSION" --generate-notes release/*

@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Version | 0.4 |
-| Date | 2026-12-28 |
+| Version | 0.5 |
+| Date | 2026-12-30 |
 | Models | [uml.md](uml.md) |
 
 ## 1. Overview
@@ -54,6 +54,8 @@ Error mapping: invalid input 400 · not logged in 401 · not allowed 403 · not 
 
 `compose.yaml` starts two containers: the application and PostgreSQL. The application starts after the database is ready and is reachable only from the same computer. The data is stored in a volume, so it survives a restart. Passwords come from the file `.env`, which is not committed. The image contains the Git revision (`APP_VERSION`), shown at `/actuator/info`. CI builds the image only after all tests have passed, starts both containers and runs `scripts/smoke-test.sh`.
 
+A tag on `main` creates a release with the image and the JAR file. `scripts/change-version.sh` changes the running version and also goes back to an older one, see [release and rollback](../process/release.md).
+
 ## 6. Change history
 
 | Version | Date | Change |
@@ -62,3 +64,4 @@ Error mapping: invalid input 400 · not logged in 401 · not allowed 403 · not 
 | 0.2 | 2026-12-27 | AD-03 (session after login) and AD-04 (lock on the technician) changed after measurement and defect D-02; AD-07, AD-08 and the dashboard added |
 | 0.3 | 2026-12-28 | PostgreSQL and the test deployment with Docker Compose added (AD-05, section 5); escalation added to the domain rules (CR-02) |
 | 0.4 | 2026-12-28 | Web page added (AD-09, CR-06) |
+| 0.5 | 2026-12-30 | Release, update and rollback described in [release and rollback](../process/release.md) |

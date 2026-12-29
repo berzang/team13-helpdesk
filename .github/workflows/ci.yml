@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -138,6 +139,18 @@ jobs:
           docker compose down
           docker compose up --detach
           scripts/smoke-test.sh
+          curl -fs -D - -o /dev/null -u student@helpdesk.test:demo1234 http://localhost:8080/api/tickets | grep -i 'x-total-count: 2'
+
+      - name: Change the version, recover from a broken version and go back
+        run: |
+          docker build --quiet --build-arg APP_VERSION=other --tag helpdesk:other .
+          printf 'FROM helpdesk:other\nENTRYPOINT ["false"]\n' | docker build --quiet --tag helpdesk:broken -
+          scripts/change-version.sh other
+          if scripts/change-version.sh broken; then
+            echo "::error::A version that does not start was accepted"
+            exit 1
+          fi
+          scripts/change-version.sh "$APP_VERSION"
           curl -fs -D - -o /dev/null -u student@helpdesk.test:demo1234 http://localhost:8080/api/tickets | grep -i 'x-total-count: 2'
 
       - name: Show container logs

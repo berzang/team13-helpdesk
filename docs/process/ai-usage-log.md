@@ -48,3 +48,4 @@ The course allows generative AI if its purpose and adopted outputs are recorded,
 | 2026-12-29 | Mert Erten | PR #21: controlled fault injection | Test runs in an isolated copy, text of the record | Mert chose the rule and wrote the lesson; 6 of 187 tests failed with the fault |
 | 2026-12-29 | Berzan Geçit | D-07: limits from the server | Code, test and defect record | Test failed before the code; checked in a browser with a changed limit |
 | 2026-12-29 | Berzan Geçit | KAN-26, KAN-28 and KAN-30: CI failure exercise, performance test, Kanban metrics | Scripts, exercise branch and documents | Numbers come from the scripts and the CI runs |
+| 2026-12-30 | Berzan Geçit | KAN-25: release gate and rollback | Two workflows, script and document | Update, rollback, broken version and backup tried with containers |

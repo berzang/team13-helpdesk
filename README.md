@@ -28,6 +28,7 @@ With another port or demo password: `DEMO_PASSWORD=secret ./scripts/smoke-test.s
 | Task | Command |
 | --- | --- |
 | Show logs | `docker compose logs app` |
+| Change to another version or go back | `scripts/change-version.sh v0.9.0`, see [release and rollback](docs/process/release.md) |
 | Stop, keep the data | `docker compose down` |
 | Stop and delete all data | `docker compose down --volumes` |
 
@@ -117,5 +118,6 @@ You need Java 21. The application then uses a database in memory, so all data is
 | Usability | [usability test](docs/testing/usability-test.md) |
 | Defects | [defect log](docs/defects/defect-log.md) |
 | Performance | [performance test](docs/testing/performance-test.md) |
+| Release | [release and rollback](docs/process/release.md) |
 | Process | [Kanban process and metrics](docs/process/kanban.md), [CI failure analysis](docs/process/ci-failure-analysis.md), [risk register](docs/process/risk-register.md) |
 | AI use | [AI usage log](docs/process/ai-usage-log.md) |

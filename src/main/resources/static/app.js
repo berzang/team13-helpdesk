@@ -1,8 +1,6 @@
 'use strict';
 
 const PAGE_SIZE = 20;
-const MAX_OPEN_TICKETS = 5;
-const MAX_REOPENS = 2;
 const STATUSES = { NEW: 'New', ASSIGNED: 'Assigned', IN_PROGRESS: 'In progress', RESOLVED: 'Resolved', CLOSED: 'Closed' };
 const CATEGORIES = { HARDWARE: 'Hardware', SOFTWARE: 'Software', NETWORK: 'Network', ACCOUNT: 'Account' };
 const PRIORITIES = { LOW: 'Low', MEDIUM: 'Medium', HIGH: 'High' };
@@ -14,6 +12,7 @@ const message = document.getElementById('message');
 const userArea = document.getElementById('user');
 
 let me = null;
+let rules = null;
 const START_LIST = { page: 0, status: '', mine: true, technicianId: '' };
 
 let list = { ...START_LIST };
@@ -171,6 +170,7 @@ async function draw() {
   drawUser();
   const match = location.hash.match(/^#\/tickets\/(\d+)$/);
   try {
+    rules ??= (await api('/api/rules')).data;
     const content = match ? await ticketPage(match[1]) : await homePage();
     if (current === drawing) view.replaceChildren(...content);
   } catch (error) {
@@ -277,7 +277,7 @@ async function dashboard(technicians) {
       el('h2', {}, 'Technicians'),
       el('dl', {}, technicians.map(technician => [
         el('dt', {}, technician.name),
-        el('dd', {}, technician.openTickets + ' of ' + MAX_OPEN_TICKETS + ' open tickets ',
+        el('dd', {}, technician.openTickets + ' of ' + rules.maxOpenTicketsPerTechnician + ' open tickets ',
           technician.openTickets > 0 && el('button', { type: 'button', class: 'link', onclick: () => showWork(technician) }, 'Show tickets'))])))
   ].filter(Boolean);
 }
@@ -311,7 +311,7 @@ async function ticketPage(id) {
             row('Reported', date(ticket.createdAt)),
             ticket.status === 'NEW' && row('Answer until', date(ticket.responseDeadline)),
             row('Assigned to', ticket.technicianId == null ? 'Nobody yet' : person(ticket.technicianId, ticket.technicianName)),
-            ticket.reopenCount > 0 && row('Reopened', ticket.reopenCount + ' of ' + MAX_REOPENS + ' times')),
+            ticket.reopenCount > 0 && row('Reopened', ticket.reopenCount + ' of ' + rules.maxReopens + ' times')),
           ticket.resolutionNote && el('div', { class: 'solution' },
             el('h2', {}, ticket.status === 'RESOLVED' || ticket.status === 'CLOSED' ? 'Solution' : 'Last solution'), el('p', { class: 'text' }, ticket.resolutionNote))),
         el('section', { class: 'panel' },
@@ -335,8 +335,8 @@ function waitingText(ticket) {
 
 function technicianSelect(technicians) {
   return el('select', { name: 'technicianId' }, technicians.map(technician =>
-    el('option', { value: technician.id, disabled: technician.openTickets >= MAX_OPEN_TICKETS },
-      technician.name + ' (' + technician.openTickets + ' of ' + MAX_OPEN_TICKETS + ')')));
+    el('option', { value: technician.id, disabled: technician.openTickets >= rules.maxOpenTicketsPerTechnician },
+      technician.name + ' (' + technician.openTickets + ' of ' + rules.maxOpenTicketsPerTechnician + ')')));
 }
 
 function ticketActions(ticket, technicians) {
@@ -358,16 +358,16 @@ function ticketActions(ticket, technicians) {
         ticket.priority || '', { required: true }))));
   }
   if (me.role === 'SUPERVISOR' && ticket.status === 'NEW') {
-    const someoneIsFree = technicians.some(technician => technician.openTickets < MAX_OPEN_TICKETS);
+    const someoneIsFree = technicians.some(technician => technician.openTickets < rules.maxOpenTicketsPerTechnician);
     actions.push(ticket.priority && !someoneIsFree
-      ? el('p', { class: 'empty' }, 'Every technician has ' + MAX_OPEN_TICKETS + ' open tickets. The ticket must wait.')
+      ? el('p', { class: 'empty' }, 'Every technician has ' + rules.maxOpenTicketsPerTechnician + ' open tickets. The ticket must wait.')
       : ticket.priority ? form('Assign', body => send('POST', '/assign', 'The ticket was assigned.', { technicianId: Number(body.technicianId) }),
         field('Technician', technicianSelect(technicians)))
       : el('p', { class: 'empty' }, 'Save a priority first. Then you can assign the ticket.'));
   }
   if (me.role === 'SUPERVISOR' && (ticket.status === 'ASSIGNED' || ticket.status === 'IN_PROGRESS')) {
     const others = technicians.filter(technician => technician.id !== ticket.technicianId);
-    actions.push(others.some(technician => technician.openTickets < MAX_OPEN_TICKETS)
+    actions.push(others.some(technician => technician.openTickets < rules.maxOpenTicketsPerTechnician)
       ? form('Give to this technician', body => send('POST', '/reassign', 'The ticket was given to another technician.', { technicianId: Number(body.technicianId), reason: body.reason }),
         field('Another technician', technicianSelect(others)),
         field('Reason', el('input', { name: 'reason', maxlength: 200, required: true }), 'For example: not available, lamp is ordered. The requester can read this.'))
@@ -387,9 +387,9 @@ function ticketActions(ticket, technicians) {
   if (me.role === 'REQUESTER' && ticket.status === 'RESOLVED') {
     actions.push(form('Yes, it is fixed', () => send('POST', '/close', 'Thank you. The ticket is closed.'),
       el('p', {}, 'Is the problem fixed? Read the solution and check it.')));
-    actions.push(ticket.reopenCount < MAX_REOPENS
+    actions.push(ticket.reopenCount < rules.maxReopens
       ? form('No, open it again', () => send('POST', '/reopen', 'The ticket was sent back to the technician.'))
-      : el('p', { class: 'empty' }, 'This ticket was already reopened ' + MAX_REOPENS + ' times. Please report a new problem.'));
+      : el('p', { class: 'empty' }, 'This ticket was already reopened ' + rules.maxReopens + ' times. Please report a new problem.'));
   }
   if (me.role === 'SUPERVISOR' && ticket.status === 'RESOLVED') {
     actions.push(form('Close ticket', () => send('POST', '/close', 'The ticket is closed.')));

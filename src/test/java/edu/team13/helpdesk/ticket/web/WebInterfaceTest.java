@@ -1,6 +1,7 @@
 package edu.team13.helpdesk.ticket.web;
 
 import com.jayway.jsonpath.JsonPath;
+import edu.team13.helpdesk.ticket.domain.Ticket;
 import edu.team13.helpdesk.user.persistence.UserAccountRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -22,6 +23,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.head;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -76,6 +78,16 @@ class WebInterfaceTest {
                 .andExpect(jsonPath("$.name").value(name))
                 .andExpect(jsonPath("$.role").value(role))
                 .andExpect(jsonPath("$.length()").value(3));
+    }
+
+    @Test
+    void pageGetsTheLimitsOfTheRulesFromTheServer() throws Exception {
+        mvc.perform(get("/api/rules").with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.maxOpenTicketsPerTechnician").value(Ticket.MAX_OPEN_TICKETS_PER_TECHNICIAN))
+                .andExpect(jsonPath("$.maxReopens").value(Ticket.MAX_REOPENS));
+        mvc.perform(get("/app.js"))
+                .andExpect(content().string(containsString("api('/api/rules')")));
     }
 
     @Test

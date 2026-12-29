@@ -171,10 +171,14 @@ Every other combination is rejected (SR-08).
 
 ## Traceability: system requirements to tests
 
-State on 2026-12-28. API = `TicketApiIntegrationTest`.
+State on 2026-12-29. API = `TicketApiIntegrationTest`.
 
 | Requirement | Tests |
 | --- | --- |
+| UR-01, UR-02, UR-03, UR-04 | Acceptance: `AcceptanceTest.sc01TicketIsReopenedOnceAndClosed` |
+| UR-02 (workload) | Acceptance: `AcceptanceTest.sc02SixthOpenTicketGoesToAnotherTechnician` |
+| UR-05, UR-06 | Acceptance: `AcceptanceTest.sc03DashboardShowsOverdueAndEscalatedTickets` |
+| UR-07 | `TicketHistoryTest`, API `historyListsStatusChangesInOrder`, `ticketAndHistoryShowNamesOfPeople` |
 | SR-01 | `TicketTest` (incl. exactly 100, 2000 and 50 characters), `onlyRequesterCanCreateTicket`, API `rejectsInvalidTicketWithBadRequest`, `onlyRequesterAccountsCanCreateTickets` |
 | SR-02 | `TicketTest.rejectsMissingCategory`, API `rejectsUnknownCategoryWithClearMessage` |
 | SR-03 | `TicketTest.newTicketStartsAsNewWithoutPriorityOrTechnician`, API `requesterCreatesTicketThatIsStored` |
@@ -192,10 +196,10 @@ State on 2026-12-28. API = `TicketApiIntegrationTest`.
 | SR-19 | `TicketEscalationTest`, `DashboardSummaryTest.escalatedTicketsAreCountedSeparatelyFromOverdueTickets`, API `escalatedTicketIsShownInTicketAndOnDashboard` |
 | SR-17 | API `rejectsRequestWithoutLogin`, `LoginSessionTest` |
 | SR-18 | `TicketVisibilityTest`, API `requesterCannotOpenTicketOfAnotherRequester`, `actionOnTicketOfAnotherRequesterReturnsNotFound`, `historyOfAnotherRequesterReturnsNotFound`, `requesterListContainsOnlyOwnTickets`, `technicianAndSupervisorSeeTicketsOfAllRequesters` |
-| NFR-01 | API `listReturnsTwentyNewestTicketsByDefault`, `listReturnsRequestedPage`, `sessionOfFirstRequestReplacesPasswordCheck`; official load measurement open |
+| NFR-01 | API `listReturnsTwentyNewestTicketsByDefault`, `listReturnsRequestedPage`, `sessionOfFirstRequestReplacesPasswordCheck`; [performance test](../testing/performance-test.md) passed |
 | NFR-03 | API `healthCheckIsPublic`, `scripts/smoke-test.sh` in CI |
 | SR-20 | API `technicianListsOnlyTicketsAssignedToThem`, `listIsFilteredByStatus`, `statusFilterNeverShowsTicketsOfOtherRequesters`, `rejectsUnknownStatusFilterWithClearMessage`, `supervisorListsActiveTicketsOfOneTechnician`, `technicianFilterNeverShowsTicketsOfOtherRequesters` |
-| SR-21 | `WebInterfaceTest`; page checked by hand in a browser with all three roles |
+| SR-21 | `WebInterfaceTest` (incl. `pageGetsTheLimitsOfTheRulesFromTheServer`); page checked by hand in a browser with all three roles |
 | SR-22 | `WebInterfaceTest.ticketAndHistoryShowNamesOfPeople` |
 | SR-23 | `TicketReassignTest`, API `supervisorReassignsTicketInProgressAndHistoryNamesBothTechnicians`, `reassignmentChecksRoleAndTechnicianLikeAssignment`; at the same time: `ParallelAssignmentTest.reassignmentIsRejectedWhileLastFreePlaceIsTaken`, `previousTechnicianCannotStartWorkWhileTicketIsReassigned` |
 | NFR-02 | [Usability test](../testing/usability-test.md), not carried out yet |

@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Version | 0.9 |
-| Date | 2026-12-29 |
+| Version | 0.10 |
+| Date | 2026-12-30 |
 | Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
 | Status | Draft; requirements marked *Proposed* await client validation |
 | Requirement source of truth | [requirements.md](requirements.md) v1.6 – this SRS refers to requirement IDs instead of copying them |
@@ -74,7 +74,7 @@ See the [use case diagram](../design/uml.md#1-use-case-diagram). Each user has e
 | AS-04 | Users are created by the IT unit; no self-registration in this release | Team | New use case "Register" |
 | AS-05 | The system runs on one server with one database; at most 50 concurrent users | Interview 01, I1 | NFR-01 conditions change |
 | AS-06 | A ticket without a priority is escalated like a MEDIUM ticket | Team, **confirmed** in session 02 (Q11) | – |
-| AS-07 | A ticket that is given to another technician returns to ASSIGNED, the limit of 5 applies to the new technician, and the first assignment time stays | Team, details of session 02 (Q12) | SR-23 changes |
+| AS-07 | A ticket that is given to another technician returns to ASSIGNED, the limit of 5 applies to the new technician, and the first assignment time stays | Team; **confirmed** by the client in the review of PR #18, except the assignment time | SR-23 changes |
 
 ---
 
@@ -225,7 +225,7 @@ Every ticket page shows the details and the history with names. An action that i
   6. Sara closes T1 → CLOSED.
 - **Exceptions:** In step 3 technician Deniz tries to resolve T1 → 403, T1 stays IN_PROGRESS. In step 3 Tarik sends a blank note → 400, T1 stays IN_PROGRESS.
 - **Final state:** T1 CLOSED, reopen count 1, Tarik back to 2 open tickets; no further status change is accepted.
-- **Requirements:** SR-01, SR-03 … SR-05, SR-09 … SR-12, SR-14. Covered by `TicketApiIntegrationTest.ticketGoesThroughWholeLifecycle` (without reopen) and the domain tests.
+- **Requirements:** SR-01, SR-03 … SR-05, SR-09 … SR-12, SR-14. Acceptance test: `AcceptanceTest.sc01TicketIsReopenedOnceAndClosed`; also covered by `TicketApiIntegrationTest.ticketGoesThroughWholeLifecycle` (without reopen) and the domain tests.
 
 ### SC-02 Workload limit and concurrent assignment
 - **Initial state:** Technician Tarik has 4 open tickets. Tickets T5 and T6 are NEW with priority set.
@@ -233,14 +233,14 @@ Every ticket page shows the details and the history with names. An action that i
 - **Concurrent activity (alternative to the last step):** Two supervisors open T6 at the same time and both assign it, to Deniz or to different technicians. The first request succeeds. The second fails with 409: "cannot assign a ticket in status ASSIGNED" if it reads the ticket after the first one saved, or "the ticket was changed by someone else" if both read it before either saved (SR-07, `@Version`). T6 is assigned exactly once.
 - **Concurrent activity with different tickets:** Two supervisors assign **different** tickets to Tarik at the same moment while he has 4. The second request waits until the first one is finished, counts 5 and gets 409. Before the fix of defect [D-02](../defects/defect-log.md) both could succeed.
 - **Final state:** Tarik has at most 5 open tickets; every rejected ticket is unchanged.
-- **Requirements:** SR-05, SR-06, SR-07. Covered by `rejectsSixthOpenTicketForTechnicianWithConflict` and `ParallelAssignmentTest` (different tickets and the same ticket).
+- **Requirements:** SR-05, SR-06, SR-07. Acceptance test for the normal flow: `AcceptanceTest.sc02SixthOpenTicketGoesToAnotherTechnician`; the concurrent flows are covered by `ParallelAssignmentTest` (different tickets and the same ticket).
 
 ### SC-03 Overdue and escalated tickets on the dashboard
 - **Initial state:** It is 09:00. Ticket T7 (no priority, so MEDIUM deadline 24 h) was created yesterday at 08:00 and is still NEW. Ticket T8 HIGH was created today at 05:00 and is NEW.
 - **Normal flow:** Selin opens the dashboard → open 2, unassigned 2, overdue 1 (T7: deadline yesterday 08:00 + 24 h = today 08:00 < 09:00), escalated 0 (T7 counts as MEDIUM and is only 25 hours old). T8's deadline is exactly 09:00 → **not** overdue (SR-15 boundary) and not escalated (SR-19 boundary).
 - **Exception:** At 09:01 T8 is overdue and escalated and its id is in the list of escalated tickets; when Selin assigns T8 it is neither, because only NEW tickets can be overdue or escalated.
 - **Final state:** Dashboard counts match the ticket states; no ticket is changed by viewing the dashboard.
-- **Requirements:** SR-14, SR-15, SR-16, SR-19. Covered by `TicketDeadlineTest`, `TicketEscalationTest`, `DashboardSummaryTest` and `TicketApiIntegrationTest.dashboardShowsCountsToSupervisor`.
+- **Requirements:** SR-14, SR-15, SR-16, SR-19. Acceptance test: `AcceptanceTest.sc03DashboardShowsOverdueAndEscalatedTickets`; also covered by `TicketDeadlineTest`, `TicketEscalationTest`, `DashboardSummaryTest` and `TicketApiIntegrationTest.dashboardShowsCountsToSupervisor`.
 
 ---
 
@@ -250,7 +250,7 @@ NFR-01 … NFR-04 with measure, threshold and conditions: [requirements.md – N
 
 | NFR | Measure | Status |
 | --- | --- | --- |
-| NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | Not measured officially yet; the measurement in the Docker environment is open. Trial on a laptop with 1,000 tickets and 50 users for 15 s: p95 56 ms |
+| NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | **Passed** on 2026-12-29 and 2026-12-30: p95 between 49 and 92 ms in four runs with containers, see [performance test](../testing/performance-test.md) |
 | NFR-02 usability | 4 of 5 participants within 2 min | Interface ready; [test](../testing/usability-test.md) not carried out yet |
 | NFR-03 health | `UP` within 60 s of `docker compose up` | Checked by `scripts/smoke-test.sh` in every CI run, limit 60 s; first local trial: 10 s after the start of the application container |
 | NFR-04 privacy | 0 plaintext passwords | Checked by `StoredUserDataTest`: only BCrypt hashes, only name, email and role |
@@ -275,5 +275,6 @@ Given–When–Then criteria for the functional Must requirements and the change
 | 0.7 | 2026-12-28 | A supervisor can give a ticket to another technician (CR-07, SR-23); AS-07 added |
 | 0.8 | 2026-12-28 | Reason for giving a ticket to another technician, filter by technician (CR-07) |
 | 0.9 | 2026-12-29 | `GET /api/rules`: the page gets the limits from the server (defect D-07). No requirement changed |
+| 0.10 | 2026-12-30 | Acceptance tests linked to the scenarios, result of the performance test (NFR-01), three details of AS-07 confirmed by the client. No requirement changed |
 
 Requirement-level changes: [change-log.md](change-log.md).

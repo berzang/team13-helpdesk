@@ -60,16 +60,16 @@ All values are in [flow-metrics.csv](flow-metrics.csv), created with `python3 sc
 
 ## Bottleneck
 
-The bottleneck was the review, not the development. For pull requests 1 and 7 the change was ready after a few minutes, but the first review came after 22.8 and 24.9 hours. Nobody was named as reviewer, so everybody expected that someone else would do it. New work was built on branches that were not merged yet, which caused merge conflicts.
+The bottleneck was the review, not the development. For pull requests 1 and 7 the change was ready after a few minutes, but the first review came after 22.8 and 24.9 hours. The cards named a fixed reviewer, but this member often had no time when the pull request was opened, and nobody took over. Pull request 3 was planned for Abdulatif and reviewed by Ali Berkay; pull request 7 was planned for Moaaz and reviewed by Abdulatif one day later. New work was built on branches that were not merged yet, which caused merge conflicts.
 
 ## Improvements
 
-### 1. A named reviewer for every pull request
+### 1. Ask the reviewer who has time now
 
 | | |
 | --- | --- |
-| Problem | Pull requests waited for about one day (1 and 7) |
-| Change | Since 27 December the author asks one named member directly when the pull request is opened. Later the team also recorded this as the mitigation of risk R-04 |
+| Problem | Pull requests waited for their planned reviewer, 1 and 7 for about one day |
+| Change | Since 27 December the author asks directly for a member who has time now, instead of waiting for the member on the card. On 29 December the team recorded slow reviews as risk R-04 in the [risk register](risk-register.md) |
 | Result | The median review wait fell from 8.2 to 1.1 hours. In the last seven pull requests (15–21) the longest wait was 1.5 hours |
 | Limits of this result | The numbers are small. On 28 December the members also sat together, which made fast reviews easier. Pull request 11 still waited 17.7 hours over night |
 
@@ -79,12 +79,11 @@ The bottleneck was the review, not the development. For pull requests 1 and 7 th
 | --- | --- |
 | Problem | A commit in pull request 4 contained conflict markers, and CI was green (defect [D-03](../defects/defect-log.md)) |
 | Change | Since pull request 10 the first CI step rejects such files |
-| Result | One of the first seven pull requests had this problem, none of the next fourteen. |
+| Result | One of the first seven pull requests had this problem, none of the next fourteen |
 
-### Smaller changes
+### Smaller change
 
-- Since 25 December the member who does the work moves the card. Before, one member moved several cards afterwards.
-- Since pull request 18 every pull request has one short row in the AI usage log.
+- Since 25 December the rule is that the member who does the work moves the card. Before, one member moved several cards afterwards. The rule was not always followed (see below).
 
 ## What did not work well
 

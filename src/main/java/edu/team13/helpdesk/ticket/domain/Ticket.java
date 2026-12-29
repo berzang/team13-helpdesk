@@ -178,7 +178,7 @@ public class Ticket {
     }
 
     public boolean isOverdue(Instant now) {
-        return status == TicketStatus.NEW && now.isAfter(getResponseDeadline());
+        return status == TicketStatus.NEW && !now.isBefore(getResponseDeadline());
     }
 
     public boolean isEscalated(Instant now) {

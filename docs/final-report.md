@@ -89,7 +89,7 @@ Every pull request is built and tested on both databases. Only then the image is
 
 A tag on `main` runs all checks again and then publishes the image, the JAR file and the checksums. An update and a rollback use the same script. It makes a backup first and checks that no ticket is lost. CI also tries a version that does not start.
 
-- Release `v0.9.0`: **Open**
+- Release `v0.9.0`: [published](https://github.com/berzang/team13-helpdesk/releases/tag/v0.9.0) on 2026-12-30 after all checks passed ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52635394927))
 - Release `v1.0.0`: **Open**
 - Rollback between the two releases: **Open**
 - Independent setup by Abdulatif Favaz: **Open**

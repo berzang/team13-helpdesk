@@ -41,9 +41,9 @@ The script
 1. writes a backup of the database to the folder `backups`,
 2. starts the given version and waits up to 60 seconds until it answers with this version and is healthy,
 3. checks that the number of tickets is still the same,
-4. ends with an error and names the previous version when one of these steps fails.
+4. ends with an error when one of these steps fails. If the new version does not start or tickets are missing, it also shows the command to go back.
 
-It also works when the running version is broken. In this case the number of tickets cannot be compared.
+It also works when the running version is broken. In this case the number of tickets cannot be compared and the script cannot name the previous version, because no version answers.
 
 ## Data and old versions
 
@@ -57,7 +57,7 @@ Going back to an old image does **not** change the database back. Therefore:
 docker compose exec -T db psql --username helpdesk --set ON_ERROR_STOP=1 helpdesk < backups/FILE.sql
 ```
 
-The backups contain names, email addresses and password hashes. The folder is excluded from Git.
+The backups contain names, email addresses and password hashes. The folder is excluded from Git, and only the user who runs the script can read the files.
 
 ## Rehearsals
 

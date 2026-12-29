@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+umask 077
 
 VERSION="${1:?usage: scripts/change-version.sh VERSION, for example v0.9.0}"
 BASE_URL="${2:-http://localhost:8080}"
@@ -24,10 +25,11 @@ docker image inspect "helpdesk:$VERSION" > /dev/null 2>&1 || fail "image helpdes
 
 if old=$(running_version); then
   tickets=$(count_tickets)
+  hint="Go back with: scripts/change-version.sh $old"
   echo "Running: $old with $tickets tickets"
 else
-  old=unknown
   tickets=
+  hint="Start the last version that worked with: scripts/change-version.sh VERSION"
   echo "Running: no version answers, so the number of tickets cannot be compared"
 fi
 
@@ -46,10 +48,10 @@ APP_VERSION="$VERSION" docker compose up --detach --no-build
 until [ "$(running_version || true)" = "$VERSION" ] \
   && curl -fs --max-time 5 "$BASE_URL/actuator/health" | grep -q '"status":"UP"'; do
   [ $((SECONDS - start)) -lt 60 ] \
-    || fail "$VERSION is not UP after 60 seconds. Go back with: scripts/change-version.sh $old"
+    || fail "$VERSION is not UP after 60 seconds. $hint"
   sleep 1
 done
 
 now=$(count_tickets)
-[ -z "$tickets" ] || [ "$now" = "$tickets" ] || fail "the number of tickets changed from $tickets to $now"
+[ -z "$tickets" ] || [ "$now" = "$tickets" ] || fail "the number of tickets changed from $tickets to $now. $hint"
 echo "OK: $VERSION is UP after $((SECONDS - start)) seconds and has $now tickets"

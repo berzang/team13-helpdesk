@@ -45,3 +45,4 @@ The course allows generative AI if its purpose and adopted outputs are recorded,
 | 2026-12-28 | Berzan Geçit, Moaaz Alhamoud | PR #18: give a ticket to another technician | Code, tests, suggestions for the client | The client decided the rules; checked in a browser |
 | 2026-12-29 | Ali Berkay Eren | PR #19: acceptance tests | Test code for the scenarios SC-01 to SC-03 | All tests passed; Berzan compared them with the scenarios |
 | 2026-12-29 | Moaaz Alhamoud | PR #20: risk register | Questions for the team, text of the register | The team chose the values and owners |
+| 2026-12-29 | Mert Erten | PR #21: controlled fault injection | Test runs in an isolated copy, text of the record | Mert chose the rule and wrote the lesson; 6 of 187 tests failed with the fault |

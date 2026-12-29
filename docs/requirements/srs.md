@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Version | 0.8 |
-| Date | 2026-12-28 |
+| Version | 0.9 |
+| Date | 2026-12-29 |
 | Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
 | Status | Draft; requirements marked *Proposed* await client validation |
 | Requirement source of truth | [requirements.md](requirements.md) v1.6 – this SRS refers to requirement IDs instead of copying them |
@@ -274,5 +274,6 @@ Given–When–Then criteria for the functional Must requirements and the change
 | 0.6 | 2026-12-28 | Web interface, filters for the ticket list and names of people (CR-06, SR-20 to SR-22); check for NFR-04 |
 | 0.7 | 2026-12-28 | A supervisor can give a ticket to another technician (CR-07, SR-23); AS-07 added |
 | 0.8 | 2026-12-28 | Reason for giving a ticket to another technician, filter by technician (CR-07) |
+| 0.9 | 2026-12-29 | `GET /api/rules`: the page gets the limits from the server (defect D-07). No requirement changed |
 
 Requirement-level changes: [change-log.md](change-log.md).

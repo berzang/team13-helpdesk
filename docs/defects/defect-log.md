@@ -157,7 +157,7 @@ The check of the fix on the running application found two more cases: `GET /api/
 | Check in the browser before and after the fix | [D-06-check.txt](D-06-check.txt) |
 | Review that requested the change | [PR #17](https://github.com/berzang/team13-helpdesk/pull/17) |
 
-**Prevention:** A check of the page includes leaving a half-filled form. There is no automated browser test yet (decision AD-09).
+**Prevention:** A check of the page includes leaving a half-filled form. Since 2026-12-30 `BrowserTest.typedTextStaysWhenTheListChanges` checks this in every CI run ([browser test](../testing/browser-test.md)).
 
 ## D-07 – The web page has its own copy of two limits
 

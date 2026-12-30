@@ -99,7 +99,7 @@ All endpoints are listed in the [SRS](docs/requirements/srs.md#51-rest-api).
 
 ## Development
 
-You need Java 21. The application then uses a database in memory, so all data is lost when it stops.
+You need Java 21 and, for the tests, Chrome. The application then uses a database in memory, so all data is lost when it stops.
 
 ```bash
 ./mvnw spring-boot:run
@@ -109,7 +109,7 @@ You need Java 21. The application then uses a database in memory, so all data is
 ./mvnw verify
 ```
 
-`verify` runs all tests and writes the coverage report to `target/site/jacoco/index.html`. On Windows use `mvnw.cmd`.
+`verify` runs all tests and writes the coverage report to `target/site/jacoco/index.html`. On Windows use `mvnw.cmd`. The first run downloads the Chrome driver.
 
 ## Documentation
 
@@ -117,7 +117,7 @@ You need Java 21. The application then uses a database in memory, so all data is
 | --- | --- |
 | Requirements | [SRS](docs/requirements/srs.md), [requirements register](docs/requirements/requirements.md) |
 | Design | [UML models](docs/design/uml.md), [architecture](docs/design/architecture.md) |
-| Tests | [TDD cycles](docs/tdd/README.md), [fault injection](docs/testing/fault-injection.md) |
+| Tests | [TDD cycles](docs/tdd/README.md), [fault injection](docs/testing/fault-injection.md), [browser test](docs/testing/browser-test.md) |
 | Changes and client sessions | [change log](docs/requirements/change-log.md), [session 01](docs/requirements/elicitation/interview-01.md), [session 02](docs/requirements/elicitation/interview-02.md) |
 | Usability | [usability test](docs/testing/usability-test.md) |
 | Setup | [independent setup attempt](docs/testing/setup-attempt.md) |

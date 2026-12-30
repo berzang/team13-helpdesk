@@ -8,6 +8,8 @@ Students and staff report IT problems as tickets. A supervisor sets the priority
 
 You need Git, access to this private repository and Docker with Compose (for example Docker Desktop). Java is not needed.
 
+**Windows:** Docker Desktop needs WSL. If it is missing, run `wsl --install --no-distribution` and restart the computer. Use Git Bash for all commands on this page, because `curl` works differently in PowerShell.
+
 ```bash
 git clone https://github.com/berzang/team13-helpdesk.git
 cd team13-helpdesk
@@ -17,13 +19,15 @@ docker compose up --detach --build
 
 The first start takes a few minutes because the images are downloaded. Then open <http://localhost:8080/actuator/health>. The system is ready when it shows `"status":"UP"`.
 
-Check the installation (on Windows use Git Bash):
+Check the installation:
 
 ```bash
 ./scripts/smoke-test.sh
 ```
 
 With another port or demo password: `DEMO_PASSWORD=secret ./scripts/smoke-test.sh http://localhost:8090`.
+
+To run a published version without building it, see [install a release](docs/process/release.md#install-a-release).
 
 | Task | Command |
 | --- | --- |
@@ -48,7 +52,7 @@ The file `.env` contains the settings. It is not committed.
 | Problem | Solution |
 | --- | --- |
 | `copy .env.example to .env first` | Run `cp .env.example .env` |
-| `port is already allocated` | Set another `APP_PORT` in `.env` and start again |
+| `port is already allocated` or `ports are not available` | Set another `APP_PORT` in `.env` and start again |
 | `password authentication failed` in the logs | `DB_PASSWORD` was changed after the first start. Use the old one, or delete the data with `docker compose down --volumes` |
 
 ## First steps
@@ -116,6 +120,7 @@ You need Java 21. The application then uses a database in memory, so all data is
 | Tests | [TDD cycles](docs/tdd/README.md), [fault injection](docs/testing/fault-injection.md) |
 | Changes and client sessions | [change log](docs/requirements/change-log.md), [session 01](docs/requirements/elicitation/interview-01.md), [session 02](docs/requirements/elicitation/interview-02.md) |
 | Usability | [usability test](docs/testing/usability-test.md) |
+| Setup | [independent setup attempt](docs/testing/setup-attempt.md) |
 | Defects | [defect log](docs/defects/defect-log.md) |
 | Performance | [performance test](docs/testing/performance-test.md) |
 | Release | [release and rollback](docs/process/release.md) |

@@ -126,3 +126,4 @@ You need Java 21. The application then uses a database in memory, so all data is
 | Release | [release and rollback](docs/process/release.md) |
 | Process | [Kanban process and metrics](docs/process/kanban.md), [CI failure analysis](docs/process/ci-failure-analysis.md), [risk register](docs/process/risk-register.md) |
 | AI use | [AI usage log](docs/process/ai-usage-log.md) |
+| Demo | [demo and defense](docs/process/demo-and-defense.md) |

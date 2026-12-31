@@ -4,8 +4,8 @@
 | --- | --- |
 | Project | Team 13, Topic 4: IT Help Desk and Service Request Workflow |
 | Method | Kanban |
-| Release for the assessment | [`v1.0.0`](https://github.com/berzang/team13-helpdesk/releases/tag/v1.0.0), commit `98ba80a`. Only documents are newer on `main` |
-| Release candidate | `v0.9.0`, commit `daea3fc`, also the version for the rollback |
+| Release for the assessment | [`v1.0.1`](https://github.com/berzang/team13-helpdesk/releases/tag/v1.0.1), commit `1fff13e`. Only documents are newer on `main` |
+| Earlier releases | `v1.0.0`, commit `98ba80a`; `v0.9.0` (release candidate), commit `daea3fc` |
 | Main report | [Final report](final-report.md) |
 
 ## Where to find the evidence
@@ -15,7 +15,7 @@
 | Repository | [berzang/team13-helpdesk](https://github.com/berzang/team13-helpdesk), [pull requests](https://github.com/berzang/team13-helpdesk/pulls?q=is%3Apr) |
 | Board | [Jira, project KAN](https://berzan669.atlassian.net/jira/software/projects/KAN/boards/1) (login needed), [flow data from GitHub](process/flow-metrics.csv) |
 | Process and improvements | [Kanban process, metrics, two improvements](process/kanban.md), [risk register](process/risk-register.md) |
-| Client and elicitation | [Role card](requirements/elicitation/simulated-client-profile.md), [document analysis](requirements/elicitation/document-analysis-01.md), [session 01](requirements/elicitation/interview-01.md), [session 02](requirements/elicitation/interview-02.md), [session 03 with the acceptance](requirements/elicitation/interview-03.md) |
+| Client and elicitation | [Role card](requirements/elicitation/simulated-client-profile.md), [document analysis](requirements/elicitation/document-analysis-01.md), [session 01](requirements/elicitation/interview-01.md), [session 02](requirements/elicitation/interview-02.md), [session 03 with the acceptance](requirements/elicitation/interview-03.md), [independent review](requirements/independent-review.md) |
 | Requirements | [SRS](requirements/srs.md), [requirements register with traceability](requirements/requirements.md) |
 | Changes | [Change log CR-00 to CR-08](requirements/change-log.md) |
 | Diagrams | [UML models](design/uml.md): use case, class, state and two sequence diagrams |
@@ -46,7 +46,7 @@ Example: SR-23, give a ticket to another technician.
 | Second cycle | [SR-23-reason-red.txt](tdd/SR-23-reason-red.txt), [SR-23-reason-green.txt](tdd/SR-23-reason-green.txt) |
 | Later change | CR-08 after [session 03](requirements/elicitation/interview-03.md): the requester does not see the reason, [CR-08-red.txt](tdd/CR-08-red.txt), [CR-08-green.txt](tdd/CR-08-green.txt) |
 | Code | `Ticket.reassign` in `src/main/java`, tests in `TicketReassignTest` |
-| Release | `v0.9.0` and `v1.0.0` |
+| Release | Since `v0.9.0`; the later change since `v1.0.1` |
 
 ## Still open
 

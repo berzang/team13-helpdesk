@@ -36,6 +36,8 @@ The system lets students and staff report IT problems as tickets, lets a supervi
 | Response deadline | Creation time + 4 / 24 / 72 calendar hours for HIGH / MEDIUM / LOW (SR-14) |
 | Overdue | Still NEW after the response deadline (SR-15) |
 | Escalated | Still NEW more than 4 hours (HIGH) or 48 hours (MEDIUM) after creation; LOW tickets are never escalated (SR-19) |
+| Resolved | The technician has solved the problem and written a note. The requester can confirm it or reopen the ticket (SR-10, SR-11) |
+| Closed | Final state after the confirmation of the requester or a supervisor. Nothing can be changed any more (SR-12) |
 | Reopen | Requester sends a RESOLVED ticket back to the same technician (SR-11) |
 
 ### 1.4 References

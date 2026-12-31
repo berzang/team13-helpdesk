@@ -54,3 +54,4 @@ The course allows generative AI if its purpose and adopted outputs are recorded,
 | 2026-12-30 | Berzan Geçit | KAN-38: browser test | Test with Selenium and document | Five faults in a copy were found; all tests run on H2 and PostgreSQL |
 | 2026-12-30 | Berzan Geçit | KAN-31: final report and evidence index | Drafts, contribution and license overview | Numbers compared with GitHub, CI and the Maven files |
 | 2026-12-31 | Berzan Geçit | KAN-39: client session 03, CR-08 and D-08 | Questions, English record of the answers, tests, code and documents | The answers come from Moaaz; his three observations were checked in the code; all tests run on H2 and PostgreSQL |
+| 2026-12-31 | Berzan Geçit | KAN-31: independent review | Short summary of five rules, English record, comparison with the register | The answers come from the reviewer; each point was compared with the requirement or the test |

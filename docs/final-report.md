@@ -119,7 +119,8 @@ A tag on `main` runs all checks again and then publishes the image, the JAR file
 
 - Release `v0.9.0`: [published](https://github.com/berzang/team13-helpdesk/releases/tag/v0.9.0) on 2026-12-30 after all checks passed ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52635394927))
 - Release `v1.0.0`: [published](https://github.com/berzang/team13-helpdesk/releases/tag/v1.0.0) on 2026-12-31 from commit `98ba80a` after all checks passed ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52948599465))
-- Rollback between the two releases: passed on 2026-12-31 ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52949516129)). Update and rollback took 12 seconds each, and no ticket was lost. The program is the same in both releases, so this shows the procedure and not a change of the database
+- Release `v1.0.1`: [published](https://github.com/berzang/team13-helpdesk/releases/tag/v1.0.1) on 2026-12-31 from commit `1fff13e` ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52969683773)). It meets the first condition of the client and is the version for the assessment
+- Rollback: passed twice on 2026-12-31, `v1.0.0` to `v0.9.0` ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52949516129)) and `v1.0.1` to `v1.0.0` ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52970486166)). Each change took 6 to 12 seconds, and no ticket was lost. The database tables are the same in all releases, so a rollback with changed tables was not tried
 - Independent setup: passed on 2026-12-30 on a Windows computer that never had Docker. Abdulatif Favaz, who did not write the setup, was responsible; an AI assistant ran the commands. The system was healthy 166 seconds after the start. Four gaps in the guides were found and corrected ([setup attempt](testing/setup-attempt.md))
 
 ## 9. Client acceptance
@@ -128,9 +129,9 @@ On 2026-12-31 the client accepted the product **with two conditions** ([session 
 
 | Condition or remark | Result |
 | --- | --- |
-| Condition 1: a requester must not see why a ticket was given to another technician | Done test-first on the same day (CR-08) |
+| Condition 1: a requester must not see why a ticket was given to another technician | Done test-first on the same day (CR-08), released in `v1.0.1` |
 | Condition 2: a usability test with 5 people | **Open** |
-| The page said that a technician is working before the work had started | Corrected (defect D-08) |
+| The page said that a technician is working before the work had started | Corrected in `v1.0.1` (defect D-08) |
 | Urgent and overdue tickets should be on top, and the student should get a message when a ticket is solved | Next version. We added no new functions on the last day |
 
 The client confirmed the names, the visibility and the rule that the first assignment counts as the response.
@@ -147,6 +148,8 @@ The client confirmed the names, the visibility and the rule that the first assig
 | The dashboard loads all tickets | It is fast with 1,000 tickets and was not tested with more |
 | Speed was measured on one laptop | A network would add time |
 | Tickets that were answered late are not shown afterwards | The supervisor cannot check late answers. The client does not need this now |
+| A ticket that is assigned but not started is never escalated | The supervisor has to look for it in the list. Found in the [independent review](requirements/independent-review.md) |
+| A ticket cannot be cancelled, is never closed automatically and has no last day for a reopen. A supervisor can close it before the requester answers | Such cases have to be solved by talking to each other, also found in the review |
 | The client is simulated | A real IT unit could have other wishes |
 
 ## 11. What we learned

@@ -7,7 +7,7 @@ The client of this project is **simulated**. This document describes the role so
 | Role | Head of the IT Support Unit |
 | Organization | IT Support Unit of the Faculty of Engineering at a mid-sized university (fictional) |
 | Role-player | Moaaz Alhamoud |
-| Independent reviewer | The instructor or another team's member, at least once (to be arranged) |
+| Independent reviewer | A person outside the team and the course, on 2026-12-31 ([review](../independent-review.md)) |
 
 ## Operating context
 

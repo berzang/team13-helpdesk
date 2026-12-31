@@ -10,7 +10,7 @@
 | Simulation notice | The client is simulated. Answers come from the agreed role-player, not from a real organization. |
 | Format | Seven open questions without a recommendation. In session 02 the client accepted every recommendation of the team, so this time the team gave none. The questions were drafted and this record was translated from Turkish with an AI assistant (see the [AI usage log](../../process/ai-usage-log.md)). The answers are the client's own |
 
-**Result: accepted with two conditions.** The first condition is met in this change (CR-08). The second one, the [usability test](../../testing/usability-test.md) with 5 people, is still open.
+**Result: accepted with two conditions.** The first condition is met in this change (CR-08). The second one, the [usability test](../../testing/usability-test.md) with 5 people, was carried out later on the same day and passed.
 
 ## Questions and answers
 
@@ -32,7 +32,7 @@ The team checked the three observations of question 1 in the code. All three are
 | --- | --- | --- |
 | Hide the reason of a handover from the requester (1a, 2, 6) | CR-08, SR-23 v1.7 | `v1.0.1` |
 | Correct the text while nobody has started (1b) | Defect [D-08](../../defects/defect-log.md) | `v1.0.1` |
-| Carry out the usability test (6) | NFR-02 | Open |
+| Carry out the usability test (6) | NFR-02 | Done on 2026-12-31, 4 of 5 participants passed |
 | Names of technicians stay visible (2) | SR-22 approved | – |
 | Current filters are enough for this release (3) | SR-20 confirmed | – |
 | The first assignment counts as the response (4) | AS-07 fully confirmed | – |

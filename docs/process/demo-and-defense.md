@@ -2,9 +2,9 @@
 
 | | |
 | --- | --- |
-| Status | **Prepared. The rehearsal with the whole team is not carried out yet** |
+| Status | **Prepared and rehearsed** with all five members on 2026-12-31 |
 | Time | About 15 minutes for the demo, then a short individual defense for each member |
-| Version to show | `v1.0.0` when it is published, until then `v0.9.0` |
+| Version to show | `v1.0.1` |
 | Speakers | Proposal, the team confirms them at the rehearsal |
 
 ## Before the demo
@@ -91,9 +91,9 @@ Requirement **SR-06**: at most 5 open tickets for a technician.
 **Change [CR-07](../requirements/change-log.md):** An assigned ticket was stuck when a technician was ill. The client decided that a supervisor may give it to someone else, and asked for a filter by technician and a reason ([PR #18](https://github.com/berzang/team13-helpdesk/pull/18)).
 
 1. **Selin** opens ticket 5, chooses Deniz, enters "not available" and presses **Give to this technician**.
-2. The history shows both names and the reason.
+2. The history shows both names and the reason. **Sara** sees the names, but not the reason ([CR-08](../requirements/change-log.md), condition of the client).
 
-**Improvement:** Pull requests waited for a fixed reviewer. Now the author asks a member who has time. The median wait fell from 8.2 to 1.1 hours. The numbers are small, and the team also sat together on one of these days ([Kanban](kanban.md#improvements)).
+**Improvement:** Pull requests waited for a fixed reviewer. Now the author asks a member who has time. The median wait fell from 8.2 to 1.1 hours, and to 0.4 hours in the last seven merged pull requests. The numbers are small, and the team also sat together on one of these days ([Kanban](kanban.md#improvements)).
 
 ### Part 8: Release and limitations
 
@@ -156,7 +156,7 @@ Do not guess. "I do not know, but I would look here" is a better answer than a w
 | Limitation | Practical effect |
 | --- | --- |
 | The client is simulated | Real users could have other wishes |
-| Usability test with 5 students is [not carried out yet](../testing/usability-test.md) | We cannot say that new users succeed without help |
+| The [usability test](../testing/usability-test.md) had 5 participants and covers only reporting a problem | Three of them had to think about the category. We do not know how easy the page is for technicians and supervisors |
 | The [browser test](../testing/browser-test.md) covers the main workflow in Chrome only (AD-09) | A mistake in another browser or in the layout is only found by hand |
 | No HTTPS and demo passwords | For a test on one computer, not for public use |
 | Sessions are kept in memory | After a restart everyone has to log in again |
@@ -171,10 +171,10 @@ On 2026-12-30 the live steps of parts 2, 3 and 7 were tried once with the releas
 
 ## Rehearsal
 
-Open. The whole team fills in this table after the rehearsal. A second rehearsal is only needed if the first one is longer than 16 minutes or a live step fails.
+A second rehearsal is only needed if the first one is longer than 16 minutes or a live step fails.
 
 | Date | Present | Version | Minutes | What went wrong | What we changed |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
+| 2026-12-31 | All five members, video call | not noted | 10 | Nothing | Nothing |
 
-**Conclusion:** open.
+**Conclusion:** All eight parts were presented. The rehearsal was 5 minutes shorter than the plan. By the rule above no second rehearsal is needed.

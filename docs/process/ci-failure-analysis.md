@@ -56,4 +56,4 @@ The second commit restored the comparison, and all three jobs passed. No test wa
 ## Limits of this exercise
 
 - The fault was known before the run, so the time to find it says nothing about a real failure. Both commits were prepared on the same evening and pushed one after the other.
-- GitHub did not technically block the merge of the red pull request, because branch protection is not available for a private repository with a free account. The rule "no merge without green CI" ([ORG-01](../requirements/requirements.md#organizational-development-requirements)) is kept by the members. The protection can be turned on when the repository is public.
+- GitHub did not technically block the merge of the red pull request, because the repository was private at that time, and branch protection is not available for a private repository with a free account. The rule "no merge without green CI" ([ORG-01](../requirements/requirements.md#organizational-development-requirements)) was kept by the members.

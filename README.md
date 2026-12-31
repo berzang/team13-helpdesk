@@ -6,7 +6,7 @@ Students and staff report IT problems as tickets. A supervisor sets the priority
 
 ## Quick start with Docker
 
-You need Git, access to this private repository and Docker with Compose (for example Docker Desktop). Java is not needed.
+You need Git and Docker with Compose (for example Docker Desktop). Java is not needed.
 
 **Windows:** Docker Desktop needs WSL. If it is missing, run `wsl --install --no-distribution` and restart the computer. Use Git Bash for all commands on this page, because `curl` works differently in PowerShell.
 
@@ -115,6 +115,7 @@ You need Java 21 and, for the tests, Chrome. The application then uses a databas
 
 | Topic | Document |
 | --- | --- |
+| Overview | [final report](docs/final-report.md), [evidence index](docs/evidence-index.md) |
 | Requirements | [SRS](docs/requirements/srs.md), [requirements register](docs/requirements/requirements.md) |
 | Design | [UML models](docs/design/uml.md), [architecture](docs/design/architecture.md) |
 | Tests | [TDD cycles](docs/tdd/README.md), [fault injection](docs/testing/fault-injection.md), [browser test](docs/testing/browser-test.md) |
@@ -124,6 +125,6 @@ You need Java 21 and, for the tests, Chrome. The application then uses a databas
 | Defects | [defect log](docs/defects/defect-log.md) |
 | Performance | [performance test](docs/testing/performance-test.md) |
 | Release | [release and rollback](docs/process/release.md) |
-| Process | [Kanban process and metrics](docs/process/kanban.md), [CI failure analysis](docs/process/ci-failure-analysis.md), [risk register](docs/process/risk-register.md) |
+| Process | [Kanban process and metrics](docs/process/kanban.md), [CI failure analysis](docs/process/ci-failure-analysis.md), [risk register](docs/process/risk-register.md), [contributions](docs/process/contributions.md), [tools and dependencies](docs/process/tools-and-dependencies.md) |
 | AI use | [AI usage log](docs/process/ai-usage-log.md) |
 | Demo | [demo and defense](docs/process/demo-and-defense.md) |

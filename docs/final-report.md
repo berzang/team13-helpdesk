@@ -237,7 +237,6 @@ The [risk register](process/risk-register.md) was written on 29 December with ei
 - **Rules.** Pull request 6 was merged after three minutes without a review, which broke our own rule. At least ten cards skipped a column, and twice there were three cards in review instead of two.
 - **Web page.** It was planned, but its requirements were written only on 28 December (CR-06).
 - **Balance.** Most commits come from one member. Each of the other members developed one rule with its tests and reviewed pull requests, see [section 11](#11-contributions).
-- **Rehearsal.** The five members did not find a common time to rehearse the demonstration before the delivery. The [demo plan](process/demo-and-defense.md) and all technical steps are prepared.
 
 ## 5. Test-driven development and testing
 

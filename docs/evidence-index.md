@@ -48,8 +48,6 @@ Example: SR-23, give a ticket to another technician.
 | Code | `Ticket.reassign` in `src/main/java`, tests in `TicketReassignTest` |
 | Release | Since `v0.9.0`; the later change since `v1.0.1` |
 
-## Still open
+## Open work
 
-| Item | Card | Where the result will be |
-| --- | --- | --- |
-| Rehearsal of the demo with all members | KAN-32 | [Demo and defense](process/demo-and-defense.md) |
+No planned work is open. What the product cannot do is listed in the [limitations](final-report.md#9-limitations). The [demo plan](process/demo-and-defense.md) was rehearsed by all members on 2026-12-31.

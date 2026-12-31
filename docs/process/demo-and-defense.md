@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | **Prepared. The rehearsal with the whole team is not carried out yet** |
+| Status | **Prepared and rehearsed** with all five members on 2026-12-31 |
 | Time | About 15 minutes for the demo, then a short individual defense for each member |
 | Version to show | `v1.0.1` |
 | Speakers | Proposal, the team confirms them at the rehearsal |
@@ -171,10 +171,10 @@ On 2026-12-30 the live steps of parts 2, 3 and 7 were tried once with the releas
 
 ## Rehearsal
 
-Open. The whole team fills in this table after the rehearsal. A second rehearsal is only needed if the first one is longer than 16 minutes or a live step fails.
+A second rehearsal is only needed if the first one is longer than 16 minutes or a live step fails.
 
 | Date | Present | Version | Minutes | What went wrong | What we changed |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
+| 2026-12-31 | All five members, video call | not noted | 10 | Nothing | Nothing |
 
-**Conclusion:** open.
+**Conclusion:** The rehearsal was 5 minutes shorter than the plan. By the rule above no second rehearsal is needed.

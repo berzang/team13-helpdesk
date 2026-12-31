@@ -1,0 +1,6 @@
+Command: ./mvnw -B verify
+Date: 2026-12-31T15:41:27+03:00
+Result: exit code 0
+
+[INFO] Tests run: 196, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

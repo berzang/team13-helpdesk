@@ -86,7 +86,7 @@ public class TicketService {
 
     @Transactional(readOnly = true)
     public List<StatusChange> history(long id, Actor actor) {
-        return findVisible(id, actor).getHistory();
+        return findVisible(id, actor).getHistoryFor(actor);
     }
 
     @Transactional(readOnly = true)

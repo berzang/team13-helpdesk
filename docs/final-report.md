@@ -2,6 +2,7 @@
 
 | | |
 | --- | --- |
+| University | Manisa Celal Bayar University, Department of Computer Engineering |
 | Course | Software Engineering, Semester Project 2026 Fall |
 | Team | 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Ali Berkay Eren, Mert Erten |
 | Topic | 4, IT Help Desk and Service Request Workflow |

@@ -218,15 +218,15 @@ Every change goes through a pull request and needs the approval of another membe
 
 ### 4.5 Risks
 
-The [risk register](process/risk-register.md) was written on 29 December with eight risks. This was late, because the first list of risks was only in our internal proposal. Table 10 shows the four risks that influenced the last days.
+The [risk register](process/risk-register.md) was written on 29 December with eight risks. This was late, because the first list of risks was only in our internal proposal. In a review on 31 December three risks were closed, five stayed open. Table 10 shows the four risks that influenced the last days.
 
 **Table 10.** Important risks and what we did
 
 | Risk | What we did |
 | --- | --- |
-| R-07: the instructor cannot open the private repository | The repository is public since 31 December |
+| R-07: the instructor cannot open the private repository | Closed: the repository is public since 31 December |
 | R-02: a late change breaks something that works | From 31 December only corrections, each with a failing test first and the complete pipeline |
-| R-03: a release or a rollback fails, because it was never tried | Three releases and two rollbacks with published versions, see [section 6.3](#63-releases-and-rollback) |
+| R-03: a release or a rollback fails, because it was never tried | Closed: three releases and two rollbacks with published versions, see [section 6.3](#63-releases-and-rollback) |
 | R-01: the usability test is not finished in time | **Open** |
 
 ### 4.6 What was different from the plan

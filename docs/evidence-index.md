@@ -52,5 +52,4 @@ Example: SR-23, give a ticket to another technician.
 
 | Item | Card | Where the result will be |
 | --- | --- | --- |
-| Usability test with 5 students | KAN-28 | [Usability test](testing/usability-test.md) |
 | Rehearsal of the demo with all members | KAN-32 | [Demo and defense](process/demo-and-defense.md) |

@@ -10,7 +10,7 @@ This list shows what can go wrong before the delivery on 1 January 2027 and what
 
 | ID | Risk | Likelihood | Impact | Mitigation | Owner | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| R-01 | The [usability test](../testing/usability-test.md) with 5 students outside the team is not finished in time, because it is hard to find 5 students | High | Medium | Find the 5 participants now and do the test before the last day | Berzan Geçit | Open |
+| R-01 | The [usability test](../testing/usability-test.md) with 5 students outside the team is not finished in time, because it is hard to find 5 students | High | Medium | Find the 5 participants now and do the test before the last day | Berzan Geçit | **Closed** on 2026-12-31 |
 | R-02 | A late change breaks something that works | Medium | Medium | No new features from 31 December, only fixes. No merge without a green CI run | Berzan Geçit | Open |
 | R-03 | The release or the way back to an earlier version fails, because we never tried a release and a rollback | Medium | Medium | Make the first release before the delivery and try the rollback once | Moaaz Alhamoud | **Closed** on 2026-12-31 |
 | R-04 | A pull request waits too long for a review. This already happened: [PR #1](https://github.com/berzang/team13-helpdesk/pull/1) and [PR #7](https://github.com/berzang/team13-helpdesk/pull/7) waited about one day | Medium | Medium | Name a reviewer when the pull request is opened | Abdulatif Favaz | Open |
@@ -31,7 +31,7 @@ The review that was planned for 30 December did not take place on that day.
 
 | ID | Decision | Reason |
 | --- | --- | --- |
-| R-01 | Open, likelihood High instead of Medium | It is the last day and no participant has done the test. The test is also a condition of the client ([session 03](../requirements/elicitation/interview-03.md)) |
+| R-01 | Likelihood High instead of Medium, then closed | On the last day no participant had done the test yet, although it is a condition of the client ([session 03](../requirements/elicitation/interview-03.md)). It was carried out in the evening of the same day |
 | R-02 | Open | CI on `main` is green, but the pull request with the final report is not merged yet |
 | R-03 | Closed | Three releases were published and two rollbacks between published versions passed ([rehearsals](release.md#rehearsal-with-the-published-releases)). A version with changed database tables was not tried |
 | R-04 | Open | Ends with the merge of the final report |

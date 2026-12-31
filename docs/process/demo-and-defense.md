@@ -156,7 +156,7 @@ Do not guess. "I do not know, but I would look here" is a better answer than a w
 | Limitation | Practical effect |
 | --- | --- |
 | The client is simulated | Real users could have other wishes |
-| Usability test with 5 students is [not carried out yet](../testing/usability-test.md) | We cannot say that new users succeed without help |
+| The [usability test](../testing/usability-test.md) had 5 participants and covers only reporting a problem | Three of them had to think about the category. We do not know how easy the page is for technicians and supervisors |
 | The [browser test](../testing/browser-test.md) covers the main workflow in Chrome only (AD-09) | A mistake in another browser or in the layout is only found by hand |
 | No HTTPS and demo passwords | For a test on one computer, not for public use |
 | Sessions are kept in memory | After a restart everyone has to log in again |

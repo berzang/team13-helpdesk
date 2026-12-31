@@ -8,12 +8,12 @@
 | Topic | 4, IT Help Desk and Service Request Workflow |
 | Method | Kanban |
 | Assessed version | [`v1.0.1`](https://github.com/berzang/team13-helpdesk/releases/tag/v1.0.1), commit `1fff13e` |
-| Status | **Draft of 2026-12-31.** Parts marked **Open** are filled in when the result exists |
+| Status | Final version of 2026-12-31 |
 | Evidence | [Evidence index](evidence-index.md) |
 
 ## Abstract
 
-This report describes the development of a small IT help desk system for a university. Requesters report problems as tickets, a supervisor sets the priority and assigns each ticket, technicians solve it, and the requester confirms the solution or opens the ticket again. Five students worked on the project for about two weeks with Kanban. The business rules were developed test-first in 26 documented cycles. All 196 automated tests pass on two databases, and the line coverage of the domain layer is 99.4 %. Every change is checked by a pipeline that builds, tests and starts the product before it can be released. The simulated client accepted the product with two conditions. The first one was met on the same day in version 1.0.1. The second one, a usability test with five people, is **open**. The report also explains what did not go well: an unequal number of commits, slow reviews at the beginning and one pull request without a review.
+This report describes the development of a small IT help desk system for a university. Requesters report problems as tickets, a supervisor sets the priority and assigns each ticket, technicians solve it, and the requester confirms the solution or opens the ticket again. Five students worked on the project for about two weeks with Kanban. The business rules were developed test-first in 26 documented cycles. All 196 automated tests pass on two databases, and the line coverage of the domain layer is 99.4 %. Every change is checked by a pipeline that builds, tests and starts the product before it can be released. The simulated client accepted the product with two conditions. Both were met on the same day: a correction in version 1.0.1 and a usability test, in which four of five participants reached the goal. The report also explains what did not go well: an unequal number of commits, slow reviews at the beginning and one pull request without a review.
 
 ## 1. Introduction
 
@@ -219,7 +219,7 @@ Every change goes through a pull request and needs the approval of another membe
 
 ### 4.5 Risks
 
-The [risk register](process/risk-register.md) was written on 29 December with eight risks. This was late, because the first list of risks was only in our internal proposal. In a review on 31 December three risks were closed, five stayed open. Table 10 shows the four risks that influenced the last days.
+The [risk register](process/risk-register.md) was written on 29 December with eight risks. This was late, because the first list of risks was only in our internal proposal. On 31 December four risks were closed, four stayed open until the delivery. Table 10 shows the four risks that influenced the last days.
 
 **Table 10.** Important risks and what we did
 
@@ -228,7 +228,7 @@ The [risk register](process/risk-register.md) was written on 29 December with ei
 | R-07: the instructor cannot open the private repository | Closed: the repository is public since 31 December |
 | R-02: a late change breaks something that works | From 31 December only corrections, each with a failing test first and the complete pipeline |
 | R-03: a release or a rollback fails, because it was never tried | Closed: three releases and two rollbacks with published versions, see [section 6.3](#63-releases-and-rollback) |
-| R-01: the usability test is not finished in time | **Open** |
+| R-01: the usability test is not finished in time | Closed: carried out in the evening of 31 December |
 
 ### 4.6 What was different from the plan
 
@@ -237,6 +237,7 @@ The [risk register](process/risk-register.md) was written on 29 December with ei
 - **Rules.** Pull request 6 was merged after three minutes without a review, which broke our own rule. At least ten cards skipped a column, and twice there were three cards in review instead of two.
 - **Web page.** It was planned, but its requirements were written only on 28 December (CR-06).
 - **Balance.** Most commits come from one member. Each of the other members developed one rule with its tests and reviewed pull requests, see [section 11](#11-contributions).
+- **Rehearsal.** The five members did not find a common time to rehearse the demonstration before the delivery. The [demo plan](process/demo-and-defense.md) and all technical steps are prepared.
 
 ## 5. Test-driven development and testing
 
@@ -284,16 +285,18 @@ In two exercises we changed the program on purpose and checked whether a test fa
 
 ### 5.4 Non-functional requirements
 
-Table 14 shows the results for the limits of Table 4.
+Table 14 shows the results for the limits of Table 4. All four are met.
 
 **Table 14.** Results of the non-functional requirements
 
 | ID | Result | Evidence |
 | --- | --- | --- |
 | NFR-01, speed | **Passed.** 95 % of the requests took at most 49 to 92 ms in four runs, limit 500 ms | [Performance test](testing/performance-test.md) |
-| NFR-02, usability | **Open** | [Usability test](testing/usability-test.md) |
+| NFR-02, usability | **Passed.** 4 of 5 participants reported the problem within 2 minutes, at the first attempt and without help | [Usability test](testing/usability-test.md) |
 | NFR-03, health | **Passed** in every CI run, limit 60 seconds | [Pipeline](../.github/workflows/ci.yml) |
 | NFR-04, privacy | **Passed.** Only password hashes, name, email and role are stored | `StoredUserDataTest` |
+
+The usability test was carried out on 31 December with five students who did not know the system. All five finished the task at the first attempt and without help. Three times were measured: 39, 28 and 26 seconds. For another participant the saved times prove less than 117 seconds. For the first participant the clock was started too late, so this person does not count as passed. The result is therefore exactly the required four of five. **The most useful result was not the time:** three participants had to think about which category a projector belongs to. Examples next to each category would help in the next version.
 
 ## 6. Continuous integration and delivery
 
@@ -349,7 +352,7 @@ On 31 December the client accepted the product **with two conditions** ([session
 | Condition or remark | Result |
 | --- | --- |
 | Condition 1: a requester must not see why a ticket was given to another technician | Done test-first on the same day (CR-08), released in `v1.0.1` |
-| Condition 2: a usability test with 5 people | **Open** |
+| Condition 2: a usability test with 5 people | Done on the same day, 4 of 5 participants passed ([section 5.4](#54-non-functional-requirements)) |
 | The page said that a technician is working before the work had started | Corrected in `v1.0.1` (defect D-08) |
 | Urgent and overdue tickets should be on top, and the requester should get a message when a ticket is solved | Next version. We added no new functions on the last day |
 
@@ -368,6 +371,7 @@ Table 18 names what the product cannot do and what this means in practice.
 | Limitation | Effect |
 | --- | --- |
 | The client is simulated by a member of the team | A real IT unit could have other wishes |
+| The page does not explain the categories | New users have to think about where a device belongs. Found in the usability test |
 | No email notifications | Users have to open the page to see a change. The client wants a message in the next version |
 | The newest ticket is on top of the list | In busy weeks the supervisor has to use the dashboard to find escalated tickets. This is the first wish of the client for the next version |
 | A ticket that is assigned but not started is never escalated | The supervisor has to look for it in the list |
@@ -395,7 +399,7 @@ Every member took part in a client session, developed a rule with its tests and 
 
 | Member | Own rule or main part | Also | Pull requests |
 | --- | --- | --- | --- |
-| Berzan Geçit | Ticket workflow, API, web page, CI, release | Interviewer in sessions 01 and 03, browser test, reviews | [1](https://github.com/berzang/team13-helpdesk/pull/1), [2](https://github.com/berzang/team13-helpdesk/pull/2), [17](https://github.com/berzang/team13-helpdesk/pull/17), [26](https://github.com/berzang/team13-helpdesk/pull/26), [30](https://github.com/berzang/team13-helpdesk/pull/30) and others |
+| Berzan Geçit | Ticket workflow, API, web page, CI, release | Interviewer in sessions 01 and 03, browser test, usability test, reviews | [1](https://github.com/berzang/team13-helpdesk/pull/1), [2](https://github.com/berzang/team13-helpdesk/pull/2), [17](https://github.com/berzang/team13-helpdesk/pull/17), [26](https://github.com/berzang/team13-helpdesk/pull/26), [30](https://github.com/berzang/team13-helpdesk/pull/30) and others |
 | Moaaz Alhamoud | Status history (SR-13) | Client role, risk register, demo plan, reviews | [3](https://github.com/berzang/team13-helpdesk/pull/3), [20](https://github.com/berzang/team13-helpdesk/pull/20), [28](https://github.com/berzang/team13-helpdesk/pull/28) |
 | Abdulatif Favaz | Response deadline (SR-14, SR-15) | Coverage in CI, missing tests, independent setup, reviews | [5](https://github.com/berzang/team13-helpdesk/pull/5), [8](https://github.com/berzang/team13-helpdesk/pull/8), [12](https://github.com/berzang/team13-helpdesk/pull/12), [27](https://github.com/berzang/team13-helpdesk/pull/27) |
 | Ali Berkay Eren | Visibility of tickets (SR-18) | Interviewer in session 02, acceptance tests, reviews | [4](https://github.com/berzang/team13-helpdesk/pull/4), [19](https://github.com/berzang/team13-helpdesk/pull/19) |

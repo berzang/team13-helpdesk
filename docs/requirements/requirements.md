@@ -92,7 +92,7 @@
 | ID | Statement | Level | Measure and threshold | Conditions | Source | Priority | Status | Ver. | Verification |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | NFR-01 | The ticket list shall respond quickly under peak load. | System | 95th percentile response time of `GET /api/tickets` (first page, 20 items) **< 500 ms** | 1,000 tickets in the database; 50 concurrent virtual users for 60 s; Docker Compose test environment on a team laptop (spec recorded with the result) | INT-01 I1 | S | Approved | 1.0 | LT |
-| NFR-02 | A new requester shall be able to report a problem without help. | User | At least **4 of 5** participants submit a valid ticket within **2 minutes**, first attempt, no help | Participants: students outside the team who have not seen the system; task: "report that the projector in room B204 does not turn on" | RC (simple tool) | S | Proposed | 1.0 | UST |
+| NFR-02 | A new requester shall be able to report a problem without help. | User | At least **4 of 5** participants submit a valid ticket within **2 minutes**, first attempt, no help | Participants: students outside the team who have not seen the system; task: "report that the projector in room B204 does not turn on" | RC (simple tool), INT-03 Q6 | S | Approved | 1.0 | UST |
 | NFR-03 | The deployed system shall report its health. | System | `GET /actuator/health` returns `UP` within **60 s** of `docker compose up` | Docker Compose test environment; checked by the smoke test in every CI run on main | PROP | M | Proposed | 1.0 | IT (CI smoke test) |
 | NFR-04 | The system shall store no passwords in readable form and only necessary personal data. | System | **0** plaintext passwords in the database (hashed with BCrypt); user records hold only name, email and role | Inspection of the schema and a test reading stored users | RC (privacy) | M | Proposed | 1.0 | INS, IT |
 
@@ -203,5 +203,5 @@ State on 2026-12-31. API = `TicketApiIntegrationTest`.
 | SR-21 | `WebInterfaceTest` (incl. `pageGetsTheLimitsOfTheRulesFromTheServer`); `BrowserTest` in Chrome ([browser test](../testing/browser-test.md)); page also checked by hand with all three roles |
 | SR-22 | `WebInterfaceTest.ticketAndHistoryShowNamesOfPeople`, `BrowserTest.ticketIsReportedAssignedReopenedAndClosed` |
 | SR-23 | `TicketReassignTest`, API `supervisorReassignsTicketInProgressAndHistoryNamesBothTechnicians`, `reassignmentChecksRoleAndTechnicianLikeAssignment`, `requesterSeesHandoverAndSolutionButNotTheReason`; `BrowserTest.reasonOfHandoverIsHiddenFromTheRequester`; at the same time: `ParallelAssignmentTest.reassignmentIsRejectedWhileLastFreePlaceIsTaken`, `previousTechnicianCannotStartWorkWhileTicketIsReassigned` |
-| NFR-02 | [Usability test](../testing/usability-test.md), not carried out yet |
+| NFR-02 | [Usability test](../testing/usability-test.md) passed: 4 of 5 participants |
 | NFR-04 | `StoredUserDataTest` |

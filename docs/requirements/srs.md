@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Version | 0.12 |
+| Version | 0.13 |
 | Date | 2026-12-31 |
 | Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
 | Status | Accepted by the client with conditions ([session 03](elicitation/interview-03.md)); requirements marked *Proposed* were not discussed with the client |
@@ -56,7 +56,7 @@ The client is **simulated** ([role card](elicitation/simulated-client-profile.md
 | Head of IT Support Unit (client) | Overview, fair workload, measurable response times | Approves scope, priorities and changes of requirements | Moaaz Alhamoud (role-player): [session 01](elicitation/interview-01.md), [session 02](elicitation/interview-02.md) and the review of PR #18 |
 | Supervisor (operates the system) | Dispatch work quickly, see overdue and escalated tickets | Sets the priority, assigns tickets, may close a resolved ticket | User role SUPERVISOR; needs only known through the client |
 | Technician (operates the system) | Clear list of own work, document fixes | Starts and resolves the own tickets | User role TECHNICIAN; needs only known through the client |
-| Requester (student, staff) | Report quickly, see progress, reopen if not fixed | Confirms the solution or reopens the ticket | User role REQUESTER; students take part in the [usability test](../testing/usability-test.md) |
+| Requester (student, staff) | Report quickly, see progress, reopen if not fixed | Confirms the solution or reopens the ticket | User role REQUESTER; five students took part in the [usability test](../testing/usability-test.md) |
 | Faculty management (affected, does not use the system) | Simple workload numbers | None in the system | Not contacted; the goal comes from the role card |
 | Instructor | Independent review, assessment | Assesses the project | Course instructor |
 
@@ -263,12 +263,12 @@ Every ticket page shows the details and the history with names. An action that i
 
 ## 8. Non-functional requirements
 
-NFR-01 … NFR-04 with measure, threshold and conditions: [requirements.md – Non-functional requirements](requirements.md#non-functional-requirements). Measurement results will be added here when available.
+NFR-01 … NFR-04 with measure, threshold and conditions: [requirements.md – Non-functional requirements](requirements.md#non-functional-requirements). The table shows the results.
 
 | NFR | Measure | Status |
 | --- | --- | --- |
 | NFR-01 performance | p95 < 500 ms, 50 users, 1,000 tickets | **Passed** on 2026-12-29 and 2026-12-30: p95 between 49 and 92 ms in four runs with containers, see [performance test](../testing/performance-test.md) |
-| NFR-02 usability | 4 of 5 participants within 2 min | Interface ready; [test](../testing/usability-test.md) not carried out yet |
+| NFR-02 usability | 4 of 5 participants within 2 min | **Passed** on 2026-12-31: 4 of 5 participants, see [usability test](../testing/usability-test.md) |
 | NFR-03 health | `UP` within 60 s of `docker compose up` | Checked by `scripts/smoke-test.sh` in every CI run, limit 60 s; first local trial: 10 s after the start of the application container |
 | NFR-04 privacy | 0 plaintext passwords | Checked by `StoredUserDataTest`: only BCrypt hashes, only name, email and role |
 
@@ -295,5 +295,6 @@ Given–When–Then criteria for the functional Must requirements and the change
 | 0.10 | 2026-12-30 | Acceptance tests linked to the scenarios, result of the performance test (NFR-01), three details of AS-07 confirmed by the client. No requirement changed |
 | 0.11 | 2026-12-31 | Decision authority, contact and conflicts of the stakeholders and the feasibility added. No requirement changed |
 | 0.12 | 2026-12-31 | Client session 03: the reason of a handover is hidden from the requester (CR-08, SR-23); AS-07, SR-18 and SR-20 to SR-22 confirmed |
+| 0.13 | 2026-12-31 | Result of the usability test (NFR-02). No requirement changed |
 
 Requirement-level changes: [change-log.md](change-log.md).

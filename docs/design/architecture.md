@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Version | 0.5 |
+| Version | 0.6 |
 | Date | 2026-12-30 |
 | Models | [uml.md](uml.md) |
 
@@ -42,7 +42,7 @@ Error mapping: invalid input 400 · not logged in 401 · not allowed 403 · not 
 | AD-06 | **One deployable application** (modular monolith with feature packages) | Separate services | Small team, one database, simple CI and deployment | Packages must be kept apart by discipline, not by the build |
 | AD-07 | **A hidden ticket gives 404, not 403** | 403 Forbidden | 403 would tell a requester that the ticket exists (SR-18, review of PR #7) | A user cannot see whether the id is wrong or the ticket belongs to someone else |
 | AD-08 | **Paging in the database**, total in the `X-Total-Count` header | Return all tickets; a page object with metadata in the body | The response stays small with 1,000 tickets (NFR-01) and the body stays a simple list | The visibility rule for lists is also in the query (the filter `requesterId`), so a change of SR-18 has to be made in two places |
-| AD-09 | **Web page with plain HTML, CSS and JavaScript**, served by the same application | React or Angular; pages created on the server | No second build and no additional libraries; page and API have the same address, so the session cookie with `SameSite=Strict` works | More own code for drawing the page. No automated browser test: the API is tested, the page was checked by hand |
+| AD-09 | **Web page with plain HTML, CSS and JavaScript**, served by the same application | React or Angular; pages created on the server | No second build and no additional libraries; page and API have the same address, so the session cookie with `SameSite=Strict` works | More own code for drawing the page. The main workflow is tested in Chrome ([browser test](../testing/browser-test.md)), other browsers only by hand |
 
 ## 4. Constraints
 
@@ -65,3 +65,4 @@ A tag on `main` creates a release with the image and the JAR file. `scripts/chan
 | 0.3 | 2026-12-28 | PostgreSQL and the test deployment with Docker Compose added (AD-05, section 5); escalation added to the domain rules (CR-02) |
 | 0.4 | 2026-12-28 | Web page added (AD-09, CR-06) |
 | 0.5 | 2026-12-30 | Release, update and rollback described in [release and rollback](../process/release.md) |
+| 0.6 | 2026-12-30 | AD-09: automated browser test added |

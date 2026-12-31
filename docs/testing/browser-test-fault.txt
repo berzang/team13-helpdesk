@@ -1,0 +1,11 @@
+Command: ./mvnw -B test -Dtest=BrowserTest
+Copy of the project with five faults in app.js, never committed. Long lines are cut after 230 characters.
+
+[ERROR] Tests run: 5, Failures: 2, Errors: 3, Skipped: 0, Time elapsed: 70.63 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.BrowserTest
+[ERROR]   BrowserTest.technicianWithFiveOpenTicketsCannotBeChosen:148 
+[ERROR]   BrowserTest.typedTextStaysWhenTheListChanges:162 
+[ERROR]   BrowserTest.htmlInATitleIsShownAsText:182->visible:262 » Timeout Expected condition failed: waiting for visibility of element found by By.linkText: <b id="injected">Printer</b>, but... org.openqa.selenium.NoSuchElementEx
+[ERROR]   BrowserTest.ticketIsReportedAssignedReopenedAndClosed:117->resolveAsTarik:189->press:249 » Timeout Expected condition failed: waiting for element found by By.xpath: //button[normalize-space()='Start work'] to be clickabl
+[ERROR]   BrowserTest.wrongPasswordShowsMessageAndKeepsLoginForm:170->waitForMessage:254 » Timeout Expected condition failed: waiting for element found by By.id: message to contain text "The email or password is wrong.". Current t
+[ERROR] Tests run: 5, Failures: 2, Errors: 3, Skipped: 0
+[INFO] Finished at: 2026-12-30T03:13:31+03:00

@@ -25,7 +25,12 @@ Docker is needed, but no build. Download `helpdesk-VERSION-image.tar.gz` from th
 ```bash
 docker load --input helpdesk-v1.0.0-image.tar.gz
 cp .env.example .env
-APP_VERSION=v1.0.0 docker compose up --detach --no-build
+```
+
+Open `.env` and set `APP_VERSION=v1.0.0`, so that the same version also starts the next time. Then start it:
+
+```bash
+docker compose up --detach --no-build
 ```
 
 ## Update and rollback

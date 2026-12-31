@@ -164,7 +164,7 @@ The client confirmed the names, the visibility and the rule that the first assig
 
 | Member | Own rule or main part | Also |
 | --- | --- | --- |
-| Berzan Geçit | Ticket workflow, API, web page, CI, release | Interviewer in session 01, reviews |
+| Berzan Geçit | Ticket workflow, API, web page, CI, release | Interviewer in sessions 01 and 03, browser test, reviews |
 | Moaaz Alhamoud | Status history (SR-13) | Client role, risk register, demo plan, reviews |
 | Abdulatif Favaz | Response deadline (SR-14, SR-15) | Coverage in CI, missing tests, independent setup, reviews |
 | Ali Berkay Eren | Visibility of tickets (SR-18) | Interviewer in session 02, acceptance tests, reviews |

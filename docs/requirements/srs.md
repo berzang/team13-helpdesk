@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Version | 0.10 |
-| Date | 2026-12-30 |
+| Version | 0.11 |
+| Date | 2026-12-31 |
 | Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
 | Status | Draft; requirements marked *Proposed* await client validation |
 | Requirement source of truth | [requirements.md](requirements.md) v1.6 – this SRS refers to requirement IDs instead of copying them |
@@ -49,14 +49,16 @@ Course guide (Software Engineering Semester Project 2026 Fall); Sommerville, *So
 
 The client is **simulated** ([role card](elicitation/simulated-client-profile.md)): the IT Support Unit of a fictional faculty with about 2,000 students, 200 staff, one supervisor and three to five technicians. Requests arrive today by email, phone and walk-in and get lost.
 
-| Stakeholder | Interest | Represented by |
-| --- | --- | --- |
-| Head of IT Support Unit (client) | Overview, fair workload, measurable response times | Moaaz Alhamoud (role-player) |
-| Supervisor | Dispatch work quickly, see overdue and escalated tickets | User role SUPERVISOR |
-| Technician | Clear list of own work, document fixes | User role TECHNICIAN |
-| Requester (student, staff) | Report quickly, see progress, reopen if not fixed | User role REQUESTER |
-| Faculty management | Simple workload numbers | Indirect, via the client |
-| Instructor | Independent review, assessment | Course instructor |
+| Stakeholder | Interest | Decision authority | Represented by and contact |
+| --- | --- | --- | --- |
+| Head of IT Support Unit (client) | Overview, fair workload, measurable response times | Approves scope, priorities and changes of requirements | Moaaz Alhamoud (role-player): [session 01](elicitation/interview-01.md), [session 02](elicitation/interview-02.md) and the review of PR #18 |
+| Supervisor (operates the system) | Dispatch work quickly, see overdue and escalated tickets | Sets the priority, assigns tickets, may close a resolved ticket | User role SUPERVISOR; needs only known through the client |
+| Technician (operates the system) | Clear list of own work, document fixes | Starts and resolves the own tickets | User role TECHNICIAN; needs only known through the client |
+| Requester (student, staff) | Report quickly, see progress, reopen if not fixed | Confirms the solution or reopens the ticket | User role REQUESTER; students take part in the [usability test](../testing/usability-test.md) |
+| Faculty management (affected, does not use the system) | Simple workload numbers | None in the system | Not contacted; the goal comes from the role card |
+| Instructor | Independent review, assessment | Assesses the project | Course instructor |
+
+**Conflicts.** Requesters want every ticket to be urgent, technicians need a realistic workload: only the supervisor sets the priority, and a technician has at most 5 open tickets. The supervisor wants to move work freely, a technician wants to keep a started ticket: the supervisor may move it, but must write a reason (CR-07).
 
 ### 2.2 Product perspective
 A new stand-alone web application with a REST API; no existing system is replaced except email and phone handling. Architecture: [architecture.md](../design/architecture.md).
@@ -75,6 +77,19 @@ See the [use case diagram](../design/uml.md#1-use-case-diagram). Each user has e
 | AS-05 | The system runs on one server with one database; at most 50 concurrent users | Interview 01, I1 | NFR-01 conditions change |
 | AS-06 | A ticket without a priority is escalated like a MEDIUM ticket | Team, **confirmed** in session 02 (Q11) | – |
 | AS-07 | A ticket that is given to another technician returns to ASSIGNED, the limit of 5 applies to the new technician, and the first assignment time stays | Team; **confirmed** by the client in the review of PR #18, except the assignment time | SR-23 changes |
+
+### 2.5 Feasibility
+
+The first assessment was part of the internal project proposal of 2026-12-15. The last column was added on 2026-12-31.
+
+| Topic | Assessment | What happened |
+| --- | --- | --- |
+| Technology | Java, Spring Boot and a relational database are free and well documented | Confirmed. No paid service was needed |
+| Team | Different experience with Java, Spring Boot and Git was seen as a high risk | It happened: most code comes from one member. Each member developed at least one rule test-first ([contributions](../process/contributions.md)) |
+| Data | Only synthetic users and tickets | Confirmed (ORG-03) |
+| Infrastructure | One laptop with containers is enough, no cloud | Confirmed by the [performance test](../testing/performance-test.md) and the [independent setup](../testing/setup-attempt.md) |
+| Time | The main constraint, so only the core workflow and three deferred features | About two weeks instead of six; the features stayed deferred |
+| External systems | Email server and university login are outside the boundary | Not needed for the core workflow |
 
 ---
 
@@ -276,5 +291,6 @@ Given–When–Then criteria for the functional Must requirements and the change
 | 0.8 | 2026-12-28 | Reason for giving a ticket to another technician, filter by technician (CR-07) |
 | 0.9 | 2026-12-29 | `GET /api/rules`: the page gets the limits from the server (defect D-07). No requirement changed |
 | 0.10 | 2026-12-30 | Acceptance tests linked to the scenarios, result of the performance test (NFR-01), three details of AS-07 confirmed by the client. No requirement changed |
+| 0.11 | 2026-12-31 | Decision authority, contact and conflicts of the stakeholders and the feasibility added. No requirement changed |
 
 Requirement-level changes: [change-log.md](change-log.md).

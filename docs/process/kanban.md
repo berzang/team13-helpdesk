@@ -24,7 +24,7 @@ One card is one result that can be reviewed and merged alone, for example one re
 
 **Rules**
 
-- The member who does the work moves the card at the moment when the work changes.
+- The member who does the work moves the card at the moment when the work changes (changed on 30 December, see [smaller change](#smaller-change)).
 - A blocked card stays in its column, and a comment on the card says what it waits for.
 - The history of a card is not corrected afterwards. A skipped step stays visible.
 
@@ -83,12 +83,13 @@ The bottleneck was the review, not the development. For pull requests 1 and 7 th
 
 ### Smaller change
 
-- Since 25 December the rule is that the member who does the work moves the card. Before, one member moved several cards afterwards. The rule was not always followed (see below).
+- Since 25 December the rule is that the member who does the work moves the card. Before, one member moved several cards afterwards. The rule was not always followed (see below). On 30 December Berzan Geçit took over the moves of all cards for the last days, so that the board is correct at the delivery.
 
 ## What did not work well
 
 - The board was opened on 24 December, eight days after the start. Earlier work was added with its real dates and is marked on the cards.
 - At least ten cards skipped In Progress, In Review or both: KAN-10, KAN-11, KAN-13, KAN-14, KAN-21, KAN-22, KAN-23, KAN-24, KAN-29 and KAN-35. The rule was known, but it was forgotten when several cards moved on the same evening.
+- On 30 December three cards were in In Review for a short time, one more than the limit. KAN-27 had stayed there after its merge.
 - Pull request 6 was merged after three minutes without a review. This broke our own rule ORG-01.
 - Most commits come from one member. The other members took one development card each and one or more cards for tests, reviews or documents.
 - The team had no fixed meeting for improvements. The changes above came from concrete problems.

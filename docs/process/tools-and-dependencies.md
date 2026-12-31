@@ -7,7 +7,7 @@
 | Plan | Jira | Requirement or defect | Card with acceptance criteria, for example `KAN-25` | The card ID is in the branch name and in the commit messages |
 | Change | Git and GitHub | Branch with small commits | Pull request | Starts GitHub Actions |
 | Build | Maven wrapper, Java 21 | Source code of the pull request | JAR file | Tests |
-| Test | JUnit, AssertJ, MockMvc; H2 and PostgreSQL | JAR and test code | Test report on the pull request | A failed test stops the image job |
+| Test | JUnit, AssertJ, MockMvc; Selenium with Chrome; H2 and PostgreSQL | JAR and test code | Test report on the pull request | A failed test stops the image job |
 | Coverage | JaCoCo | Test run | Lines covered, shown in the CI summary | Review |
 | Package | Docker and Docker Compose | Tested source revision | Image with the revision in `APP_VERSION` | Smoke test |
 | Check | `scripts/smoke-test.sh`, `scripts/change-version.sh` | Running containers | Health, version, login, ticket, rollback | Review and merge |
@@ -38,6 +38,8 @@ The other libraries use Apache 2.0, MIT, BSD or CC0. All of them are open source
 | --- | --- | --- |
 | JUnit 6.1 | Tests | EPL 2.0 |
 | AssertJ 3.27, Mockito 5.24 | Tests | Apache 2.0, MIT |
+| Selenium 4.51 | Browser test | Apache 2.0 |
+| Google Chrome with ChromeDriver | Browser for the test, not delivered with the product | Google Chrome Terms of Service; BSD 3-Clause |
 | JaCoCo | Coverage | EPL 2.0 |
 | Image `eclipse-temurin:21` | Java in the container | GPL 2.0 with Classpath Exception |
 | Image `postgres:17-alpine` | Database in the container | PostgreSQL License |

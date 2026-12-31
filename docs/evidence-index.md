@@ -21,12 +21,13 @@
 | Diagrams | [UML models](design/uml.md): use case, class, state and two sequence diagrams |
 | Decision records | [Architecture decisions AD-01 to AD-09](design/architecture.md#3-decisions-and-trade-offs) |
 | TDD | [25 cycles with failing and passing output](tdd/README.md) |
-| Tests | [Requirement to test](requirements/requirements.md#traceability-system-requirements-to-tests), [fault injection](testing/fault-injection.md), [performance test](testing/performance-test.md), [usability test](testing/usability-test.md) |
+| Tests | [Requirement to test](requirements/requirements.md#traceability-system-requirements-to-tests), [fault injection](testing/fault-injection.md), [browser test](testing/browser-test.md), [performance test](testing/performance-test.md), [usability test](testing/usability-test.md) |
 | CI | [Pipeline](../.github/workflows/ci.yml), [run history](https://github.com/berzang/team13-helpdesk/actions), [failed run and correction](process/ci-failure-analysis.md) |
 | Reviews and contributions | [Contributions](process/contributions.md) |
-| Installation | [Quick start](../README.md#quick-start-with-docker), [first steps for users](../README.md#first-steps) |
+| Installation | [Quick start](../README.md#quick-start-with-docker), [first steps for users](../README.md#first-steps), [independent setup attempt](testing/setup-attempt.md) |
 | Release and rollback | [Release and rollback](process/release.md), [releases](https://github.com/berzang/team13-helpdesk/releases) |
 | Defects | [Defect log D-01 to D-07](defects/defect-log.md) |
+| Demo and defense | [Demo plan and defense preparation](process/demo-and-defense.md) |
 | Tools and licenses | [Tools and dependencies](process/tools-and-dependencies.md) |
 | Use of AI | [AI usage log](process/ai-usage-log.md) |
 
@@ -51,6 +52,6 @@ Example: SR-23, give a ticket to another technician.
 | Item | Card | Where the result will be |
 | --- | --- | --- |
 | Usability test with 5 students | KAN-28 | [Usability test](testing/usability-test.md) |
-| Setup by a member who did not write the setup | KAN-27 | [Release and rollback](process/release.md) |
 | Rollback rehearsal with two published releases | KAN-25 | [Release and rollback](process/release.md#rehearsal-with-the-published-releases) |
+| Rehearsal of the demo with all members | KAN-32 | [Demo and defense](process/demo-and-defense.md) |
 | Acceptance by the client | KAN-31 | [Final report](final-report.md#7-client-acceptance) |

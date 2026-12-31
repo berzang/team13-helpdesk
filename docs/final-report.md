@@ -5,7 +5,7 @@
 | Team | 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Ali Berkay Eren, Mert Erten |
 | Topic | 4, IT Help Desk and Service Request Workflow |
 | Method | Kanban |
-| Status | **Draft of 2026-12-30.** Parts marked **Open** are filled in when the result exists |
+| Status | **Draft of 2026-12-31.** Parts marked **Open** are filled in when the result exists |
 | Evidence | [Evidence index](evidence-index.md) |
 
 ## 1. Product and scope
@@ -31,7 +31,7 @@ The product is a web application with a REST API and a database. It has six core
 | The technician is locked while an assignment is checked | 20 parallel requests accepted 6 tickets instead of 5 (defect D-02) | Assignments to the same technician wait for each other |
 | The login starts a session | Checking the password in every request was too slow: 2,286 ms instead of the allowed 500 ms | Sessions are lost after a restart |
 | All tests run on H2 and on PostgreSQL | Differences between the databases are found early | The pipeline takes longer |
-| Web page without a framework | No second build, no additional libraries | More own code, no automated browser test |
+| Web page without a framework | No second build, no additional libraries | More own code. The browser test covers the main workflow in Chrome only |
 
 All nine decisions with their alternatives are in the [architecture](design/architecture.md#3-decisions-and-trade-offs).
 
@@ -73,10 +73,11 @@ For each change, the failing test, the passing test and the regression result ar
 
 | Check | Result |
 | --- | --- |
-| Automated tests | 188 of 188 pass on H2 and on PostgreSQL |
+| Automated tests | 193 of 193 pass on H2 and on PostgreSQL |
 | Line coverage | 99.4 % of the domain layer (goal 80 %), 98.7 % of all Java code. The JavaScript of the page is not measured |
 | TDD | [25 cycles](tdd/README.md) with failing and passing output |
 | Acceptance tests | The three scenarios SC-01 to SC-03 pass |
+| Browser test | Five tests use the page in Chrome like a user, in every CI run. Five faults in a copy of the page were all found ([browser test](testing/browser-test.md)) |
 | Fault injection | The limit was changed from 5 to 6 on purpose. The tests found it, and the exercise showed a second copy of the limit in the page (D-07) |
 | NFR-01, speed | Passed: 95th percentile between 49 and 92 ms in four runs, limit 500 ms |
 | NFR-02, usability | **Open** |
@@ -92,7 +93,7 @@ A tag on `main` runs all checks again and then publishes the image, the JAR file
 - Release `v0.9.0`: [published](https://github.com/berzang/team13-helpdesk/releases/tag/v0.9.0) on 2026-12-30 after all checks passed ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52635394927))
 - Release `v1.0.0`: **Open**
 - Rollback between the two releases: **Open**
-- Independent setup by Abdulatif Favaz: **Open**
+- Independent setup: passed on 2026-12-30 on a Windows computer that never had Docker. Abdulatif Favaz, who did not write the setup, was responsible; an AI assistant ran the commands. The system was healthy 166 seconds after the start. Four gaps in the guides were found and corrected ([setup attempt](testing/setup-attempt.md))
 
 ## 7. Client acceptance
 
@@ -103,7 +104,7 @@ A tag on `main` runs all checks again and then publishes the image, the JAR file
 | Limitation | Effect |
 | --- | --- |
 | No email notifications | Users have to open the page to see a change |
-| No automated browser test | An error in the page can stay unnoticed. The page is checked by hand with all three roles |
+| The browser test covers the main workflow in Chrome only | An error in another browser, on a phone or in the layout can stay unnoticed |
 | Sessions are kept in memory | Users have to log in again after a restart |
 | No HTTPS in the test environment | The system may only be used on the same computer. A real installation needs HTTPS |
 | The dashboard loads all tickets | It is fast with 1,000 tickets and was not tested with more |

@@ -177,4 +177,4 @@ A second rehearsal is only needed if the first one is longer than 16 minutes or 
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-31 | All five members, video call | not noted | 10 | Nothing | Nothing |
 
-**Conclusion:** The rehearsal was 5 minutes shorter than the plan. By the rule above no second rehearsal is needed.
+**Conclusion:** All eight parts were presented. The rehearsal was 5 minutes shorter than the plan. By the rule above no second rehearsal is needed.

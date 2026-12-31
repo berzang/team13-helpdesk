@@ -15,18 +15,18 @@
 | Repository | [berzang/team13-helpdesk](https://github.com/berzang/team13-helpdesk), [pull requests](https://github.com/berzang/team13-helpdesk/pulls?q=is%3Apr) |
 | Board | [Jira, project KAN](https://berzan669.atlassian.net/jira/software/projects/KAN/boards/1) (login needed), [flow data from GitHub](process/flow-metrics.csv) |
 | Process and improvements | [Kanban process, metrics, two improvements](process/kanban.md), [risk register](process/risk-register.md) |
-| Client and elicitation | [Role card](requirements/elicitation/simulated-client-profile.md), [document analysis](requirements/elicitation/document-analysis-01.md), [session 01](requirements/elicitation/interview-01.md), [session 02](requirements/elicitation/interview-02.md) |
+| Client and elicitation | [Role card](requirements/elicitation/simulated-client-profile.md), [document analysis](requirements/elicitation/document-analysis-01.md), [session 01](requirements/elicitation/interview-01.md), [session 02](requirements/elicitation/interview-02.md), [session 03 with the acceptance](requirements/elicitation/interview-03.md) |
 | Requirements | [SRS](requirements/srs.md), [requirements register with traceability](requirements/requirements.md) |
-| Changes | [Change log CR-00 to CR-07](requirements/change-log.md) |
+| Changes | [Change log CR-00 to CR-08](requirements/change-log.md) |
 | Diagrams | [UML models](design/uml.md): use case, class, state and two sequence diagrams |
 | Decision records | [Architecture decisions AD-01 to AD-09](design/architecture.md#3-decisions-and-trade-offs) |
-| TDD | [25 cycles with failing and passing output](tdd/README.md) |
+| TDD | [26 cycles with failing and passing output](tdd/README.md) |
 | Tests | [Requirement to test](requirements/requirements.md#traceability-system-requirements-to-tests), [fault injection](testing/fault-injection.md), [browser test](testing/browser-test.md), [performance test](testing/performance-test.md), [usability test](testing/usability-test.md) |
 | CI | [Pipeline](../.github/workflows/ci.yml), [run history](https://github.com/berzang/team13-helpdesk/actions), [failed run and correction](process/ci-failure-analysis.md) |
 | Reviews and contributions | [Contributions](process/contributions.md) |
 | Installation | [Quick start](../README.md#quick-start-with-docker), [first steps for users](../README.md#first-steps), [independent setup attempt](testing/setup-attempt.md) |
 | Release and rollback | [Release and rollback](process/release.md), [releases](https://github.com/berzang/team13-helpdesk/releases) |
-| Defects | [Defect log D-01 to D-07](defects/defect-log.md) |
+| Defects | [Defect log D-01 to D-08](defects/defect-log.md) |
 | Demo and defense | [Demo plan and defense preparation](process/demo-and-defense.md) |
 | Tools and licenses | [Tools and dependencies](process/tools-and-dependencies.md) |
 | Use of AI | [AI usage log](process/ai-usage-log.md) |
@@ -44,6 +44,7 @@ Example: SR-23, give a ticket to another technician.
 | Passing test | [SR-23-green.txt](tdd/SR-23-green.txt) |
 | Client review | [PR 18](https://github.com/berzang/team13-helpdesk/pull/18): the client asked for a reason and a filter |
 | Second cycle | [SR-23-reason-red.txt](tdd/SR-23-reason-red.txt), [SR-23-reason-green.txt](tdd/SR-23-reason-green.txt) |
+| Later change | CR-08 after [session 03](requirements/elicitation/interview-03.md): the requester does not see the reason, [CR-08-red.txt](tdd/CR-08-red.txt), [CR-08-green.txt](tdd/CR-08-green.txt) |
 | Code | `Ticket.reassign` in `src/main/java`, tests in `TicketReassignTest` |
 | Release | `v0.9.0` and `v1.0.0` |
 
@@ -53,4 +54,3 @@ Example: SR-23, give a ticket to another technician.
 | --- | --- | --- |
 | Usability test with 5 students | KAN-28 | [Usability test](testing/usability-test.md) |
 | Rehearsal of the demo with all members | KAN-32 | [Demo and defense](process/demo-and-defense.md) |
-| Acceptance by the client | KAN-31 | [Final report](final-report.md#9-client-acceptance) |

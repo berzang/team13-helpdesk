@@ -33,6 +33,7 @@ classDiagram
         +isEscalated(Instant now) boolean
         +isVisibleTo(Actor) boolean
         +getHistory() List~StatusChange~
+        +getHistoryFor(Actor viewer) List~StatusChange~
     }
 
     class StatusChange {

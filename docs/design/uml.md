@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Version | 0.5 |
-| Date | 2026-12-28 |
-| Based on | [Requirements register v1.6](../requirements/requirements.md), code after TDD cycle 25 (branch `KAN-36-reassign-ticket`) |
+| Version | 0.6 |
+| Date | 2026-12-31 |
+| Based on | [Requirements register v1.7](../requirements/requirements.md), code after TDD cycle 26 (branch `KAN-39-client-conditions`) |
 
-The diagrams are stored with the code in [diagrams](diagrams). The use case diagram is an SVG file; the others are written in Mermaid (`.mmd`) and exported as images, so every change is visible in the Git history. Everything shown in version 0.5 is implemented. How the models changed is listed in the [Model history](#model-history).
+The diagrams are stored with the code in [diagrams](diagrams). The use case diagram is an SVG file; the others are written in Mermaid (`.mmd`) and exported as images, so every change is visible in the Git history. Everything shown in version 0.6 is implemented. How the models changed is listed in the [Model history](#model-history).
 
 ---
 
@@ -49,7 +49,7 @@ Source: [class.mmd](diagrams/class.mmd)
 - **Time is passed in.** Every status method takes `Instant now`; tests use fixed times and check the SR-14/SR-15 deadline boundaries exactly.
 - **The deadline is calculated, not stored.** `getResponseDeadline` adds the response time of the priority (4, 24 or 72 hours) to the creation time. A new priority therefore changes the deadline at once and no second value can become wrong.
 - **Escalation is calculated too.** `isEscalated` compares the age of a NEW ticket with the escalation time of its priority (HIGH 4 hours, MEDIUM 48 hours, LOW none). It does not change the priority, because only the supervisor sets it (SR-04, SR-19).
-- **The history belongs to the ticket.** `StatusChange` has no identity of its own (composition). One private method changes the status and adds the entry, so no status change can miss the history (SR-13).
+- **The history belongs to the ticket.** `StatusChange` has no identity of its own (composition). One private method changes the status and adds the entry, so no status change can miss the history (SR-13). `getHistoryFor` leaves out the reason of a handover when the viewer is a requester (SR-23, CR-08).
 - **Visibility is a rule of the ticket.** `isVisibleTo` decides who may see it (SR-18); the service turns "not visible" into 404.
 - **`version`** is the optimistic-locking field. It protects one ticket against two changes at the same time; the limit of a technician needs the lock shown in [§4](#4-sequence-diagram-assign-a-ticket-normal-and-limit-reached-paths) (SR-07).
 
@@ -135,5 +135,6 @@ G-1 to G-4 were found while checking the models against the running application 
 | 0.3 | 2026-12-28 | Class: `isEscalated`, `escalated` and `escalationTime` added. State: escalation at NEW and the locked priority at CLOSED added. Gaps G-2, G-4 and G-5 closed, G-3 deferred, G-6 accepted | Client session 02 (CR-02, CR-03, CR-05) |
 | 0.4 | 2026-12-28 | Sequence "assign": the role is checked before the technician is loaded. Sequence "report": a user who is not a requester gets 403. Class: `escalatedTicketIds` added. Gap G-3 closed | Defects D-04 and D-05, CR-04, CR-02 |
 | 0.5 | 2026-12-28 | Class: `reassign` added. State: reassign from ASSIGNED and IN_PROGRESS to ASSIGNED added | CR-07 |
+| 0.6 | 2026-12-31 | Class: `getHistoryFor` added | CR-08 |
 
 Later changes to the models are added here together with the pull request that caused them.

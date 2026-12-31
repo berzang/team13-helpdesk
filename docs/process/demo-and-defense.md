@@ -91,7 +91,7 @@ Requirement **SR-06**: at most 5 open tickets for a technician.
 **Change [CR-07](../requirements/change-log.md):** An assigned ticket was stuck when a technician was ill. The client decided that a supervisor may give it to someone else, and asked for a filter by technician and a reason ([PR #18](https://github.com/berzang/team13-helpdesk/pull/18)).
 
 1. **Selin** opens ticket 5, chooses Deniz, enters "not available" and presses **Give to this technician**.
-2. The history shows both names and the reason.
+2. The history shows both names and the reason. **Sara** sees the names, but not the reason ([CR-08](../requirements/change-log.md), condition of the client).
 
 **Improvement:** Pull requests waited for a fixed reviewer. Now the author asks a member who has time. The median wait fell from 8.2 to 1.1 hours. The numbers are small, and the team also sat together on one of these days ([Kanban](kanban.md#improvements)).
 

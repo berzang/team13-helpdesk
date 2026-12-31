@@ -10,7 +10,7 @@
 
 ## 1. Product and scope
 
-At a university, problems with computers, networks and projectors are reported by email, by phone or in person. Nobody sees which problems are still open. Our client is the head of the IT support unit. The client is simulated: Moaaz Alhamoud played the role in two sessions and in the review of pull request 18.
+At a university, problems with computers, networks and projectors are reported by email, by phone or in person. Nobody sees which problems are still open. Our client is the head of the IT support unit. The client is simulated: Moaaz Alhamoud played the role in three sessions and in the review of pull request 18.
 
 The product is a web application with a REST API and a database. It has six core capabilities:
 
@@ -25,7 +25,7 @@ The product is a web application with a REST API and a database. It has six core
 
 ## 2. Requirements and models
 
-We used two elicitation techniques: a [document analysis](requirements/elicitation/document-analysis-01.md) of how other universities run their help desks and two sessions with the client ([session 01](requirements/elicitation/interview-01.md), [session 02](requirements/elicitation/interview-02.md)).
+We used two elicitation techniques: a [document analysis](requirements/elicitation/document-analysis-01.md) of how other universities run their help desks and three sessions with the client ([session 01](requirements/elicitation/interview-01.md), [session 02](requirements/elicitation/interview-02.md), [session 03](requirements/elicitation/interview-03.md)). Session 03 was held after the client had used the product.
 
 | Result | Where |
 | --- | --- |
@@ -74,7 +74,7 @@ The median cycle time fell from 12.6 to 1.4 hours. The numbers are small, and on
 
 ## 5. Changes of the requirements
 
-The first baseline was made on 17 December. Seven change requests followed. Four of them changed a rule that already worked:
+The first baseline was made on 17 December. Eight change requests followed. Five of them changed a rule that already worked:
 
 | Change | Before | After |
 | --- | --- | --- |
@@ -82,6 +82,7 @@ The first baseline was made on 17 December. Seven change requests followed. Four
 | CR-03 | The priority of a closed ticket could be changed | It is locked |
 | CR-04 | Every user could create tickets | Only requesters can |
 | CR-07 | The technician of a ticket never changed | A supervisor can give the ticket to another technician and must write a reason |
+| CR-08 | The requester could read this reason, for example "Tarik is ill" | Only technicians and supervisors see it |
 
 For each change, the failing test, the passing test and the regression result are in the [change log](requirements/change-log.md#changed-rules-and-their-tests).
 
@@ -89,11 +90,11 @@ For each change, the failing test, the passing test and the regression result ar
 
 | Check | Result |
 | --- | --- |
-| Automated tests | 193 of 193 pass on H2 and on PostgreSQL |
+| Automated tests | 196 of 196 pass on H2 and on PostgreSQL |
 | Line coverage | 99.4 % of the domain layer (goal 80 %), 98.7 % of all Java code. The JavaScript of the page is not measured |
-| TDD | [25 cycles](tdd/README.md) with failing and passing output |
+| TDD | [26 cycles](tdd/README.md) with failing and passing output |
 | Acceptance tests | The three scenarios SC-01 to SC-03 pass |
-| Browser test | Five tests use the page in Chrome like a user, in every CI run. Five faults in a copy of the page were all found ([browser test](testing/browser-test.md)) |
+| Browser test | Seven tests use the page in Chrome like a user, in every CI run. Five faults in a copy of the page were all found ([browser test](testing/browser-test.md)) |
 | Fault injection | The limit was changed from 5 to 6 on purpose. The tests found it, and the exercise showed a second copy of the limit in the page (D-07) |
 | NFR-01, speed | Passed: 95th percentile between 49 and 92 ms in four runs, limit 500 ms |
 | NFR-02, usability | **Open** |
@@ -102,7 +103,7 @@ For each change, the failing test, the passing test and the regression result ar
 
 ## 7. Defects and what they changed
 
-Seven defects were found and fixed. Each one has a cause, a fix and a test or a recorded check in the [defect log](defects/defect-log.md). Three of them show best what we learned:
+Eight defects were found and fixed. Each one has a cause, a fix and a test or a recorded check in the [defect log](defects/defect-log.md). Three of them show best what we learned:
 
 | Defect | Cause | What we changed |
 | --- | --- | --- |
@@ -123,13 +124,23 @@ A tag on `main` runs all checks again and then publishes the image, the JAR file
 
 ## 9. Client acceptance
 
-**Open.** In the last session the client tries the product and decides about the points that were not confirmed yet: the filters, the web page and the names in the answers (SR-20 to SR-22), and the first assignment time after a change of the technician (AS-07).
+On 2026-12-31 the client accepted the product **with two conditions** ([session 03](requirements/elicitation/interview-03.md)). In this session the team gave no recommendations.
+
+| Condition or remark | Result |
+| --- | --- |
+| Condition 1: a requester must not see why a ticket was given to another technician | Done test-first on the same day (CR-08) |
+| Condition 2: a usability test with 5 people | **Open** |
+| The page said that a technician is working before the work had started | Corrected (defect D-08) |
+| Urgent and overdue tickets should be on top, and the student should get a message when a ticket is solved | Next version. We added no new functions on the last day |
+
+The client confirmed the names, the visibility and the rule that the first assignment counts as the response.
 
 ## 10. Known limitations
 
 | Limitation | Effect |
 | --- | --- |
-| No email notifications | Users have to open the page to see a change |
+| No email notifications | Users have to open the page to see a change. The client wants a message in the next version |
+| The newest ticket is on top of the list | In busy weeks the supervisor has to use the dashboard to find escalated tickets. This is the first wish of the client for the next version |
 | The browser test covers the main workflow in Chrome only | An error in another browser, on a phone or in the layout can stay unnoticed |
 | Sessions are kept in memory | Users have to log in again after a restart |
 | No HTTPS in the test environment | The system may only be used on the same computer. A real installation needs HTTPS |

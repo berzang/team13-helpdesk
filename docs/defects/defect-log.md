@@ -1,14 +1,16 @@
 # Defect Log
 
-| ID | Date found | Found by | How found | Requirement | Severity | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| D-01 | 2026-12-22 | Claude (AI assistant), working for Berzan Geçit | 28 scripted API calls against the running application | SR-01, SR-02 | Low | Fixed |
-| D-02 | 2026-12-22 | Claude (AI assistant), working for Berzan Geçit | Script that sent 20 assignment requests at the same time | SR-06, SR-07 | High | Fixed |
-| D-03 | 2026-12-25 | Claude (AI assistant), working for Berzan Geçit | Check of the CI runs of PR #4 | ORG-01 | Medium | Fixed |
-| D-04 | 2026-12-28 | Claude (AI assistant), working for Berzan Geçit | Check of the running application | SR-05 | Low | Fixed |
-| D-05 | 2026-12-28 | Claude (AI assistant), working for Berzan Geçit | Reading `TicketService` while fixing D-04 | SR-05, SRS §4.3 | Medium | Fixed |
-| D-06 | 2026-12-28 | Claude (AI assistant); confirmed by Abdulatif Favaz in the review of PR #17 | Use of the page in a browser | SR-21, NFR-02 | Medium | Fixed |
-| D-07 | 2026-12-29 | Mert Erten, controlled fault injection (KAN-23) | Limit changed in an isolated copy | SR-06, SR-11, SR-21 | Low | Fixed |
+| ID | Date found | Found by | How found | Class | Requirement | Severity | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D-01 | 2026-12-22 | Claude (AI assistant), working for Berzan Geçit | 28 scripted API calls against the running application | Input validation | SR-01, SR-02 | Low | Fixed |
+| D-02 | 2026-12-22 | Claude (AI assistant), working for Berzan Geçit | Script that sent 20 assignment requests at the same time | Concurrency | SR-06, SR-07 | High | Fixed |
+| D-03 | 2026-12-25 | Claude (AI assistant), working for Berzan Geçit | Check of the CI runs of PR #4 | Configuration (pipeline) | ORG-01 | Medium | Fixed |
+| D-04 | 2026-12-28 | Claude (AI assistant), working for Berzan Geçit | Check of the running application | Input validation | SR-05 | Low | Fixed |
+| D-05 | 2026-12-28 | Claude (AI assistant), working for Berzan Geçit | Reading `TicketService` while fixing D-04 | Logic (order of the permission check) | SR-05, SRS §4.3 | Medium | Fixed |
+| D-06 | 2026-12-28 | Claude (AI assistant); confirmed by Abdulatif Favaz in the review of PR #17 | Use of the page in a browser | Logic (state of the page) | SR-21, NFR-02 | Medium | Fixed |
+| D-07 | 2026-12-29 | Mert Erten, controlled fault injection (KAN-23) | Limit changed in an isolated copy | Logic (rule written twice) | SR-06, SR-11, SR-21 | Low | Fixed |
+
+**Pattern.** D-01, D-04 and D-05 have the same reason: the tests used only valid input or an existing technician. The lesson is to test every new request also with a missing field, a wrong type, an unknown value and a user without permission. D-02, D-03 and D-07 were found by checks that go beyond normal tests: parallel requests, reading the CI runs and a fault on purpose.
 
 ## D-01 – Unknown category returns 400 without an explanation
 

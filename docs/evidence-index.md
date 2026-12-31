@@ -53,4 +53,4 @@ Example: SR-23, give a ticket to another technician.
 | --- | --- | --- |
 | Usability test with 5 students | KAN-28 | [Usability test](testing/usability-test.md) |
 | Rehearsal of the demo with all members | KAN-32 | [Demo and defense](process/demo-and-defense.md) |
-| Acceptance by the client | KAN-31 | [Final report](final-report.md#7-client-acceptance) |
+| Acceptance by the client | KAN-31 | [Final report](final-report.md#9-client-acceptance) |

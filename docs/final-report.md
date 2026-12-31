@@ -23,7 +23,23 @@ The product is a web application with a REST API and a database. It has six core
 
 **Not included:** email notifications, file attachments, university login, reports as files, and a list of tickets that were answered late. The client agreed to leave out the last one. The details are in the [SRS](requirements/srs.md).
 
-## 2. Important decisions
+## 2. Requirements and models
+
+We used two elicitation techniques: a [document analysis](requirements/elicitation/document-analysis-01.md) of how other universities run their help desks and two sessions with the client ([session 01](requirements/elicitation/interview-01.md), [session 02](requirements/elicitation/interview-02.md)).
+
+| Result | Where |
+| --- | --- |
+| 7 user requirements, 23 system requirements and 4 measurable non-functional requirements, each with source, reason, priority, status and test | [Requirements register](requirements/requirements.md) |
+| Two form-based specifications, one decision table and three scenarios with exceptions | [SRS](requirements/srs.md) |
+| Use case, class and state diagram and two sequence diagrams, both with failure paths | [UML models](design/uml.md) |
+
+**An unclear word:** "respond" could mean the first contact, the assignment or the solution. In session 01 the client accepted that it means the assignment, and all deadlines use this definition.
+
+The life of a ticket is the center of the product. Every arrow is a rule with tests, and every other change is rejected:
+
+![State diagram of a ticket](design/diagrams/state.png)
+
+## 3. Important decisions
 
 | Decision | Reason | Price |
 | --- | --- | --- |
@@ -35,7 +51,7 @@ The product is a web application with a REST API and a database. It has six core
 
 All nine decisions with their alternatives are in the [architecture](design/architecture.md#3-decisions-and-trade-offs).
 
-## 3. Process
+## 4. Process
 
 We used Kanban because the members had time at different hours. At most 3 cards may be in progress and 2 in review.
 
@@ -56,7 +72,7 @@ The median cycle time fell from 12.6 to 1.4 hours. The numbers are small, and on
 - **Web page:** It was planned, but its requirements were written only on 28 December (CR-06).
 - **Balance:** Most commits come from one member. Each of the other members developed one rule with its tests and reviewed pull requests. See [contributions](process/contributions.md).
 
-## 4. Changes of the requirements
+## 5. Changes of the requirements
 
 The first baseline was made on 17 December. Seven change requests followed. Four of them changed a rule that already worked:
 
@@ -69,7 +85,7 @@ The first baseline was made on 17 December. Seven change requests followed. Four
 
 For each change, the failing test, the passing test and the regression result are in the [change log](requirements/change-log.md#changed-rules-and-their-tests).
 
-## 5. Test results
+## 6. Test results
 
 | Check | Result |
 | --- | --- |
@@ -84,7 +100,17 @@ For each change, the failing test, the passing test and the regression result ar
 | NFR-03, health | Passed: checked in every CI run, limit 60 seconds |
 | NFR-04, privacy | Passed: only password hashes, name, email and role are stored |
 
-## 6. CI, release and operation
+## 7. Defects and what they changed
+
+Seven defects were found and fixed. Each one has a cause, a fix and a test or a recorded check in the [defect log](defects/defect-log.md). Three of them show best what we learned:
+
+| Defect | Cause | What we changed |
+| --- | --- | --- |
+| D-02, concurrency: a technician got 6 tickets instead of 5 | Two requests counted the open tickets at the same time | The technician is locked while counting; tests with parallel requests |
+| D-03, configuration: CI accepted files with conflict markers | The pipeline did not look at documents | CI rejects such files |
+| D-07, logic: the page had its own copy of two limits | The numbers were written twice | The page asks the server for the limits |
+
+## 8. CI, release and operation
 
 Every pull request is built and tested on both databases. Only then the image is built, started and checked. The CI failure in our report is a **controlled exercise** and is labeled as such: a wrong rule stopped the pipeline before the image was built ([analysis](process/ci-failure-analysis.md)).
 
@@ -95,11 +121,11 @@ A tag on `main` runs all checks again and then publishes the image, the JAR file
 - Rollback between the two releases: passed on 2026-12-31 ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52949516129)). Update and rollback took 12 seconds each, and no ticket was lost. The program is the same in both releases, so this shows the procedure and not a change of the database
 - Independent setup: passed on 2026-12-30 on a Windows computer that never had Docker. Abdulatif Favaz, who did not write the setup, was responsible; an AI assistant ran the commands. The system was healthy 166 seconds after the start. Four gaps in the guides were found and corrected ([setup attempt](testing/setup-attempt.md))
 
-## 7. Client acceptance
+## 9. Client acceptance
 
 **Open.** In the last session the client tries the product and decides about the points that were not confirmed yet: the filters, the web page and the names in the answers (SR-20 to SR-22), and the first assignment time after a change of the technician (AS-07).
 
-## 8. Known limitations
+## 10. Known limitations
 
 | Limitation | Effect |
 | --- | --- |
@@ -112,7 +138,7 @@ A tag on `main` runs all checks again and then publishes the image, the JAR file
 | Tickets that were answered late are not shown afterwards | The supervisor cannot check late answers. The client does not need this now |
 | The client is simulated | A real IT unit could have other wishes |
 
-## 9. What we learned
+## 11. What we learned
 
 - **Agree on limits and test them at the same time.** Our tests for the limit of 5 passed, but 20 parallel requests broke it. Assigning and reassigning a ticket now also have tests with parallel requests.
 - **Write a rule only once.** The page had its own copy of two limits. The exercise with a wrong limit showed this, and now the page asks the server.
@@ -120,10 +146,22 @@ A tag on `main` runs all checks again and then publishes the image, the JAR file
 - **Try the emergency before it happens.** Our first rollback script stopped when the running version was broken, which is exactly the case it is made for. The trial showed this before the release.
 - **A named reviewer is not enough.** Work moved faster when we asked who had time now.
 
-## 10. Use of AI
+## 12. Contributions
+
+| Member | Own rule or main part | Also |
+| --- | --- | --- |
+| Berzan Geçit | Ticket workflow, API, web page, CI, release | Interviewer in session 01, reviews |
+| Moaaz Alhamoud | Status history (SR-13) | Client role, risk register, demo plan, reviews |
+| Abdulatif Favaz | Response deadline (SR-14, SR-15) | Coverage in CI, missing tests, independent setup, reviews |
+| Ali Berkay Eren | Visibility of tickets (SR-18) | Interviewer in session 02, acceptance tests, reviews |
+| Mert Erten | Dashboard numbers (SR-16) | Fault injection that found D-07, reviews |
+
+Pull requests and reviews of each member are in [contributions](process/contributions.md).
+
+## 13. Use of AI
 
 We used Claude to draft code, tests and documents. The members decided about the requirements and reviewed the pull requests. Purpose, result and check of each use are in the [AI usage log](process/ai-usage-log.md).
 
-## 11. Short user guide
+## 14. Short user guide
 
 The product starts with four commands, see [quick start](../README.md#quick-start-with-docker). The [first steps](../README.md#first-steps) show the way of one ticket with the demo users: report, assign, resolve, confirm.

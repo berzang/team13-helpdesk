@@ -18,9 +18,9 @@ Source: [architecture.mmd](diagrams/architecture.mmd)
 
 | Part | Responsibility | Interface it offers | Depends on |
 | --- | --- | --- | --- |
-| `ticket/domain` | All business rules: validation, permissions, state transitions, limits, history, deadline, escalation, visibility, dashboard counts | Public methods of `Ticket` (`create`, `setPriority`, `assign`, `reassign`, `start`, `resolve`, `reopen`, `close`, `isOverdue`, `isEscalated`, `isVisibleTo`), `DashboardSummary.of` | `user/domain`; no Spring, only JPA annotations |
+| `ticket/domain` | All rules about tickets: validation, permissions, state transitions, limits, history, deadline, escalation, visibility, dashboard counts | Public methods of `Ticket` (`create`, `setPriority`, `assign`, `reassign`, `start`, `resolve`, `reopen`, `close`, `isOverdue`, `isEscalated`, `isVisibleTo`), `DashboardSummary.of` | `user/domain`; no Spring, only JPA annotations |
 | `user/domain` | Who is acting | `Actor(id, role)`, `Role` | – |
-| `ticket/application` | One use case per method: load, call the rule, save, inside one transaction; supplies the current time and the technician's workload; hides tickets the user may not see; locks the technician during an assignment | `TicketService` | domain, persistence, `Clock` |
+| `ticket/application` | One use case per method: load, call the rule, save, inside one transaction; supplies the current time and the technician's workload; hides tickets the user may not see; checks who may open the dashboard and the list of technicians; locks the technician during an assignment | `TicketService` | domain, persistence, `Clock` |
 | `ticket/persistence`, `user/persistence` | Store and query tickets and users | `TicketRepository`, `UserAccountRepository` | domain, Spring Data JPA |
 | `ticket/web` | HTTP mapping only: read JSON, call the service, return JSON | REST API `/api/tickets`, `/api/dashboard`, `/api/technicians` and `/api/rules` (see [SRS §5](../requirements/srs.md#5-external-interfaces)) | application, domain (returns `DashboardSummary` directly), `config` (logged-in user) |
 | `user/web` | Who is logged in | `GET /api/me` | `config` (logged-in user) |

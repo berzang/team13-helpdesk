@@ -77,12 +77,6 @@ In the first two sessions the team offered recommendations and the client accept
 
 The [requirements register](requirements/requirements.md) contains 7 user requirements, 23 system requirements and 4 non-functional requirements. Each one has a source, a reason, a priority, a status and a way of verification. Rules with several conditions are also described in two form-based specifications and one decision table in the SRS. The non-functional requirements are in Table 4. Each of them has a limit that can be measured.
 
-Figure 1 shows what each role can do with the system. Requesters report problems, confirm solutions and open tickets again. Only a supervisor sets priorities, assigns tickets and sees the dashboard. Technicians start and solve the tickets that are assigned to them. Every use case needs a login.
-
-![Use case diagram](design/diagrams/use-case.svg)
-
-**Figure 1.** Use case diagram
-
 **Table 4.** Non-functional requirements
 
 | ID | Requirement | Measure and limit |
@@ -91,6 +85,12 @@ Figure 1 shows what each role can do with the system. Requesters report problems
 | NFR-02 | A new requester can report a problem without help | At least 4 of 5 participants within 2 minutes at the first attempt |
 | NFR-03 | The system reports its health | `UP` within 60 seconds after the start |
 | NFR-04 | Only necessary personal data is stored | No readable password; only name, email and role |
+
+Figure 1 shows what each role can do with the system. Requesters report problems, confirm solutions and open tickets again. Only a supervisor sets priorities, assigns tickets and sees the dashboard. Technicians start and solve the tickets that are assigned to them. Every use case needs a login.
+
+![Use case diagram](design/diagrams/use-case.svg)
+
+**Figure 1.** Use case diagram
 
 **An unclear word.** "Respond" could mean the first contact, the assignment or the solution. In session 01 the client accepted that it means the assignment. All deadlines use this definition, and in session 03 the client confirmed it again for a ticket that is given to another technician.
 
@@ -114,7 +114,7 @@ For each of these changes, the [change log](requirements/change-log.md#changed-r
 
 ### 3.1 Architecture
 
-The system is one Spring Boot application with a REST API and a web page (Figure 2). The page and the tests use the same API. All business rules are in the domain layer, which does not know the web or Spring. The layers and their interfaces are described in the [architecture document](design/architecture.md).
+The system is one Spring Boot application with a REST API and a web page (Figure 2). The page and the tests use the same API. All rules about tickets are in the domain layer, which does not know the web or Spring. Only the check who may open the dashboard and the list of technicians is in the service layer. The layers and their interfaces are described in the [architecture document](design/architecture.md).
 
 ![Architecture overview](design/diagrams/architecture.png)
 
@@ -177,7 +177,7 @@ The board has the columns To Do, Ready, In Progress, In Review and Done. At most
 
 ### 4.2 Measurements
 
-The cycle time begins with the first commit of a pull request and ends with its merge. The review wait ends with the first review by another member. The numbers in Table 7 come from Git and GitHub. They cover the 28 pull requests that were merged from 22 to 31 December, which is a throughput of about three per day.
+The cycle time begins with the first commit of a pull request and ends with its merge. The review wait ends with the first review by another member. The numbers in Table 7 come from Git and GitHub. They cover the 28 pull requests up to number 30 that were merged from 22 to 31 December, which is a throughput of about three per day.
 
 **Table 7.** Flow measurements
 
@@ -205,7 +205,7 @@ The numbers are small. On 28 December the members also sat together, which made 
 
 ### 4.4 Code review
 
-Every change goes through a pull request and needs the approval of another member. This rule was broken once, see [section 4.6](#46-what-was-different-from-the-plan). In 7 of the 28 merged pull requests the reviewer first asked for changes. Table 9 gives four examples in which this changed the product or the tests.
+Every change goes through a pull request and needs the approval of another member. This rule was broken once, see [section 4.6](#46-what-was-different-from-the-plan). In 7 of the 28 merged pull requests up to number 30 the reviewer first asked for changes. Table 9 gives four examples in which this changed the product or the tests.
 
 **Table 9.** Reviews with an effect on the product
 
@@ -241,7 +241,7 @@ The [risk register](process/risk-register.md) was written on 29 December with ei
 
 ### 5.1 Test-driven development
 
-The rules of the domain were developed in small cycles: first a failing test, then the code, then an improvement of the structure where it was useful. The [TDD index](tdd/README.md) documents 26 cycles with the output of the failing and the passing run. Every member has at least one cycle. Table 11 shows a cycle that began with a review.
+The rules of the domain were developed in small cycles: first a failing test, then the code, then an improvement of the structure where it was useful. The [TDD index](tdd/README.md) documents 26 cycles with the output of the failing and the passing run. Every member has at least one cycle. In the cycles 12 to 15 the tests also failed first, but the failing and the passing version were committed together afterwards. For these four cycles the order is only visible in the saved outputs. Table 11 shows a cycle that began with a review.
 
 **Table 11.** Example of a cycle: a hidden ticket must not be revealed (cycle 11, SR-18)
 
@@ -302,7 +302,7 @@ Every pull request and every change of `main` starts the [pipeline](../.github/w
 
 ### 6.2 A failed run
 
-From 16 to 31 December the workflows ran 87 times, and only one run failed. This failure was not real. Because we had no real failure to analyze, we made a **controlled exercise**: one comparison in the deadline rule was changed on a separate branch. The code still compiled, but three tests failed on both databases, and no image was built. The first failed test named the problem directly. The faulty and the corrected run are linked in the [analysis](process/ci-failure-analysis.md).
+From the beginning to the release `v1.0.1` and its rollback trial, the workflows ran 87 times, and only one run failed. This failure was not real. Because we had no real failure to analyze, we made a **controlled exercise**: one comparison in the deadline rule was changed on a separate branch. The code still compiled, but three tests failed on both databases, and no image was built. The first failed test named the problem directly. The faulty and the corrected run are linked in the [analysis](process/ci-failure-analysis.md).
 
 ### 6.3 Releases and rollback
 
@@ -356,7 +356,7 @@ The client confirmed the names on the page, the visibility of the tickets and th
 
 ### 8.2 Independent review
 
-A person outside the team and the course read a short summary of five rules and answered four questions. The person is neither the instructor nor a member of another project team. The reviewer found no contradiction. Ten questions were already answered in our register, but five cases are really open, for example a ticket that is assigned but never started. They are listed in [section 9](#9-limitations). Two terms in the glossary were explained better after the [review](requirements/independent-review.md).
+A person outside the team and the course read a short summary of five rules and answered four questions. The person is neither the instructor nor a member of another project team, which would have been better. The client role-player reviewed the requirements too, in pull request 18 and in session 03, but this person is also a member of our team. The outside reviewer found no contradiction. Ten questions were already answered in our register, but five cases are really open, for example a ticket that is assigned but never started. They are listed in [section 9](#9-limitations). Two terms in the glossary were explained better after the [review](requirements/independent-review.md).
 
 ## 9. Limitations
 
@@ -400,7 +400,7 @@ Every member took part in a client session, developed a rule with its tests and 
 | Ali Berkay Eren | Visibility of tickets (SR-18) | Interviewer in session 02, acceptance tests, reviews | [4](https://github.com/berzang/team13-helpdesk/pull/4), [19](https://github.com/berzang/team13-helpdesk/pull/19) |
 | Mert Erten | Dashboard numbers (SR-16) | Fault injection that found D-07, reviews | [6](https://github.com/berzang/team13-helpdesk/pull/6), [21](https://github.com/berzang/team13-helpdesk/pull/21) |
 
-The number of commits is not equal: 99 of 119 commits on `main` come from Berzan Geçit. The pull requests and reviews of each member, and the reviews that changed the product, are listed in [contributions](process/contributions.md).
+The number of commits is not equal: up to pull request 30, 99 of 119 commits on `main` come from Berzan Geçit (without merge commits). The pull requests and reviews of each member, and the reviews that changed the product, are listed in [contributions](process/contributions.md).
 
 ## 12. Use of AI
 

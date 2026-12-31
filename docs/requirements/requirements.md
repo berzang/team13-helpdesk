@@ -171,7 +171,7 @@ Every other combination is rejected (SR-08).
 
 ## Traceability: system requirements to tests
 
-State on 2026-12-29. API = `TicketApiIntegrationTest`.
+State on 2026-12-30. API = `TicketApiIntegrationTest`.
 
 | Requirement | Tests |
 | --- | --- |
@@ -199,8 +199,8 @@ State on 2026-12-29. API = `TicketApiIntegrationTest`.
 | NFR-01 | API `listReturnsTwentyNewestTicketsByDefault`, `listReturnsRequestedPage`, `sessionOfFirstRequestReplacesPasswordCheck`; [performance test](../testing/performance-test.md) passed |
 | NFR-03 | API `healthCheckIsPublic`, `scripts/smoke-test.sh` in CI |
 | SR-20 | API `technicianListsOnlyTicketsAssignedToThem`, `listIsFilteredByStatus`, `statusFilterNeverShowsTicketsOfOtherRequesters`, `rejectsUnknownStatusFilterWithClearMessage`, `supervisorListsActiveTicketsOfOneTechnician`, `technicianFilterNeverShowsTicketsOfOtherRequesters` |
-| SR-21 | `WebInterfaceTest` (incl. `pageGetsTheLimitsOfTheRulesFromTheServer`); page checked by hand in a browser with all three roles |
-| SR-22 | `WebInterfaceTest.ticketAndHistoryShowNamesOfPeople` |
+| SR-21 | `WebInterfaceTest` (incl. `pageGetsTheLimitsOfTheRulesFromTheServer`); `BrowserTest` in Chrome ([browser test](../testing/browser-test.md)); page also checked by hand with all three roles |
+| SR-22 | `WebInterfaceTest.ticketAndHistoryShowNamesOfPeople`, `BrowserTest.ticketIsReportedAssignedReopenedAndClosed` |
 | SR-23 | `TicketReassignTest`, API `supervisorReassignsTicketInProgressAndHistoryNamesBothTechnicians`, `reassignmentChecksRoleAndTechnicianLikeAssignment`; at the same time: `ParallelAssignmentTest.reassignmentIsRejectedWhileLastFreePlaceIsTaken`, `previousTechnicianCannotStartWorkWhileTicketIsReassigned` |
 | NFR-02 | [Usability test](../testing/usability-test.md), not carried out yet |
 | NFR-04 | `StoredUserDataTest` |

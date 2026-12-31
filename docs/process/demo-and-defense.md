@@ -116,7 +116,7 @@ The individual score has three parts: own contribution (40 %), requirements and 
 
 | Member | Own contribution | Must be able to explain |
 | --- | --- | --- |
-| Berzan Geçit | Ticket rules, API, web page, Docker, release | Why the rules are in `Ticket` and not in the service (AD-01); defect D-02 and the lock; what the release workflow checks |
+| Berzan Geçit | Ticket rules, API, web page, browser test, Docker, release | Why the rules are in `Ticket` and not in the service (AD-01); defect D-02 and the lock; what the release workflow checks; why the browser test is not a TDD cycle and how we know that it can fail |
 | Moaaz Alhamoud | SR-13 history ([PR #3](https://github.com/berzang/team13-helpdesk/pull/3)), risk register ([PR #20](https://github.com/berzang/team13-helpdesk/pull/20)), client role, review of PR #1, #18 and #26 | Why one private method changes the status and writes the history; what Ali Berkay found missing in the test; why he asked for changes in PR #18; the two highest risks |
 | Abdulatif Favaz | SR-14 and SR-15 deadline ([PR #5](https://github.com/berzang/team13-helpdesk/pull/5)), missing tests ([PR #8](https://github.com/berzang/team13-helpdesk/pull/8)), coverage in CI ([PR #12](https://github.com/berzang/team13-helpdesk/pull/12)), setup attempt ([PR #27](https://github.com/berzang/team13-helpdesk/pull/27)), many reviews | Why a ticket is not overdue exactly at the deadline; how the test controls the time; what coverage does not prove; which gap in the release guide was found |
 | Mert Erten | SR-16 dashboard ([PR #6](https://github.com/berzang/team13-helpdesk/pull/6)), fault injection ([PR #21](https://github.com/berzang/team13-helpdesk/pull/21)), review of PR #5, #16 and #23 | Why a resolved ticket counts as open but not as workload; why 6 tests failed and 181 did not; why PR #6 was merged without a review and why this was wrong |
@@ -157,7 +157,7 @@ Do not guess. "I do not know, but I would look here" is a better answer than a w
 | --- | --- |
 | The client is simulated | Real users could have other wishes |
 | Usability test with 5 students is [not carried out yet](../testing/usability-test.md) | We cannot say that new users succeed without help |
-| No automated browser test (AD-09) | A mistake in the page is only found by hand |
+| The [browser test](../testing/browser-test.md) covers the main workflow in Chrome only (AD-09) | A mistake in another browser or in the layout is only found by hand |
 | No HTTPS and demo passwords | For a test on one computer, not for public use |
 | Sessions are kept in memory | After a restart everyone has to log in again |
 | A late assignment is not shown afterwards (G-6) | The client accepted this for the first release |

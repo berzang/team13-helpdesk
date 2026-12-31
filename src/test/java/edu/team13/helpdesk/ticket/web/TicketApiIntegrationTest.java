@@ -350,6 +350,30 @@ class TicketApiIntegrationTest {
     }
 
     @Test
+    void requesterSeesHandoverAndSolutionButNotTheReason() throws Exception {
+        long id = createTicket("Projector broken");
+        setPriority(id, SUPERVISOR).andExpect(status().isOk());
+        assign(id).andExpect(status().isOk());
+        reassign(id, SUPERVISOR, "{\"technicianId\": " + userId(OTHER_TECHNICIAN) + ", \"reason\": \"Tarik is ill\"}")
+                .andExpect(status().isOk());
+        mvc.perform(post("/api/tickets/" + id + "/start").with(httpBasic(OTHER_TECHNICIAN, PASSWORD)))
+                .andExpect(status().isOk());
+        mvc.perform(post("/api/tickets/" + id + "/resolve").with(httpBasic(OTHER_TECHNICIAN, PASSWORD))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"note\": \"Fixed. Reason: old lamp\"}"))
+                .andExpect(status().isOk());
+
+        mvc.perform(get("/api/tickets/" + id + "/history").with(httpBasic(STUDENT, PASSWORD)))
+                .andExpect(jsonPath("$.length()").value(4))
+                .andExpect(jsonPath("$[1].note").value("Reassigned from Tarik Technician to Deniz Technician"))
+                .andExpect(jsonPath("$[3].note").value("Fixed. Reason: old lamp"));
+        for (String staff : List.of(TECHNICIAN, OTHER_TECHNICIAN, SUPERVISOR)) {
+            mvc.perform(get("/api/tickets/" + id + "/history").with(httpBasic(staff, PASSWORD)))
+                    .andExpect(jsonPath("$[1].note").value(
+                            "Reassigned from Tarik Technician to Deniz Technician. Reason: Tarik is ill"));
+        }
+    }
+
+    @Test
     void reassignmentChecksRoleAndTechnicianLikeAssignment() throws Exception {
         long id = createTicket("Projector broken");
         setPriority(id, SUPERVISOR).andExpect(status().isOk());

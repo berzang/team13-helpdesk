@@ -4,8 +4,8 @@
 | --- | --- |
 | Project | Team 13, Topic 4: IT Help Desk and Service Request Workflow |
 | Method | Kanban |
-| Release for the assessment | **Open:** `v1.0.0` with its source revision is entered here after the release |
-| Release candidate | `v0.9.0`, commit `daea3fc` |
+| Release for the assessment | [`v1.0.0`](https://github.com/berzang/team13-helpdesk/releases/tag/v1.0.0), commit `98ba80a`. Only documents are newer on `main` |
+| Release candidate | `v0.9.0`, commit `daea3fc`, also the version for the rollback |
 | Main report | [Final report](final-report.md) |
 
 ## Where to find the evidence
@@ -45,13 +45,12 @@ Example: SR-23, give a ticket to another technician.
 | Client review | [PR 18](https://github.com/berzang/team13-helpdesk/pull/18): the client asked for a reason and a filter |
 | Second cycle | [SR-23-reason-red.txt](tdd/SR-23-reason-red.txt), [SR-23-reason-green.txt](tdd/SR-23-reason-green.txt) |
 | Code | `Ticket.reassign` in `src/main/java`, tests in `TicketReassignTest` |
-| Release | `v0.9.0` |
+| Release | `v0.9.0` and `v1.0.0` |
 
 ## Still open
 
 | Item | Card | Where the result will be |
 | --- | --- | --- |
 | Usability test with 5 students | KAN-28 | [Usability test](testing/usability-test.md) |
-| Rollback rehearsal with two published releases | KAN-25 | [Release and rollback](process/release.md#rehearsal-with-the-published-releases) |
 | Rehearsal of the demo with all members | KAN-32 | [Demo and defense](process/demo-and-defense.md) |
 | Acceptance by the client | KAN-31 | [Final report](final-report.md#7-client-acceptance) |

@@ -6,7 +6,7 @@ Students and staff report IT problems as tickets. A supervisor sets the priority
 
 ## Quick start with Docker
 
-You need Git, access to this private repository and Docker with Compose (for example Docker Desktop). Java is not needed.
+You need Git and Docker with Compose (for example Docker Desktop). Java is not needed.
 
 **Windows:** Docker Desktop needs WSL. If it is missing, run `wsl --install --no-distribution` and restart the computer. Use Git Bash for all commands on this page, because `curl` works differently in PowerShell.
 

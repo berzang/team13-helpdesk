@@ -84,8 +84,10 @@ The pipeline repeats the update, the broken version and the rollback in every ru
 
 ### Rehearsal with the published releases
 
-Open. The workflow [rollback-rehearsal.yml](../../.github/workflows/rollback-rehearsal.yml) downloads two published releases, checks the checksums, updates from the old to the new release, goes back and checks that no ticket is lost.
+The workflow [rollback-rehearsal.yml](../../.github/workflows/rollback-rehearsal.yml) downloads two published releases, checks the checksums, updates from the old to the new release, goes back and checks that no ticket is lost.
 
 | Date | Started by | Releases | Run | Result |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| 2026-12-31 | Berzan Geçit | `v0.9.0` → `v1.0.0` → `v0.9.0` | [run](https://github.com/berzang/team13-helpdesk/actions/runs/52949516129) | **Passed.** Checksums correct. Update: UP after 12 seconds. Rollback: UP after 12 seconds. The ticket created before the update and the one created after it were still there |
+
+Between the two releases only tests and documents changed, not the program or the database tables. The rehearsal therefore shows that the procedure works, but not that a version with other tables can go back. The rules for this case are in [data and old versions](#data-and-old-versions).

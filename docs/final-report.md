@@ -91,8 +91,8 @@ Every pull request is built and tested on both databases. Only then the image is
 A tag on `main` runs all checks again and then publishes the image, the JAR file and the checksums. An update and a rollback use the same script. It makes a backup first and checks that no ticket is lost. CI also tries a version that does not start.
 
 - Release `v0.9.0`: [published](https://github.com/berzang/team13-helpdesk/releases/tag/v0.9.0) on 2026-12-30 after all checks passed ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52635394927))
-- Release `v1.0.0`: **Open**
-- Rollback between the two releases: **Open**
+- Release `v1.0.0`: [published](https://github.com/berzang/team13-helpdesk/releases/tag/v1.0.0) on 2026-12-31 from commit `98ba80a` after all checks passed ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52948599465))
+- Rollback between the two releases: passed on 2026-12-31 ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52949516129)). Update and rollback took 12 seconds each, and no ticket was lost. The program is the same in both releases, so this shows the procedure and not a change of the database
 - Independent setup: passed on 2026-12-30 on a Windows computer that never had Docker. Abdulatif Favaz, who did not write the setup, was responsible; an AI assistant ran the commands. The system was healthy 166 seconds after the start. Four gaps in the guides were found and corrected ([setup attempt](testing/setup-attempt.md))
 
 ## 7. Client acceptance

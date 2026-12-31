@@ -4,7 +4,7 @@
 | --- | --- |
 | Status | **Prepared. The rehearsal with the whole team is not carried out yet** |
 | Time | About 15 minutes for the demo, then a short individual defense for each member |
-| Version to show | `v1.0.0` when it is published, until then `v0.9.0` |
+| Version to show | `v1.0.0` |
 | Speakers | Proposal, the team confirms them at the rehearsal |
 
 ## Before the demo

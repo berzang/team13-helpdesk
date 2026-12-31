@@ -9,6 +9,7 @@
 | D-05 | 2026-12-28 | Claude (AI assistant), working for Berzan Geçit | Reading `TicketService` while fixing D-04 | SR-05, SRS §4.3 | Medium | Fixed |
 | D-06 | 2026-12-28 | Claude (AI assistant); confirmed by Abdulatif Favaz in the review of PR #17 | Use of the page in a browser | SR-21, NFR-02 | Medium | Fixed |
 | D-07 | 2026-12-29 | Mert Erten, controlled fault injection (KAN-23) | Limit changed in an isolated copy | SR-06, SR-11, SR-21 | Low | Fixed |
+| D-08 | 2026-12-31 | Moaaz Alhamoud as the client | Use of the page before [session 03](../requirements/elicitation/interview-03.md) | SR-21 | Low | Fixed |
 
 ## D-01 – Unknown category returns 400 without an explanation
 
@@ -183,3 +184,28 @@ The check of the fix on the running application found two more cases: `GET /api/
 | Passing tests after the fix (188/188) | [D-07-green.txt](D-07-green.txt) |
 
 **Prevention:** A value of a business rule has one place. The page asks the server for it.
+
+## D-08 – The page says that a technician is working before the work has started
+
+**Steps to reproduce**
+1. Report a ticket as `student@helpdesk.test` and assign it to a technician as a supervisor.
+2. Open the ticket as the student before the technician presses **Start work**.
+
+**Expected:** The page says that the ticket has a technician, but that the work has not started.
+
+**Actual:** "A technician is working on your ticket."
+
+**Root cause:** `waitingText` in `app.js` knew only two cases for a requester, NEW and everything else.
+
+**Why tests missed it:** The browser test read the texts after an action, but not the text for a requester who waits.
+
+**Fix:** ASSIGNED has its own text: "A technician has your ticket but has not started yet."
+
+**Regression test:** `BrowserTest.requesterIsNotToldAboutWorkBeforeItStarted`
+
+| Evidence | File |
+| --- | --- |
+| Failing test before the fix, together with CR-08 | [CR-08-red.txt](../tdd/CR-08-red.txt) |
+| Passing tests after the fix (196/196) | [CR-08-green.txt](../tdd/CR-08-green.txt) |
+
+**Prevention:** Every status needs a text that is true for every role. The client tries the page before a release is accepted.

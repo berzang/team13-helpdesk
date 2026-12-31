@@ -14,4 +14,13 @@ public record StatusChange(
         long actorId,
         @Column(name = "changed_at") Instant at,
         @Column(length = 1000) String note) {
+
+    static final String REASON_SEPARATOR = ". Reason: ";
+
+    StatusChange withoutReason() {
+        if (to != TicketStatus.ASSIGNED || note == null || !note.contains(REASON_SEPARATOR)) {
+            return this;
+        }
+        return new StatusChange(from, to, actorId, at, note.substring(0, note.indexOf(REASON_SEPARATOR)));
+    }
 }

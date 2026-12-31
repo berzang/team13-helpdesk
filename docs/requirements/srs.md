@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Version | 0.10 |
-| Date | 2026-12-30 |
+| Version | 0.12 |
+| Date | 2026-12-31 |
 | Team | Team 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Mert Erten, Ali Berkay Eren |
-| Status | Draft; requirements marked *Proposed* await client validation |
-| Requirement source of truth | [requirements.md](requirements.md) v1.6 – this SRS refers to requirement IDs instead of copying them |
+| Status | Accepted by the client with conditions ([session 03](elicitation/interview-03.md)); requirements marked *Proposed* were not discussed with the client |
+| Requirement source of truth | [requirements.md](requirements.md) v1.7 – this SRS refers to requirement IDs instead of copying them |
 
 ---
 
@@ -74,7 +74,7 @@ See the [use case diagram](../design/uml.md#1-use-case-diagram). Each user has e
 | AS-04 | Users are created by the IT unit; no self-registration in this release | Team | New use case "Register" |
 | AS-05 | The system runs on one server with one database; at most 50 concurrent users | Interview 01, I1 | NFR-01 conditions change |
 | AS-06 | A ticket without a priority is escalated like a MEDIUM ticket | Team, **confirmed** in session 02 (Q11) | – |
-| AS-07 | A ticket that is given to another technician returns to ASSIGNED, the limit of 5 applies to the new technician, and the first assignment time stays | Team; **confirmed** by the client in the review of PR #18, except the assignment time | SR-23 changes |
+| AS-07 | A ticket that is given to another technician returns to ASSIGNED, the limit of 5 applies to the new technician, and the first assignment time stays | Team, **confirmed** by the client in the review of PR #18 and in session 03 (Q4) | – |
 
 ---
 
@@ -167,7 +167,7 @@ Error codes: 400 invalid input (`detail` names the wrong field) · 401 no valid 
 | `POST /api/tickets` | Requester | `{title, description, category, location}` | 201 ticket / 403 for other roles | UR-01, SR-01 … SR-03 |
 | `GET /api/tickets?page=0&size=20` | Any; a requester gets only own tickets | – | 200 list, newest first; total number in the header `X-Total-Count` / 400 if `page` < 0 or `size` is not 1–100. Optional: `status=NEW` for one status, `mine=true` for the tickets assigned to the technician, `technicianId=4` for the tickets of one technician, `active=true` for ASSIGNED and IN_PROGRESS | UR-01, UR-03, SR-18, SR-20, NFR-01 |
 | `GET /api/tickets/{id}` | Any; a requester only own tickets | – | 200 ticket / 404 | UR-01, SR-14, SR-15, SR-18, SR-19 |
-| `GET /api/tickets/{id}/history` | Same as above | – | 200 list of `{from, to, actorId, actorName, at, note}`, oldest first / 404 | UR-07, SR-13, SR-22 |
+| `GET /api/tickets/{id}/history` | Same as above | – | 200 list of `{from, to, actorId, actorName, at, note}`, oldest first; for a requester the note of a handover has no reason / 404 | UR-07, SR-13, SR-22, SR-23 |
 | `PUT /api/tickets/{id}/priority` | Supervisor | `{priority}` | 200 ticket / 409 if the ticket is CLOSED | SR-04 |
 | `POST /api/tickets/{id}/assign` | Supervisor | `{technicianId}` | 200 ticket | SR-05 … SR-07 |
 | `POST /api/tickets/{id}/reassign` | Supervisor | `{technicianId, reason}` | 200 ticket / 400 without a reason / 409 if the ticket is not ASSIGNED or IN_PROGRESS, belongs to this technician already or the technician has 5 open tickets | SR-23 |
@@ -276,5 +276,6 @@ Given–When–Then criteria for the functional Must requirements and the change
 | 0.8 | 2026-12-28 | Reason for giving a ticket to another technician, filter by technician (CR-07) |
 | 0.9 | 2026-12-29 | `GET /api/rules`: the page gets the limits from the server (defect D-07). No requirement changed |
 | 0.10 | 2026-12-30 | Acceptance tests linked to the scenarios, result of the performance test (NFR-01), three details of AS-07 confirmed by the client. No requirement changed |
+| 0.12 | 2026-12-31 | Client session 03: the reason of a handover is hidden from the requester (CR-08, SR-23); AS-07, SR-18 and SR-20 to SR-22 confirmed |
 
 Requirement-level changes: [change-log.md](change-log.md).

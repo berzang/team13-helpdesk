@@ -1,0 +1,29 @@
+Command: ./mvnw -B test -Dtest=TicketApiIntegrationTest#requesterSeesHandoverAndSolutionButNotTheReason,BrowserTest#reasonOfHandover*+requesterIsNotTold*
+Date: 2026-12-31T15:40:23+03:00
+Result: exit code 1
+
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 18.66 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.BrowserTest
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.605 s <<< FAILURE! -- in edu.team13.helpdesk.ticket.web.TicketApiIntegrationTest
+[ERROR] Failures:
+[ERROR]   BrowserTest.reasonOfHandoverIsHiddenFromTheRequester:169
+Expecting actual:
+  "Reported by Sara Student (you)
+31 Dec 2026, 15:40
+New → Assigned by Selin Supervisor
+31 Dec 2026, 15:40
+Assigned → Assigned by Selin Supervisor
+Reassigned from Tarik Technician to Deniz Technician. Reason: Tarik is ill
+31 Dec 2026, 15:40"
+not to contain:
+  "Tarik is ill"
+
+[ERROR]   BrowserTest.requesterIsNotToldAboutWorkBeforeItStarted:179
+Expecting actual:
+  "What you can do
+A technician is working on your ticket."
+to contain:
+  "A technician has your ticket but has not started yet."
+[ERROR]   TicketApiIntegrationTest.requesterSeesHandoverAndSolutionButNotTheReason:367 JSON path "$[1].note" expected:<Reassigned from Tarik Technician to Deniz Technician> but was:<Reassigned from Tarik Technician to Deniz Technician. Reas
+[INFO]
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

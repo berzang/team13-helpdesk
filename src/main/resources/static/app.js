@@ -328,7 +328,9 @@ async function ticketPage(id) {
 function waitingText(ticket) {
   if (ticket.status === 'CLOSED') return 'This ticket is closed.';
   if (me.role === 'REQUESTER') {
-    return ticket.status === 'NEW' ? 'Your ticket is waiting for a technician.' : 'A technician is working on your ticket.';
+    if (ticket.status === 'NEW') return 'Your ticket is waiting for a technician.';
+    if (ticket.status === 'ASSIGNED') return 'A technician has your ticket but has not started yet.';
+    return 'A technician is working on your ticket.';
   }
   return 'Nothing to do for you at the moment.';
 }
@@ -370,7 +372,7 @@ function ticketActions(ticket, technicians) {
     actions.push(others.some(technician => technician.openTickets < rules.maxOpenTicketsPerTechnician)
       ? form('Give to this technician', body => send('POST', '/reassign', 'The ticket was given to another technician.', { technicianId: Number(body.technicianId), reason: body.reason }),
         field('Another technician', technicianSelect(others)),
-        field('Reason', el('input', { name: 'reason', maxlength: 200, required: true }), 'For example: not available, lamp is ordered. The requester can read this.'))
+        field('Reason', el('input', { name: 'reason', maxlength: 200, required: true }), 'For example: not available, lamp is ordered. The requester cannot read this.'))
       : el('p', { class: 'empty' }, 'No other technician is free, so the ticket cannot be given to someone else.'));
   }
   if (me.role === 'TECHNICIAN' && ticket.technicianId === me.id && ticket.status === 'ASSIGNED') {

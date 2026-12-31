@@ -129,7 +129,7 @@ public class Ticket {
             throw new TicketRuleException("the ticket is already assigned to this technician");
         }
         requireFreeTechnician(technician, technicianOpenTickets);
-        String note = handover + ". Reason: " + requiredText("reason", reason, 200);
+        String note = handover + StatusChange.REASON_SEPARATOR + requiredText("reason", reason, 200);
         this.technicianId = technician.id();
         changeStatus(TicketStatus.ASSIGNED, actor, now, note);
     }
@@ -296,5 +296,12 @@ public class Ticket {
 
     public List<StatusChange> getHistory() {
         return List.copyOf(history);
+    }
+
+    public List<StatusChange> getHistoryFor(Actor viewer) {
+        if (viewer.role() != Role.REQUESTER) {
+            return getHistory();
+        }
+        return history.stream().map(StatusChange::withoutReason).toList();
     }
 }

@@ -150,6 +150,36 @@ class BrowserTest {
     }
 
     @Test
+    void reasonOfHandoverIsHiddenFromTheRequester() {
+        assignToTarik(prioritizedTicket("Wrong technician"), 0);
+        logIn(SELIN);
+        openTicket("Wrong technician");
+        choose("technicianId", "Deniz Technician (0 of 5)");
+        type("reason", "Tarik is ill");
+        press("Give to this technician");
+        waitForMessage("The ticket was given to another technician.");
+        waitForText("Reason: Tarik is ill");
+        logOut();
+
+        logIn(SARA);
+        openTicket("Wrong technician");
+
+        assertThat(visible(By.className("history")).getText())
+                .contains("Reassigned from Tarik Technician to Deniz Technician")
+                .doesNotContain("Tarik is ill");
+    }
+
+    @Test
+    void requesterIsNotToldAboutWorkBeforeItStarted() {
+        assignToTarik(prioritizedTicket("Waiting ticket"), 0);
+        logIn(SARA);
+        openTicket("Waiting ticket");
+
+        assertThat(visible(By.className("actions")).getText())
+                .contains("A technician has your ticket but has not started yet.");
+    }
+
+    @Test
     void typedTextStaysWhenTheListChanges() {
         logIn(SARA);
         type("title", "Half written title");

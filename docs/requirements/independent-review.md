@@ -38,7 +38,7 @@
 ## What we changed
 
 - "Resolved" and "Closed" are now explained in the [glossary](srs.md#13-definitions-and-glossary), because the reviewer had to guess the difference.
-- The five open cases are listed in the [final report](../final-report.md#10-known-limitations).
+- The five open cases are listed in the [final report](../final-report.md#9-limitations).
 - No rule was changed. New rules need a decision of the client, and new functions are not added on the last day (risk R-02).
 
 **Lesson:** A short version of a rule is not the rule. Three of the most important points of the reviewer (what "open" means, who sets the priority, the limit at a handover) were only unclear because our summary left them out.

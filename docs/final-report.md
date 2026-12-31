@@ -2,79 +2,95 @@
 
 | | |
 | --- | --- |
+| Course | Software Engineering, Semester Project 2026 Fall |
 | Team | 13: Berzan Geçit, Moaaz Alhamoud, Abdulatif Favaz, Ali Berkay Eren, Mert Erten |
 | Topic | 4, IT Help Desk and Service Request Workflow |
 | Method | Kanban |
+| Assessed version | [`v1.0.1`](https://github.com/berzang/team13-helpdesk/releases/tag/v1.0.1), commit `1fff13e` |
 | Status | **Draft of 2026-12-31.** Parts marked **Open** are filled in when the result exists |
 | Evidence | [Evidence index](evidence-index.md) |
 
-## 1. Product and scope
+## Abstract
 
-At a university, problems with computers, networks and projectors are reported by email, by phone or in person. Nobody sees which problems are still open. Our client is the head of the IT support unit. The client is simulated: Moaaz Alhamoud played the role in three sessions and in the review of pull request 18.
+This report describes the development of a small IT help desk system for a university. Requesters report problems as tickets, a supervisor sets the priority and assigns each ticket, technicians solve it, and the requester confirms the solution or opens the ticket again. Five students worked on the project for about two weeks with Kanban. The business rules were developed test-first in 26 documented cycles. All 196 automated tests pass on two databases, and the line coverage of the domain layer is 99.4 %. Every change is checked by a pipeline that builds, tests and starts the product before it can be released. The simulated client accepted the product with two conditions. The first one was met on the same day in version 1.0.1. The second one, a usability test with five people, is **open**. The report also explains what did not go well: an unequal number of commits, slow reviews at the beginning and one pull request without a review.
 
-The product is a web application with a REST API and a database. It has six core capabilities:
+## 1. Introduction
 
-1. Requesters report a problem and see their own tickets.
-2. A supervisor sets the priority and assigns a technician. A technician has at most 5 open tickets.
-3. Technicians start and resolve a ticket. A solution note is required.
-4. The requester confirms the solution or reopens the ticket, at most twice.
-5. Every status change is stored with person and time.
-6. The dashboard shows open, unassigned, overdue and escalated tickets.
+### 1.1 Problem and client
 
-**Not included:** email notifications, file attachments, university login, reports as files, and a list of tickets that were answered late. The client agreed to leave out the last one. The details are in the [SRS](requirements/srs.md).
+At a university, problems with computers, networks and projectors are reported by email, by phone or in person. Nobody sees which problems are still open, who works on them and how long people have waited. Urgent problems are not handled first, because everybody says that their problem is urgent. Some problems are closed although they are not solved.
 
-## 2. Requirements and models
+Our client is the head of the IT support unit of a faculty with about 2,000 students and 200 staff members. The unit has one supervisor and three to five technicians. **The client is simulated.** Moaaz Alhamoud, a member of the team, played this role in three sessions and in the review of pull request 18. The [role card](requirements/elicitation/simulated-client-profile.md) describes the goals and the limits of the role.
 
-We used two elicitation techniques: a [document analysis](requirements/elicitation/document-analysis-01.md) of how other universities run their help desks and three sessions with the client ([session 01](requirements/elicitation/interview-01.md), [session 02](requirements/elicitation/interview-02.md), [session 03](requirements/elicitation/interview-03.md)). Session 03 was held after the client had used the product.
+### 1.2 Product and scope
 
-| Result | Where |
-| --- | --- |
-| 7 user requirements, 23 system requirements and 4 measurable non-functional requirements, each with source, reason, priority, status and test | [Requirements register](requirements/requirements.md) |
-| Two form-based specifications, one decision table and three scenarios with exceptions | [SRS](requirements/srs.md) |
-| Use case, class and state diagram and two sequence diagrams, both with failure paths | [UML models](design/uml.md) |
+The product is a web application with a REST API and a database. Table 1 shows its six core capabilities.
 
-**An unclear word:** "respond" could mean the first contact, the assignment or the solution. In session 01 the client accepted that it means the assignment, and all deadlines use this definition.
+**Table 1.** Core capabilities
 
-The life of a ticket is the center of the product. Every arrow is a rule with tests, and every other change is rejected:
-
-![State diagram of a ticket](design/diagrams/state.png)
-
-## 3. Important decisions
-
-| Decision | Reason | Price |
+| No. | Capability | Most important rule |
 | --- | --- | --- |
-| The rules are inside the class `Ticket` | One place for each rule, fast tests without a server | The class grows with every rule |
-| The technician is locked while an assignment is checked | 20 parallel requests accepted 6 tickets instead of 5 (defect D-02) | Assignments to the same technician wait for each other |
-| The login starts a session | Checking the password in every request was too slow: 2,286 ms instead of the allowed 500 ms | Sessions are lost after a restart |
-| All tests run on H2 and on PostgreSQL | Differences between the databases are found early | The pipeline takes longer |
-| Web page without a framework | No second build, no additional libraries | More own code. The browser test covers the main workflow in Chrome only |
+| 1 | Requesters report a problem and follow their own tickets | A requester cannot see the tickets of others |
+| 2 | A supervisor sets the priority and assigns a technician | A technician has at most 5 open tickets |
+| 3 | Technicians start and solve a ticket | A solution note is required |
+| 4 | The requester confirms the solution or opens the ticket again | At most twice |
+| 5 | Every status change is stored | With person, time and note |
+| 6 | The dashboard shows open, unassigned, overdue and escalated tickets | Deadlines depend on the priority |
 
-All nine decisions with their alternatives are in the [architecture](design/architecture.md#3-decisions-and-trade-offs).
+**Not included** are email notifications, file attachments, university login, reports as files, and a list of tickets that were answered late. The client agreed to leave out the last one. The complete scope is in the [software requirements specification](requirements/srs.md) (SRS).
 
-## 4. Process
+## 2. Requirements
 
-We used Kanban because the members had time at different hours. At most 3 cards may be in progress and 2 in review.
+### 2.1 Stakeholders
 
-The bottleneck was the review. Two improvements have numbers from before and after:
+**Table 2.** Stakeholders and their interests
 
-| Improvement | Before (PR 1–7) | After (PR 8–21) |
+| Stakeholder | Interest | Decision authority |
 | --- | --- | --- |
-| Ask the reviewer who has time now | Median wait 8.2 hours | Median wait 1.1 hours |
-| CI rejects files with conflict markers | 1 of 7 pull requests had markers | 0 of 14 |
+| Head of the IT support unit (client) | Overview, fair workload, measurable response times | Approves scope, priorities and changes |
+| Supervisor | Give out work quickly, see late tickets | Sets the priority and assigns tickets |
+| Technician | Clear list of the own work | Starts and solves the own tickets |
+| Requester (student or staff) | Report quickly, see the progress | Confirms the solution or opens the ticket again |
+| Faculty management | Simple numbers about the work | None, does not use the system |
 
-The median cycle time fell from 12.6 to 1.4 hours. The numbers are small, and on 28 December the members also sat together, which made reviews faster. More in the [Kanban document](process/kanban.md).
+Two interests are in conflict. Requesters want every ticket to be urgent, but technicians need a realistic workload. The client decided that only the supervisor sets the priority and that a technician has at most 5 open tickets.
 
-### What was different from the plan
+### 2.2 Elicitation
 
-- **Time:** The project ran for about two weeks, from 16 December to 1 January, instead of six. We therefore kept the product small and did not write a separate report for week 3.
-- **Board:** It was opened eight days after the start. Earlier work was added with its real dates.
-- **Rules:** Pull request 6 was merged without a review, and at least ten cards skipped a column.
-- **Web page:** It was planned, but its requirements were written only on 28 December (CR-06).
-- **Balance:** Most commits come from one member. Each of the other members developed one rule with its tests and reviewed pull requests. See [contributions](process/contributions.md).
+We used two techniques: a document analysis and interviews.
 
-## 5. Changes of the requirements
+**Table 3.** Elicitation and validation activities
 
-The first baseline was made on 17 December. Eight change requests followed. Five of them changed a rule that already worked:
+| Date | Activity | Main result |
+| --- | --- | --- |
+| 16 December | [Document analysis](requirements/elicitation/document-analysis-01.md) of help desks of other universities | Typical priorities, response times and statuses |
+| 16 December | [Session 01](requirements/elicitation/interview-01.md) with the client | Status workflow, limit of 5 tickets, response times of 4, 24 and 72 hours |
+| 28 December | [Session 02](requirements/elicitation/interview-02.md) with the client | Escalation of late tickets, handover to another technician |
+| 31 December | [Session 03](requirements/elicitation/interview-03.md) after the client had used the product | Acceptance with two conditions |
+| 31 December | [Independent review](requirements/independent-review.md) by a person outside the team | Five cases that no requirement covers |
+
+In the first two sessions the team offered recommendations and the client accepted most of them. This is a weakness, because it is easier to agree than to think of something different. In session 03 we therefore gave no recommendations, and the client named three problems that we had not seen.
+
+### 2.3 Specification
+
+The [requirements register](requirements/requirements.md) contains 7 user requirements, 23 system requirements and 4 non-functional requirements. Each one has a source, a reason, a priority, a status and a way of verification. Rules with several conditions are also described in two form-based specifications and one decision table in the SRS.
+
+**Table 4.** Non-functional requirements
+
+| ID | Requirement | Measure and limit |
+| --- | --- | --- |
+| NFR-01 | The ticket list responds quickly under peak load | 95 % of the requests below 500 ms with 1,000 tickets and 50 users |
+| NFR-02 | A new requester can report a problem without help | At least 4 of 5 participants within 2 minutes at the first attempt |
+| NFR-03 | The system reports its health | `UP` within 60 seconds after the start |
+| NFR-04 | Only necessary personal data is stored | No readable password; only name, email and role |
+
+**An unclear word.** "Respond" could mean the first contact, the assignment or the solution. In session 01 the client accepted that it means the assignment. All deadlines use this definition, and in session 03 the client confirmed it again for a ticket that is given to another technician.
+
+### 2.4 Changes
+
+The first baseline was made on 17 December. Eight change requests followed. Five of them changed a rule that already worked, see Table 5.
+
+**Table 5.** Changes of rules that were already implemented
 
 | Change | Before | After |
 | --- | --- | --- |
@@ -84,48 +100,188 @@ The first baseline was made on 17 December. Eight change requests followed. Five
 | CR-07 | The technician of a ticket never changed | A supervisor can give the ticket to another technician and must write a reason |
 | CR-08 | The requester could read this reason, for example "Tarik is ill" | Only technicians and supervisors see it |
 
-For each change, the failing test, the passing test and the regression result are in the [change log](requirements/change-log.md#changed-rules-and-their-tests).
+For each of these changes, the [change log](requirements/change-log.md#changed-rules-and-their-tests) shows the old rule, the new rule, the failing test, the passing test and the regression result. The [evidence index](evidence-index.md#one-requirement-from-its-source-to-the-release) follows one requirement (SR-23) from the interview to the release.
 
-## 6. Test results
+## 3. Design
 
-| Check | Result |
-| --- | --- |
-| Automated tests | 196 of 196 pass on H2 and on PostgreSQL |
-| Line coverage | 99.4 % of the domain layer (goal 80 %), 98.7 % of all Java code. The JavaScript of the page is not measured |
-| TDD | [26 cycles](tdd/README.md) with failing and passing output |
-| Acceptance tests | The three scenarios SC-01 to SC-03 pass |
-| Browser test | Seven tests use the page in Chrome like a user, in every CI run. Five faults in a copy of the page were all found ([browser test](testing/browser-test.md)) |
-| Fault injection | The limit was changed from 5 to 6 on purpose. The tests found it, and the exercise showed a second copy of the limit in the page (D-07) |
-| NFR-01, speed | Passed: 95th percentile between 49 and 92 ms in four runs, limit 500 ms |
-| NFR-02, usability | **Open** |
-| NFR-03, health | Passed: checked in every CI run, limit 60 seconds |
-| NFR-04, privacy | Passed: only password hashes, name, email and role are stored |
+### 3.1 Architecture
 
-## 7. Defects and what they changed
+The system is one Spring Boot application with a REST API and a web page (Figure 1). The page and the tests use the same API. All business rules are in the domain layer, which does not know the web or Spring. The layers and their interfaces are described in the [architecture document](design/architecture.md).
 
-Eight defects were found and fixed. Each one has a cause, a fix and a test or a recorded check in the [defect log](defects/defect-log.md). Three of them show best what we learned:
+![Architecture overview](design/diagrams/architecture.png)
 
-| Defect | Cause | What we changed |
+**Figure 1.** Architecture overview
+
+### 3.2 Life of a ticket
+
+The ticket is the central object. Figure 2 shows its five states. Every arrow is a rule with tests, and every other change is rejected. A solved ticket that is opened again returns to the same technician, because this person already knows the problem.
+
+![State diagram of a ticket](design/diagrams/state.png)
+
+**Figure 2.** State diagram of a ticket
+
+The use case diagram, the class diagram and two sequence diagrams are in the [UML document](design/uml.md). Both sequence diagrams also show failure paths, for example the assignment to a technician who already has 5 open tickets.
+
+### 3.3 Important decisions
+
+**Table 6.** Important design decisions
+
+| Decision | Reason | Price |
 | --- | --- | --- |
-| D-02, concurrency: a technician got 6 tickets instead of 5 | Two requests counted the open tickets at the same time | The technician is locked while counting; tests with parallel requests |
-| D-03, configuration: CI accepted files with conflict markers | The pipeline did not look at documents | CI rejects such files |
-| D-07, logic: the page had its own copy of two limits | The numbers were written twice | The page asks the server for the limits |
+| The rules are inside the class `Ticket` | One place for each rule, fast tests without a server | The class grows with every rule |
+| The technician is locked while an assignment is checked | 20 parallel requests accepted 6 tickets instead of 5 (defect D-02) | Assignments to the same technician wait for each other |
+| The login starts a session | Checking the password in every request was too slow: 2,286 ms instead of the allowed 500 ms | Sessions are lost after a restart |
+| All tests run on H2 and on PostgreSQL | Differences between the databases are found early | The pipeline takes longer |
+| A hidden ticket gives "not found" and not "forbidden" | "Forbidden" would tell a requester that the ticket exists | The user cannot see whether the number is wrong |
+| Web page without a framework | No second build, no additional libraries | More own code. The browser test covers the main workflow in Chrome only |
 
-## 8. CI, release and operation
+All nine decisions with their alternatives are in the [architecture document](design/architecture.md#3-decisions-and-trade-offs). Two of them, the lock and the session, were changed after a test or a measurement had shown a problem.
 
-Every pull request is built and tested on both databases. Only then the image is built, started and checked. The CI failure in our report is a **controlled exercise** and is labeled as such: a wrong rule stopped the pipeline before the image was built ([analysis](process/ci-failure-analysis.md)).
+## 4. Process
 
-A tag on `main` runs all checks again and then publishes the image, the JAR file and the checksums. An update and a rollback use the same script. It makes a backup first and checks that no ticket is lost. CI also tries a version that does not start.
+### 4.1 Kanban
 
-- Release `v0.9.0`: [published](https://github.com/berzang/team13-helpdesk/releases/tag/v0.9.0) on 2026-12-30 after all checks passed ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52635394927))
-- Release `v1.0.0`: [published](https://github.com/berzang/team13-helpdesk/releases/tag/v1.0.0) on 2026-12-31 from commit `98ba80a` after all checks passed ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52948599465))
-- Release `v1.0.1`: [published](https://github.com/berzang/team13-helpdesk/releases/tag/v1.0.1) on 2026-12-31 from commit `1fff13e` ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52969683773)). It meets the first condition of the client and is the version for the assessment
-- Rollback: passed twice on 2026-12-31, `v1.0.0` to `v0.9.0` ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52949516129)) and `v1.0.1` to `v1.0.0` ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52970486166)). Each change took 6 to 12 seconds, and no ticket was lost. The database tables are the same in all releases, so a rollback with changed tables was not tried
-- Independent setup: passed on 2026-12-30 on a Windows computer that never had Docker. Abdulatif Favaz, who did not write the setup, was responsible; an AI assistant ran the commands. The system was healthy 166 seconds after the start. Four gaps in the guides were found and corrected ([setup attempt](testing/setup-attempt.md))
+We chose Kanban because the five members had time at different hours and the work arrived in small pieces of different size. Sprints with fixed dates did not fit into about two weeks. One card is one result that can be reviewed and merged alone.
 
-## 9. Client acceptance
+The board has the columns To Do, Ready, In Progress, In Review and Done. At most 3 cards may be in progress and 2 in review. A card is done only when its acceptance criteria are met, the tests pass, another member approved the pull request, CI is green and the documents are updated. The rules are in the [Kanban document](process/kanban.md).
 
-On 2026-12-31 the client accepted the product **with two conditions** ([session 03](requirements/elicitation/interview-03.md)). In this session the team gave no recommendations.
+### 4.2 Measurements
+
+The cycle time begins with the first commit of a pull request and ends with its merge. The review wait ends with the first review by another member. The numbers come from Git and GitHub and cover the pull requests 1 to 21.
+
+**Table 7.** Flow measurements
+
+| Measure | Pull requests 1–7 | Pull requests 8–21 | All |
+| --- | --- | --- | --- |
+| Cycle time, median | 12.6 h | 1.4 h | 1.5 h |
+| Cycle time, maximum | 47.8 h | 86.9 h | 86.9 h |
+| Review wait, median | 8.2 h | 1.1 h | 1.4 h |
+| Review wait, maximum | 24.9 h | 17.7 h | 24.9 h |
+
+### 4.3 Bottleneck and improvements
+
+The bottleneck was the review and not the development. Pull requests 1 and 7 were ready after a few minutes, but the first review came after 22.8 and 24.9 hours. Each card named a fixed reviewer, who often had no time at that moment.
+
+**Table 8.** Two process improvements with their effect
+
+| Improvement | Before (PR 1–7) | After (PR 8–21) |
+| --- | --- | --- |
+| Ask the member who has time now, not the one on the card | Median wait 8.2 hours | Median wait 1.1 hours |
+| CI rejects files with conflict markers | 1 of 7 pull requests had markers | 0 of 14 |
+
+The numbers are small. On 28 December the members also sat together, which made reviews faster, so the improvement is not the only reason for the better values.
+
+### 4.4 Risks
+
+The [risk register](process/risk-register.md) was written on 29 December with eight risks. The two highest were that the instructor cannot open the private repository, and that a late change breaks something that works. The repository is public since 31 December. From this day on, only corrections were allowed and no new functions. The risk that a release or a rollback fails was tested twice with published versions, see [section 6.3](#63-releases-and-rollback).
+
+### 4.5 What was different from the plan
+
+- **Time.** The project ran for about two weeks, from 16 December to 1 January, instead of six. We therefore kept the product small and did not write a separate report for week 3.
+- **Board.** It was opened eight days after the start. Earlier work was added with its real dates.
+- **Rules.** Pull request 6 was merged after three minutes without a review, which broke our own rule. At least ten cards skipped a column, and twice there were three cards in review instead of two.
+- **Web page.** It was planned, but its requirements were written only on 28 December (CR-06).
+- **Balance.** Most commits come from one member. Each of the other members developed one rule with its tests and reviewed pull requests, see [section 11](#11-contributions).
+
+## 5. Test-driven development and testing
+
+### 5.1 Test-driven development
+
+The rules of the domain were developed in small cycles: first a failing test, then the code, then an improvement of the structure where it was useful. The [TDD index](tdd/README.md) documents 26 cycles with the output of the failing and the passing run. Every member has at least one cycle.
+
+**Table 9.** Example of a cycle: a hidden ticket must not be revealed (cycle 11, SR-18)
+
+| Step | Evidence |
+| --- | --- |
+| Reason | In the review of [pull request 7](https://github.com/berzang/team13-helpdesk/pull/7) Abdulatif Favaz found that some actions showed another requester that a hidden ticket exists |
+| Red | [6 tests fail](tdd/SR-18-api-actions-red.txt): the answer is 403 or 409 instead of 404. The behavior was missing, the code compiled |
+| Green | [97 of 97 tests pass](tdd/SR-18-api-actions-green.txt): every action loads the ticket through the same visibility check |
+| Refactor | The unchecked method was removed, so no new action can forget the check |
+
+### 5.2 Tests by level
+
+**Table 10.** Automated tests of version 1.0.1
+
+| Level | Tests | What they check |
+| --- | --- | --- |
+| Domain | 104 | Rules, limits, permissions and transitions without a server |
+| Integration | 82 | REST API, database, login and parallel requests |
+| Acceptance | 3 | The scenarios SC-01 to SC-03 of the SRS |
+| Browser | 7 | The web page in Chrome, used like a real user |
+| **Total** | **196** | All pass on H2 and on PostgreSQL |
+
+The line coverage is 99.4 % for the domain layer (goal 80 %) and 98.7 % for all Java code. The JavaScript of the web page is not measured. Coverage shows only which lines ran, not whether the results were checked. Therefore we also tested the tests.
+
+### 5.3 Do the tests find faults?
+
+**Table 11.** Faults that were made on purpose in a copy of the project
+
+| Exercise | Fault | Result |
+| --- | --- | --- |
+| [Fault injection](testing/fault-injection.md) by Mert Erten | The limit of open tickets was changed from 5 to 6 | 6 of 187 tests failed, all six check this limit. The exercise also showed that the page had its own copy of the limit (defect D-07) |
+| [Browser test](testing/browser-test.md) | Five faults in the web page | All five were found, each by another test |
+
+### 5.4 Non-functional requirements
+
+**Table 12.** Results of the non-functional requirements
+
+| ID | Result | Evidence |
+| --- | --- | --- |
+| NFR-01, speed | **Passed.** 95 % of the requests took at most 49 to 92 ms in four runs, limit 500 ms | [Performance test](testing/performance-test.md) |
+| NFR-02, usability | **Open** | [Usability test](testing/usability-test.md) |
+| NFR-03, health | **Passed** in every CI run, limit 60 seconds | [Pipeline](../.github/workflows/ci.yml) |
+| NFR-04, privacy | **Passed.** Only password hashes, name, email and role are stored | `StoredUserDataTest` |
+
+## 6. Continuous integration and delivery
+
+### 6.1 Pipeline
+
+Every pull request and every change of `main` starts the [pipeline](../.github/workflows/ci.yml) in GitHub Actions. It has three jobs. The first one rejects conflict markers, builds the product and runs all tests on H2. The second one runs all tests on PostgreSQL. Only when both are green, the third one builds the container image, starts the system and checks it with a smoke test. The same job also updates the running system, starts a broken version on purpose and goes back.
+
+### 6.2 A failed run
+
+All normal runs were green, so we had no real failure to analyze. We therefore made a **controlled exercise**: one comparison in the deadline rule was changed on a separate branch. The code still compiled, but three tests failed on both databases, and no image was built. The first failed test named the problem directly. The faulty and the corrected run are linked in the [analysis](process/ci-failure-analysis.md).
+
+### 6.3 Releases and rollback
+
+A tag on `main` runs all checks again and then publishes the image, the JAR file and the checksums. An update and a rollback use the same script. It makes a backup first and checks that no ticket is lost.
+
+**Table 13.** Releases
+
+| Version | Date | Content |
+| --- | --- | --- |
+| [`v0.9.0`](https://github.com/berzang/team13-helpdesk/releases/tag/v0.9.0) | 30 December | Release candidate ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52635394927)) |
+| [`v1.0.0`](https://github.com/berzang/team13-helpdesk/releases/tag/v1.0.0) | 31 December | First complete version ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52948599465)) |
+| [`v1.0.1`](https://github.com/berzang/team13-helpdesk/releases/tag/v1.0.1) | 31 December | First condition of the client, **version for the assessment** ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52969683773)) |
+
+The rollback was tried twice with published versions: from `v1.0.0` to `v0.9.0` ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52949516129)) and from `v1.0.1` to `v1.0.0` ([run](https://github.com/berzang/team13-helpdesk/actions/runs/52970486166)). Each change took 6 to 12 seconds, and no ticket was lost. The database tables are the same in all releases, so a rollback with changed tables was not tried. More details are in [release and rollback](process/release.md).
+
+### 6.4 Independent setup
+
+On 30 December the system was installed on a Windows computer that never had Docker. Abdulatif Favaz, who did not write the setup, was responsible. An AI assistant ran the commands on his computer. The system was healthy 166 seconds after the start. The attempt found four gaps in the guides, which were corrected. The most important one: after a restart, an installed release went back to another version. The [record](testing/setup-attempt.md) contains all steps.
+
+## 7. Defects
+
+Eight defects were found and fixed. Each one has a cause, a fix and a test or a recorded check in the [defect log](defects/defect-log.md). Table 14 shows the four that changed most.
+
+**Table 14.** Selected defects
+
+| Defect | Class | Cause | What we changed |
+| --- | --- | --- | --- |
+| D-02: a technician got 6 tickets instead of 5 | Concurrency | Two requests counted the open tickets at the same time | The technician is locked while counting; tests with parallel requests |
+| D-03: CI accepted files with conflict markers | Configuration | The pipeline did not look at documents | CI rejects such files |
+| D-07: the page had its own copy of two limits | Logic | The numbers were written twice | The page asks the server for the limits |
+| D-08: the page said that a technician is working before the work had started | Logic | Only two cases were distinguished | Every status has its own text, checked in the browser test |
+
+Three other defects had the same reason: the tests used only valid input or an existing technician. The lesson is to test every new request also with a missing field, a wrong type, an unknown value and a user without permission.
+
+## 8. Acceptance and review
+
+### 8.1 Client acceptance
+
+On 31 December the client accepted the product **with two conditions** ([session 03](requirements/elicitation/interview-03.md)).
+
+**Table 15.** Conditions and remarks of the client
 
 | Condition or remark | Result |
 | --- | --- |
@@ -134,33 +290,41 @@ On 2026-12-31 the client accepted the product **with two conditions** ([session 
 | The page said that a technician is working before the work had started | Corrected in `v1.0.1` (defect D-08) |
 | Urgent and overdue tickets should be on top, and the student should get a message when a ticket is solved | Next version. We added no new functions on the last day |
 
-The client confirmed the names, the visibility and the rule that the first assignment counts as the response.
+The client confirmed the names on the page, the visibility of the tickets and the rule that the first assignment counts as the response.
 
-## 10. Known limitations
+### 8.2 Independent review
+
+A person outside the team and the course read a short summary of five rules and answered four questions. The person is neither the instructor nor a member of another project team. The reviewer found no contradiction. Ten questions were already answered in our register, but five cases are really open, for example a ticket that is assigned but never started. They are listed in [section 9](#9-limitations). Two terms in the glossary were explained better after the [review](requirements/independent-review.md).
+
+## 9. Limitations
+
+**Table 16.** Known limitations and their effect
 
 | Limitation | Effect |
 | --- | --- |
+| The client is simulated by a member of the team | A real IT unit could have other wishes |
 | No email notifications | Users have to open the page to see a change. The client wants a message in the next version |
 | The newest ticket is on top of the list | In busy weeks the supervisor has to use the dashboard to find escalated tickets. This is the first wish of the client for the next version |
+| A ticket that is assigned but not started is never escalated | The supervisor has to look for it in the list |
+| A ticket cannot be cancelled, is never closed automatically and has no last day for opening it again. A supervisor can close it before the requester answers | Such cases have to be solved by talking to each other |
+| Tickets that were answered late are not shown afterwards | The supervisor cannot check late answers. The client does not need this now |
 | The browser test covers the main workflow in Chrome only | An error in another browser, on a phone or in the layout can stay unnoticed |
 | Sessions are kept in memory | Users have to log in again after a restart |
 | No HTTPS in the test environment | The system may only be used on the same computer. A real installation needs HTTPS |
-| The dashboard loads all tickets | It is fast with 1,000 tickets and was not tested with more |
-| Speed was measured on one laptop | A network would add time |
-| Tickets that were answered late are not shown afterwards | The supervisor cannot check late answers. The client does not need this now |
-| A ticket that is assigned but not started is never escalated | The supervisor has to look for it in the list. Found in the [independent review](requirements/independent-review.md) |
-| A ticket cannot be cancelled, is never closed automatically and has no last day for a reopen. A supervisor can close it before the requester answers | Such cases have to be solved by talking to each other, also found in the review |
-| The client is simulated | A real IT unit could have other wishes |
+| The dashboard loads all tickets, and the speed was measured on one laptop | It is fast with 1,000 tickets and was not tested with more or over a network |
 
-## 11. What we learned
+## 10. What we learned
 
 - **Agree on limits and test them at the same time.** Our tests for the limit of 5 passed, but 20 parallel requests broke it. Assigning and reassigning a ticket now also have tests with parallel requests.
 - **Write a rule only once.** The page had its own copy of two limits. The exercise with a wrong limit showed this, and now the page asks the server.
 - **A green pipeline only proves what it checks.** Conflict markers in documents were not found until we added a check.
 - **Try the emergency before it happens.** Our first rollback script stopped when the running version was broken, which is exactly the case it is made for. The trial showed this before the release.
 - **A named reviewer is not enough.** Work moved faster when we asked who had time now.
+- **Let the client use the product early.** The client found two problems in a few minutes that 193 green tests did not show. With an earlier trial we would have had more time for the other wishes.
 
-## 12. Contributions
+## 11. Contributions
+
+**Table 17.** Contributions of the members
 
 | Member | Own rule or main part | Also |
 | --- | --- | --- |
@@ -170,12 +334,38 @@ The client confirmed the names, the visibility and the rule that the first assig
 | Ali Berkay Eren | Visibility of tickets (SR-18) | Interviewer in session 02, acceptance tests, reviews |
 | Mert Erten | Dashboard numbers (SR-16) | Fault injection that found D-07, reviews |
 
-Pull requests and reviews of each member are in [contributions](process/contributions.md).
+The number of commits is not equal: 99 of 119 commits on `main` come from Berzan Geçit. The pull requests and reviews of each member, and the reviews that changed the product, are listed in [contributions](process/contributions.md).
 
-## 13. Use of AI
+## 12. Use of AI
 
-We used Claude to draft code, tests and documents. The members decided about the requirements and reviewed the pull requests. Purpose, result and check of each use are in the [AI usage log](process/ai-usage-log.md).
+We used Claude, an AI assistant, to draft code, tests and documents, to check the running application and to translate records into English. The client's answers come from the role-player, and the members reviewed the pull requests. Purpose, result and check of each use are in the [AI usage log](process/ai-usage-log.md).
 
-## 14. Short user guide
+## 13. Short user guide
 
-The product starts with four commands, see [quick start](../README.md#quick-start-with-docker). The [first steps](../README.md#first-steps) show the way of one ticket with the demo users: report, assign, resolve, confirm.
+The product needs Git and Docker. These four commands start it, more help is in the [quick start](../README.md#quick-start-with-docker):
+
+```bash
+git clone https://github.com/berzang/team13-helpdesk.git
+cd team13-helpdesk
+cp .env.example .env
+docker compose up --detach --build
+```
+
+Open `http://localhost:8080`. The password of all demo users is `demo1234`.
+
+**Table 18.** The way of one ticket
+
+| Step | User | Action |
+| --- | --- | --- |
+| 1 | `student@helpdesk.test` | Fill in **Report a problem** and press **Send report** |
+| 2 | `supervisor@helpdesk.test` | Open the ticket, save a priority and assign a technician |
+| 3 | `tech1@helpdesk.test` | Press **Start work**, write the solution and press **Mark as resolved** |
+| 4 | `student@helpdesk.test` | Confirm the solution or open the ticket again |
+
+## References
+
+1. Course guide: *Software Engineering Semester Project – Process Management, Requirements Engineering and DevOps*, 2026 Fall.
+2. Team 13: *team13-helpdesk*, source code, pull requests, pipeline runs and releases. <https://github.com/berzang/team13-helpdesk>
+3. Team 13: [Software Requirements Specification](requirements/srs.md) and [requirements register](requirements/requirements.md).
+4. Sources of the document analysis: listed in [document analysis 01](requirements/elicitation/document-analysis-01.md).
+5. Libraries, tools and their licenses: [tools and dependencies](process/tools-and-dependencies.md).

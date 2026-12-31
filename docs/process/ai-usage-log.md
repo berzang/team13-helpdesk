@@ -52,3 +52,4 @@ The course allows generative AI if its purpose and adopted outputs are recorded,
 | 2026-12-30 | Moaaz Alhamoud | KAN-32: demo plan and defense preparation | `demo-and-defense.md`, `scripts/prepare-demo.sh` | The live steps were tried with release `v0.9.0`; the rehearsal with the team is still open |
 | 2026-12-30 | Abdulatif Favaz | KAN-27: independent setup attempt | Setup commands on his computer, record of the attempt, corrections in README and `release.md` | Every step was run with real containers; the corrected release steps were run again |
 | 2026-12-30 | Berzan Geçit | KAN-38: browser test | Test with Selenium and document | Five faults in a copy were found; all tests run on H2 and PostgreSQL |
+| 2026-12-31 | Berzan Geçit | KAN-39: client session 03, CR-08 and D-08 | Questions, English record of the answers, tests, code and documents | The answers come from Moaaz; his three observations were checked in the code; all tests run on H2 and PostgreSQL |

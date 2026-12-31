@@ -77,6 +77,12 @@ In the first two sessions the team offered recommendations and the client accept
 
 The [requirements register](requirements/requirements.md) contains 7 user requirements, 23 system requirements and 4 non-functional requirements. Each one has a source, a reason, a priority, a status and a way of verification. Rules with several conditions are also described in two form-based specifications and one decision table in the SRS. The non-functional requirements are in Table 4. Each of them has a limit that can be measured.
 
+Figure 1 shows what each role can do with the system. Requesters report problems, confirm solutions and open tickets again. Only a supervisor sets priorities, assigns tickets and sees the dashboard. Technicians start and solve the tickets that are assigned to them. Every use case needs a login.
+
+![Use case diagram](design/diagrams/use-case.svg)
+
+**Figure 1.** Use case diagram
+
 **Table 4.** Non-functional requirements
 
 | ID | Requirement | Measure and limit |
@@ -108,21 +114,19 @@ For each of these changes, the [change log](requirements/change-log.md#changed-r
 
 ### 3.1 Architecture
 
-The system is one Spring Boot application with a REST API and a web page (Figure 1). The page and the tests use the same API. All business rules are in the domain layer, which does not know the web or Spring. The layers and their interfaces are described in the [architecture document](design/architecture.md).
+The system is one Spring Boot application with a REST API and a web page (Figure 2). The page and the tests use the same API. All business rules are in the domain layer, which does not know the web or Spring. The layers and their interfaces are described in the [architecture document](design/architecture.md).
 
 ![Architecture overview](design/diagrams/architecture.png)
 
-**Figure 1.** Architecture overview
+**Figure 2.** Architecture overview
 
 ### 3.2 Life of a ticket
 
-The ticket is the central object. Figure 2 shows its five states. Every arrow is a rule with tests, and every other change is rejected. A solved ticket that is opened again returns to the same technician, because this person already knows the problem.
+The ticket is the central object. Figure 3 shows its five states. Every arrow is a rule with tests, and every other change is rejected. A solved ticket that is opened again returns to the same technician, because this person already knows the problem.
 
 ![State diagram of a ticket](design/diagrams/state.png)
 
-**Figure 2.** State diagram of a ticket
-
-The use case diagram, the class diagram and two sequence diagrams are in the [UML document](design/uml.md). Both sequence diagrams also show failure paths, for example the assignment to a technician who already has 5 open tickets.
+**Figure 3.** State diagram of a ticket
 
 ### 3.3 Important decisions
 
@@ -140,6 +144,28 @@ Every decision in Table 6 also has a disadvantage, which we accepted knowingly.
 | Web page without a framework | No second build, no additional libraries | More own code. The browser test covers the main workflow in Chrome only |
 
 All nine decisions with their alternatives are in the [architecture document](design/architecture.md#3-decisions-and-trade-offs). Two of them, the lock and the session, were changed after a test or a measurement had shown a problem.
+
+### 3.4 Classes and interactions
+
+Figure 4 shows the classes of the domain. `Ticket` contains the rules. It gets the current time and the number of open tickets from outside, so the limits can be tested without waiting and without a database. The history belongs to the ticket: one private method changes the status and writes the entry, so no change can be forgotten. The domain knows only the number and the role of a person (`Actor`), never the email or the password.
+
+Figure 5 shows how a ticket is assigned. The role is checked first, so other users cannot find out which technicians exist. Then the technician is locked and the open tickets are counted. The lower part shows the failure path: with 5 open tickets the request is rejected and nothing is changed.
+
+Figure 6 shows how a problem is reported. It contains four ways in which the request can fail: no login, an unreadable request, a user who is not a requester, and a missing or too long field. In none of these cases a ticket is stored.
+
+How the models changed during the project is listed in the [UML document](design/uml.md#model-history).
+
+![Class diagram of the domain](design/diagrams/class.png)
+
+**Figure 4.** Class diagram of the domain
+
+![Sequence diagram: assign a ticket](design/diagrams/sequence-assign.png)
+
+**Figure 5.** Sequence diagram: assign a ticket
+
+![Sequence diagram: report a problem](design/diagrams/sequence-report.png)
+
+**Figure 6.** Sequence diagram: report a problem
 
 ## 4. Process
 
